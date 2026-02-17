@@ -348,6 +348,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 869022115}
     m_Modifications:
+    - target: {fileID: 2010334074848416215, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 2010334074848416215, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 60
+      objectReference: {fileID: 0}
     - target: {fileID: 4335021651979696357, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: m_Name
       value: AllyHealthBarCanvas
@@ -435,6 +443,14 @@ PrefabInstance:
     - target: {fileID: 7653446958712595510, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: offset.x
+      value: -2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: offset.y
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
