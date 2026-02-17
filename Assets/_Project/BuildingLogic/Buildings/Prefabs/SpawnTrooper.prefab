@@ -1040,9 +1040,11 @@ GameObject:
   - component: {fileID: 8044645818953277044}
   - component: {fileID: 348186952598200801}
   - component: {fileID: -8675511101639888885}
+  - component: {fileID: 9171585834057530360}
+  - component: {fileID: 7940502387291234216}
   m_Layer: 0
   m_Name: SpawnTrooper
-  m_TagString: Ally
+  m_TagString: Building
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1057,7 +1059,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.4723957, y: -0.0000017370746, z: 1.1967605}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 0.76515, y: 0.76515, z: 0.76515}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 165832155993512822}
@@ -1103,12 +1105,41 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  regenerationRate: 0
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &9171585834057530360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6616982141859131882}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8219432cb32530042aded0b92cfb26da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeBuilding
+  detectionRange: 5
+--- !u!114 &7940502387291234216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6616982141859131882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 750c33e7cf647b24ea053680d67ff541, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealBuilding
+  healAmount: 10
+  healCost: 20
+  detectionRange: 5
 --- !u!1 &8912490017854022604
 GameObject:
   m_ObjectHideFlags: 0

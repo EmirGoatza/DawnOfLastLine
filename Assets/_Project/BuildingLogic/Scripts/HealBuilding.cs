@@ -12,6 +12,9 @@ public class HealBuilding : MonoBehaviour
     private Transform playerTransform;
     private PlayerMoney playerMoney;
 
+
+
+
     void Start()
     {
         buildingHealth = GetComponent<Health>();
@@ -25,7 +28,6 @@ public class HealBuilding : MonoBehaviour
 
     void Update()
     {
-
         bool pPressed = Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame;
         bool trianglePressed = Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame;
 

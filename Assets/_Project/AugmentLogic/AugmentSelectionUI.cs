@@ -57,6 +57,7 @@ public class AugmentSelectionUI : MonoBehaviour
     public void Show()
     {
         Debug.Log("Affichage de l'UI de sélection d'Augment");
+        UpgradeMenuManager.Instance.HideMenu();
         if (cardPrefabs.Count == 0)
         {
             LoadAllPrefabs();
