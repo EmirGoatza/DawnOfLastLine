@@ -81,6 +81,7 @@ public class BasicEnemy : Enemy
 
     protected override void Die()
     {
+        GetComponent<XPSource>()?.GiveXP();
         base.Die();
     }
 }
