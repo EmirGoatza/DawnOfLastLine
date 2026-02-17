@@ -4099,6 +4099,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1382439370}
   - component: {fileID: 1382439369}
+  - component: {fileID: 1382439372}
+  - component: {fileID: 1382439371}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -4150,6 +4152,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1382439371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382439367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a2a9c6b8c3479841bd63d0f4680d2b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugXP
+  xpAmount: 100
+  skillToTest: 0
+--- !u!114 &1382439372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382439367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5566819f4ca12c94296471cd4cfe0e2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerProgressManager
+  skillConfig: {fileID: 11400000, guid: be8b72bc42795724e919cee77ec7c657, type: 2}
 --- !u!1 &1384483218
 GameObject:
   m_ObjectHideFlags: 0
