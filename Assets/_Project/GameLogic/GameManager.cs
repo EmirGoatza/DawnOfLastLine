@@ -49,6 +49,10 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         preparationText.text = "Préparez-vous contre la horde...\nDébut dans " + Mathf.CeilToInt(preparationDuration) + " secondes";
+        if (waveDisplayUI != null)
+        {
+            waveDisplayUI.text = "Manche : " + currentWave;
+        }
         StartPreparationPhase();
     }
 
