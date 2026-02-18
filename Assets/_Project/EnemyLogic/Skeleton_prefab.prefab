@@ -112,6 +112,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7888834283215505962, guid: 1a1006f067fb669418e135425b937a49, type: 3}
+      propertyPath: offset.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8292134640948913639, guid: 1a1006f067fb669418e135425b937a49, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -160,15 +164,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.9762
+      value: 57.09357
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.42683
+      value: 28.5585
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.44285
+      value: -22.66925
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -845,8 +849,8 @@ MonoBehaviour:
   rotationSpeed: 10
   moneyDropped: 10
   currentState: 0
-  detectionRange: 8
-  avoidanceDistance: 1.2
+  detectionRange: 5
+  avoidanceDistance: 2
   allyTag: Ally
   buildingTag: Building
   splineContainer: {fileID: 0}
@@ -857,7 +861,7 @@ MonoBehaviour:
   attackRange: 2
   attackCooldown: 2
   attackStopDuration: 2
-  damage: 2
+  damage: 20
 --- !u!114 &8351868733521863052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -892,7 +896,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1.8
+  m_Height: 10
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!54 &4442879279014698124
@@ -940,7 +944,7 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2
+  m_Height: 10
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4

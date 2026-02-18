@@ -9,14 +9,22 @@ public class UpgradeMenuManager : MonoBehaviour
     [SerializeField] private Transform contentParent;
     [SerializeField] private GameObject buttonPrefab;
     [SerializeField] private float inputCooldown = 0.2f;
+    [SerializeField] private float wheelRadius = 200f;
+
 
     private List<UpgradeButtonUI> buttons = new();
     private UpgradeBuilding currentBuilding;
 
-    private int currentIndex = 0;
+    private int currentIndex = -1;
     private float lastInputTime;
     private bool stickInUse = false;
     private bool isActive = false;
+
+    public bool IsOpen => isActive;
+
+    private CharMove playerMove;
+
+    const float deadZone = 0.5f;
 
     void Awake()
     {
@@ -41,8 +49,16 @@ public class UpgradeMenuManager : MonoBehaviour
 
         SpawnButtons(upgrades);
 
-        currentIndex = 0;
+        currentIndex = -1;
         HighlightCurrent();
+        playerMove = FindObjectOfType<CharMove>();
+        if (playerMove != null)
+        {
+            playerMove.canMove = false;
+            playerMove.ForceIdle();
+        }
+        Time.timeScale = 0.4f;
+
     }
 
     public void HideMenu()
@@ -51,20 +67,43 @@ public class UpgradeMenuManager : MonoBehaviour
         isActive = false;
         gameObject.SetActive(false);
         currentBuilding = null;
+        if (playerMove != null)
+            playerMove.canMove = true;
+        Time.timeScale = 1f;
     }
 
+    // On va faire spawn des boutons en cercle
     void SpawnButtons(BuildingUpgradeData[] upgrades)
     {
         ClearButtons();
 
-        foreach (var upgrade in upgrades)
+        int count = upgrades.Length;
+        if (count == 0) return;
+
+        float angleStep = 360f / count;
+
+        for (int i = 0; i < count; i++)
         {
             GameObject go = Instantiate(buttonPrefab, contentParent);
             var ui = go.GetComponent<UpgradeButtonUI>();
-            ui.Setup(upgrade);
+            ui.Setup(upgrades[i]);
+
+            RectTransform rt = go.GetComponent<RectTransform>();
+
+            float angle = i * angleStep;
+            float rad = angle * Mathf.Deg2Rad;
+
+            Vector2 pos = new Vector2(
+                Mathf.Cos(rad),
+                Mathf.Sin(rad)
+            ) * wheelRadius;
+
+            rt.anchoredPosition = pos;
+
             buttons.Add(ui);
         }
     }
+
 
     void ClearButtons()
     {
@@ -76,50 +115,56 @@ public class UpgradeMenuManager : MonoBehaviour
 
     void HandleNavigation()
     {
-        if (Time.time - lastInputTime < inputCooldown) return;
+        if (Gamepad.current == null) return;
 
-        float move = 0f;
+        Vector2 stick = Gamepad.current.leftStick.ReadValue();
 
-        if (Keyboard.current != null)
+        if (stick.magnitude < deadZone)
         {
-            if (Keyboard.current.leftArrowKey.wasPressedThisFrame) move = -1;
-            if (Keyboard.current.rightArrowKey.wasPressedThisFrame) move = 1;
+            if (currentIndex != -1)
+            {
+                currentIndex = -1;
+                HighlightCurrent();
+            }
+            return;
         }
 
-        if (Gamepad.current != null)
-        {
-            float stick = Gamepad.current.leftStick.y.ReadValue();
+        float angle = Mathf.Atan2(stick.y, stick.x) * Mathf.Rad2Deg;
 
-            if (!stickInUse && Mathf.Abs(stick) > 0.5f)
-            {
-                move = stick < 0 ? 1 : -1;
-                stickInUse = true;
-            }
-            else if (Mathf.Abs(stick) < 0.2f)
-            {
-                stickInUse = false;
-            }
-        }
+        if (angle < 0)
+            angle += 360f;
 
-        if (move != 0)
+        int index = Mathf.RoundToInt(angle / (360f / buttons.Count)) % buttons.Count;
+
+        if (index != currentIndex)
         {
-            currentIndex = Mathf.Clamp(currentIndex + (int)move, 0, buttons.Count - 1);
+            currentIndex = index;
             HighlightCurrent();
-            lastInputTime = Time.time;
         }
     }
 
+
     void HandleSelection()
     {
-        bool validate =
-            (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame) ||
-            (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
+        bool released = false;
 
-        if (validate && buttons.Count > 0)
+        if (Gamepad.current != null && Gamepad.current.buttonNorth.wasReleasedThisFrame)
+        {
+            released = true;
+        }
+
+        if (Keyboard.current != null && Keyboard.current.pKey.wasReleasedThisFrame)
+            released = true;
+
+        if (!released) return;
+
+        if (currentIndex >= 0 && currentIndex < buttons.Count)
         {
             var selectedUpgrade = buttons[currentIndex].upgradeData;
             currentBuilding.ApplyUpgrade(selectedUpgrade);
         }
+
+        HideMenu();
     }
 
     void HighlightCurrent()

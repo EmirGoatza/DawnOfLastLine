@@ -224,14 +224,41 @@ public abstract class Enemy : MonoBehaviour
         Transform bestTarget = null;
         float closestDistance = detectionRange;
 
-        // On cherche d'abord si le joueur est à portée
-        if (player != null && playerHealth != null && !playerHealth.IsDead)
+        // On cherche d'aboprd si le bâtiment principal est à portée, c'est la cible prioritaire pour les ennemis
+        if (bestTarget == null && mainBuilding != null)
         {
-            float distToPlayer = Vector3.Distance(transform.position, player.position);
-            if (distToPlayer < closestDistance)
+            Collider mainCollider = mainBuilding.GetComponent<Collider>();
+            
+            Vector3 targetPoint = (mainCollider != null) 
+                ? mainCollider.ClosestPoint(transform.position) 
+                : mainBuilding.position;
+
+            float distToBuilding = Vector3.Distance(transform.position, targetPoint);
+            
+            if (distToBuilding < detectionRange)
             {
-                bestTarget = player;
-                closestDistance = distToPlayer;
+                bestTarget = mainBuilding;
+            }
+        }
+
+        // En deuxième priorité, on cherche les bâtiments
+        if (bestTarget == null) {
+            // On cherche les objets avec le tag "Building"
+            GameObject[] buildings = GameObject.FindGameObjectsWithTag(buildingTag);
+            foreach (GameObject bld in buildings)
+            {
+                Collider bldCollider = bld.GetComponent<Collider>();
+                Vector3 targetPoint = (bldCollider != null) 
+                ? bldCollider.ClosestPoint(transform.position) 
+                : bld.transform.position;
+
+                float distToBld = Vector3.Distance(transform.position, targetPoint);
+
+                if (distToBld < closestDistance)
+                {
+                    closestDistance = distToBld;
+                    bestTarget = bld.transform;
+                }
             }
         }
 
@@ -258,35 +285,14 @@ public abstract class Enemy : MonoBehaviour
             }
         }
 
-        // En troisième priorité, on cherche les bâtiments (sauf si on a déjà trouvé un joueur ou un allié à attaquer)
-        if (bestTarget == null) {
-            // On cherche les objets avec le tag "Building"
-            GameObject[] buildings = GameObject.FindGameObjectsWithTag(buildingTag);
-            foreach (GameObject bld in buildings)
-            {
-                Collider bldCollider = bld.GetComponent<Collider>();
-                Vector3 targetPoint = (bldCollider != null) 
-                ? bldCollider.ClosestPoint(transform.position) 
-                : bld.transform.position;
-
-                float distToBld = Vector3.Distance(transform.position, targetPoint);
-
-                if (distToBld < closestDistance)
-                {
-                    closestDistance = distToBld;
-                    bestTarget = bld.transform;
-                }
-            }
-        }
-
-
-        // On ne le check que si on n'a pas trouvé de cible plus urgente (joueur ou allié)
-        if (bestTarget == null && mainBuilding != null)
+        // On cherche enfin si le joueur est à portée
+        if (player != null && playerHealth != null && !playerHealth.IsDead)
         {
-            float distToBuilding = Vector3.Distance(transform.position, mainBuilding.position);
-            if (distToBuilding < detectionRange)
+            float distToPlayer = Vector3.Distance(transform.position, player.position);
+            if (distToPlayer < closestDistance)
             {
-                bestTarget = mainBuilding;
+                bestTarget = player;
+                closestDistance = distToPlayer;
             }
         }
 

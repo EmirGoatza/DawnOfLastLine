@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class UpgradeBuilding : MonoBehaviour
 {
@@ -24,7 +25,18 @@ public class UpgradeBuilding : MonoBehaviour
         bool inRange = ToolsSceneRange.IsWithinRange(transform, playerTransform, detectionRange);
         bool isPreparation = gameManager.currentPhase == GameManager.GamePhase.Preparation;
 
-        if (isPreparation && inRange)
+        bool holdInput =
+            (Gamepad.current != null && Gamepad.current.buttonNorth.isPressed) ||
+            (Keyboard.current != null && Keyboard.current.pKey.isPressed);
+
+        // Si le menu est fermé, on reset le flag
+        if (!UpgradeMenuManager.Instance.IsOpen)
+        {
+            playerIsHere = false;
+        }
+
+        // OUVERTURE : maintien
+        if (isPreparation && inRange && holdInput)
         {
             if (!playerIsHere)
             {
@@ -32,12 +44,16 @@ public class UpgradeBuilding : MonoBehaviour
                 UpgradeMenuManager.Instance.ShowMenu(this, availableUpgrades);
             }
         }
-        else if (playerIsHere)
+
+        // FERMETURE automatique si on sort de zone
+        if (playerIsHere && (!inRange || !isPreparation))
         {
             playerIsHere = false;
             UpgradeMenuManager.Instance.HideMenu();
         }
     }
+
+
 
     public void ApplyUpgrade(BuildingUpgradeData upgrade)
     {
