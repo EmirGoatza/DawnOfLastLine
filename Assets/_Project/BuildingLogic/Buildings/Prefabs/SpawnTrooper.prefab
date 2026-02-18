@@ -370,6 +370,7 @@ GameObject:
   - component: {fileID: 4491367664511415285}
   - component: {fileID: 4491367664512512309}
   - component: {fileID: 4491367664508404053}
+  - component: {fileID: 107363856537128107}
   m_Layer: 0
   m_Name: MedievalTentBig
   m_TagString: Untagged
@@ -473,6 +474,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 1c20290b98829a042b2bb65ca6f90c1b, type: 3}
+--- !u!65 &107363856537128107
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4491367664510513141}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 2, y: 2, z: 1.1950853}
+  m_Center: {x: -0.00000093482436, y: -1.665511e-10, z: 0.57623255}
 --- !u!1 &4491367664510513143
 GameObject:
   m_ObjectHideFlags: 0
@@ -1092,7 +1114,7 @@ MonoBehaviour:
   spline: {fileID: 0}
   unitPrefab: {fileID: 9007121007746849570, guid: f17444d87f1198345b82133b99d624c2, type: 3}
   spawnPoint: {fileID: 165832155993512822}
-  limit: 2
+  limit: 1
 --- !u!114 &-8675511101639888885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1141,7 +1163,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeBuilding
   detectionRange: 5
-  availableUpgrades: []
+  availableUpgrades:
+  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
+  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
+  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
+  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
+  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
+  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
 --- !u!65 &6278781439141796660
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1351,7 +1379,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: offset.y
-      value: 2
+      value: 2.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
