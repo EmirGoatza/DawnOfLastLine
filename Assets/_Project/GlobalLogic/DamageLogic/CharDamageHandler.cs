@@ -42,7 +42,7 @@ public class CharDamageHandler : DamageHandler
                     // omnivampirisme
                     if (stats != null && stats.omnivampirisme > 0 && sourceHealth != null)
                     {
-                        int healAmount = Mathf.RoundToInt(damageAmount * (stats.omnivampirisme / 100f));
+                        float healAmount = damageAmount * (stats.omnivampirisme / 100f);
                         sourceHealth.Heal(healAmount);
                     }
                     break; // on sort de la boucle dès qu’on a trouvé un type valide

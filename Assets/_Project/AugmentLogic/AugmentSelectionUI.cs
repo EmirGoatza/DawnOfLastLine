@@ -18,6 +18,7 @@ public class AugmentSelectionUI : MonoBehaviour
     private int currentIndex = 0;
     private float lastInputTime;
     private bool isActive = false;
+    private bool stickInUse = false;
 
 
     [Header("FadeIn/FadeOut")]
@@ -56,6 +57,7 @@ public class AugmentSelectionUI : MonoBehaviour
     public void Show()
     {
         Debug.Log("Affichage de l'UI de sélection d'Augment");
+        UpgradeMenuManager.Instance.HideMenu();
         if (cardPrefabs.Count == 0)
         {
             LoadAllPrefabs();
@@ -182,6 +184,7 @@ public class AugmentSelectionUI : MonoBehaviour
         if (Time.unscaledTime - lastInputTime < inputCooldown) return;
 
         float move = 0f;
+
         if (Keyboard.current != null)
         {
             if (Keyboard.current.rightArrowKey.wasPressedThisFrame) move = 1;
@@ -191,7 +194,16 @@ public class AugmentSelectionUI : MonoBehaviour
         if (Gamepad.current != null)
         {
             float stick = Gamepad.current.leftStick.x.ReadValue();
-            if (Mathf.Abs(stick) > 0.5f) move = Mathf.Sign(stick);
+
+            if (!stickInUse && Mathf.Abs(stick) > 0.5f)
+            {
+                move = Mathf.Sign(stick);
+                stickInUse = true; // on bloque
+            }
+            else if (Mathf.Abs(stick) < 0.2f)
+            {
+                stickInUse = false; // reset quand le stick revient au centre
+            }
         }
 
         if (move != 0)

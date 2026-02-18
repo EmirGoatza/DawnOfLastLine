@@ -1142,10 +1142,6 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Building
       objectReference: {fileID: 0}
-    - target: {fileID: 7521134790884278070, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
-      propertyPath: m_Convex
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8044645818953277044, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.76515
@@ -4162,21 +4158,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerProgressManager
   skillConfig: {fileID: 11400000, guid: be8b72bc42795724e919cee77ec7c657, type: 2}
-  _data:
-    totalXP: 0
-    level: 1
-    skillPoints: 0
-    fireUnlocked: 0
-    waterUnlocked: 0
-    electricityUnlocked: 0
-    fireSpecial1Unlocked: 0
-    fireSpecial2Unlocked: 0
-    waterSpecial1Unlocked: 0
-    waterSpecial2Unlocked: 0
-    electricitySpecial1Unlocked: 0
-    electricitySpecial2Unlocked: 0
-    totalGamesPlayed: 0
-    totalEnemiesKilled: 0
 --- !u!1 &1384483218
 GameObject:
   m_ObjectHideFlags: 0
@@ -4466,12 +4447,6 @@ MonoBehaviour:
   contentParent: {fileID: 1519708029}
   buttonPrefab: {fileID: 2505787869710046894, guid: c2bcfff7e58e522459faa4a35941198e, type: 3}
   inputCooldown: 0.2
-  buttons: []
-  currentBuilding: {fileID: 0}
-  currentIndex: 0
-  lastInputTime: 0
-  stickInUse: 0
-  isActive: 0
 --- !u!114 &1519708033
 MonoBehaviour:
   m_ObjectHideFlags: 0

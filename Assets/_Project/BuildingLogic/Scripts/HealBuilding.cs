@@ -12,6 +12,11 @@ public class HealBuilding : MonoBehaviour
     private Transform playerTransform;
     private PlayerMoney playerMoney;
 
+    private GameManager gameManager;
+
+
+
+
     void Start()
     {
         buildingHealth = GetComponent<Health>();
@@ -21,11 +26,11 @@ public class HealBuilding : MonoBehaviour
             playerTransform = player.transform;
             playerMoney = player.GetComponent<PlayerMoney>();
         }
+        gameManager = FindObjectOfType<GameManager>();
     }
 
     void Update()
     {
-
         bool pPressed = Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame;
         bool trianglePressed = Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame;
 
@@ -38,10 +43,10 @@ public class HealBuilding : MonoBehaviour
 
     private void TryHeal()
     {
-        if (buildingHealth == null || playerMoney == null || playerTransform == null) { return; }
+        if (buildingHealth == null || playerMoney == null || playerTransform == null || gameManager == null) { return; }
 
         bool inRange = ToolsSceneRange.IsWithinRange(transform, playerTransform, detectionRange);
-        if (!inRange)
+        if (!inRange || gameManager.currentPhase == GameManager.GamePhase.Preparation)
         {
             return;
         }

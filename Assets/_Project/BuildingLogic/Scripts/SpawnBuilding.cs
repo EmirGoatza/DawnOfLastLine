@@ -7,7 +7,8 @@ public class SpawnBuilding : Building
     public GameObject unitPrefab;
     public Transform spawnPoint;
     public int limit;
-    
+     
+
     protected override void AttackorSpawn()
     {
         if (unitPrefab != null && spawnPoint != null )

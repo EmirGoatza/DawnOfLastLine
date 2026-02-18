@@ -794,6 +794,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3306060150206650055}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5304413809218859039}
   m_SourcePrefab: {fileID: 100100000, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
 --- !u!4 &1421330606115067092 stripped
 Transform:
@@ -818,6 +821,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 50
+  regenerationRate: 0
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
@@ -838,7 +842,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicEnemy
   enemyName: 
   moveSpeed: 5
-  moneyDropped: 10
   rotationSpeed: 10
   moneyDropped: 10
   currentState: 0
@@ -847,13 +850,14 @@ MonoBehaviour:
   allyTag: Ally
   buildingTag: Building
   splineContainer: {fileID: 0}
+  sideOffset: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 0
   attackRange: 2
   attackCooldown: 2
   attackStopDuration: 2
-  damage: 1
+  damage: 2
 --- !u!114 &8351868733521863052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -956,3 +960,17 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 0, y: 0, z: 0}
   m_TimeToStationary: 0.5
+--- !u!114 &5304413809218859039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797574016506089070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94bc9b2c680f92e4c96bbf3b88059a9a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::XPSource
+  xpReward: 25
+  oneTimeOnly: 1
