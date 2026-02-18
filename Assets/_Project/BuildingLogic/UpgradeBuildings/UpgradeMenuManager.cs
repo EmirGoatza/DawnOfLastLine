@@ -40,6 +40,7 @@ public class UpgradeMenuManager : MonoBehaviour
         if (!isActive) return;
 
         HandleNavigation();
+        HandleMouseNavigation();
         HandleSelection();
     }
 
@@ -62,6 +63,10 @@ public class UpgradeMenuManager : MonoBehaviour
         }
         Time.timeScale = 0.4f;
 
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
     }
 
     public void HideMenu()
@@ -73,6 +78,8 @@ public class UpgradeMenuManager : MonoBehaviour
         if (playerMove != null)
             playerMove.canMove = true;
         Time.timeScale = 1f;
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     // On va faire spawn des boutons en cercle
@@ -144,6 +151,29 @@ public class UpgradeMenuManager : MonoBehaviour
             currentIndex = index;
             HighlightCurrent();
         }
+    }
+
+    void HandleMouseNavigation()
+    {
+        if (!Input.mousePresent) return;
+
+
+        for (int i = 0; i < buttons.Count; i++)
+        {
+            if (RectTransformUtility.RectangleContainsScreenPoint(
+                buttons[i].GetComponent<RectTransform>(),
+                Input.mousePosition,
+                null))
+            {
+                if (currentIndex != i)
+                {
+                    currentIndex = i;
+                    HighlightCurrent();
+                }
+                break;
+            }
+        }
+
     }
 
 
