@@ -70,8 +70,9 @@ public class BasicEnemy : Enemy
         Health targetHealth = currentTarget != null ? currentTarget.GetComponent<Health>() : null;
         if (targetHealth != null && !targetHealth.IsDead)
         {
-            targetHealth.TakeDamage(damage);
-            // Debug.Log($"<color=red>COMBAT ENNEMY :</color> {enemyName} inflige {damage} dégâts !");
+            DamageHandler.DamageInfo info = elementHandler.GetDamageInfo(damage);
+            targetHealth.TakeDamage(info);
+            // Debug.Log($"<color=red>COMBAT ENNEMY :</color> {enemyName} inflige {info.damage} dégâts !");
         }
 
         yield return new WaitForSeconds(attackStopDuration - 0.2f);

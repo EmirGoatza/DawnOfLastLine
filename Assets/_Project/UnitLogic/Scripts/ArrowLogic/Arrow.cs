@@ -3,12 +3,12 @@ using System.Collections.Generic;
 
 public class Arrow : MonoBehaviour
 {
-    [Header("Damage")]
-    public float damage = 20f;
+
+    [HideInInspector] public float damage;
     
     [Header("Lifetime")]
     public float lifetime = 10f; // Destroy after 10 seconds
-    
+    public ElementStates.ElementType  elementType;
     private bool hasHit = false;
     
     // Static list to track all arrows
@@ -18,7 +18,6 @@ public class Arrow : MonoBehaviour
     void OnEnable()
     {
         allArrows.Add(this);
-        
         // If we exceed max arrows, destroy the oldest one
         if(allArrows.Count > maxArrows)
         {
@@ -48,9 +47,14 @@ public class Arrow : MonoBehaviour
         if(collision.gameObject.CompareTag("Enemy"))
         {
             Health health = collision.gameObject.GetComponent<Health>();
+            DamageHandler.DamageInfo info = new DamageHandler.DamageInfo();
+            
+            info.damageAmount  = damage;
+            info.elementType = elementType;
+            
             if (health != null)
             {
-                health.TakeDamage(damage);
+                health.TakeDamage(info);
             }
             
             // Stop the arrow

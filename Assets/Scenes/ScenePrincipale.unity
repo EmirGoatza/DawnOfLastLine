@@ -2625,6 +2625,7 @@ MonoBehaviour:
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
+  elementHandler: {fileID: 0}
 --- !u!1 &894311623
 GameObject:
   m_ObjectHideFlags: 0
@@ -4471,7 +4472,7 @@ MonoBehaviour:
   contentParent: {fileID: 1519708029}
   buttonPrefab: {fileID: 2505787869710046894, guid: c2bcfff7e58e522459faa4a35941198e, type: 3}
   inputCooldown: 0.2
-  wheelRadius: 400
+  wheelRadius: 200
 --- !u!1 &1596301110
 GameObject:
   m_ObjectHideFlags: 0
@@ -4569,9 +4570,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatSystem
   slashPrefab: {fileID: 6389406066330802589, guid: 5ef8d476ac4025a4e85cc5e7c5004889, type: 3}
+  fireSlashPrefab: {fileID: 5942177893964023165, guid: 438c0b7b02dcafa4996592b62d22671f, type: 3}
+  electricitySlashPrefab: {fileID: 174940048960636371, guid: 80271a6cac0af2d4b91d8f165572ff1d, type: 3}
+  waterSlashPrefab: {fileID: 3533896497101703157, guid: 46c6677acc09125439befccd2d07f387, type: 3}
   slashSpawnPoint: {fileID: 363095305}
   hitboxLight: {fileID: 380803588}
   hitboxHeavy: {fileID: 748570833}
+  elementHandler: {fileID: 0}
 --- !u!4 &1664687021 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ec57a7c62e93bf34eb30016736ac1a88, type: 3}
@@ -4699,6 +4704,7 @@ MonoBehaviour:
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
+  elementHandler: {fileID: 0}
 --- !u!114 &1664687028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4737,6 +4743,19 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: ec57a7c62e93bf34eb30016736ac1a88, type: 3}
   m_PrefabInstance: {fileID: 1934533212}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1664687031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1664687018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
+  burnDamage: 10
 --- !u!224 &1819936621 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2816317974127677211, guid: 61587be752506d64d863df0633a7c563, type: 3}
@@ -5787,6 +5806,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ec57a7c62e93bf34eb30016736ac1a88, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1664687029}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ec57a7c62e93bf34eb30016736ac1a88, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1664687031}
   m_SourcePrefab: {fileID: 100100000, guid: ec57a7c62e93bf34eb30016736ac1a88, type: 3}
 --- !u!1 &1960935401
 GameObject:

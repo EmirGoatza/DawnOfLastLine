@@ -64,16 +64,22 @@ public class Health : MonoBehaviour
     void Update()
     {
         ApplyRegeneration();
+        ApplyBurn();
     }
 
+    public float DamageToTake(DamageHandler.DamageInfo damageInfo)
+    {
+        float amount = damageInfo.damageAmount;
+        float multiplier = elementHandler.DefenseValue(damageInfo.elementType);
+        
+        return amount * multiplier;
+    }
+    
     public void TakeDamage(DamageHandler.DamageInfo damageInfo)
     {
         if (IsDead) return;
 
-        float amount = damageInfo.damageAmount;
-        float multiplier = elementHandler.DefenseValue(damageInfo.elementType);
-        
-        amount *= multiplier;
+        float amount = DamageToTake(damageInfo);
         
         
         CurrentHealth -= amount;
@@ -125,8 +131,6 @@ public class Health : MonoBehaviour
         damageInfo.damageAmount = elementHandler.burnDamage;
 
         TakeDamage(damageInfo);
-        
-
     }
 
 }

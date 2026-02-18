@@ -1065,6 +1065,7 @@ GameObject:
   - component: {fileID: 7940502387291234216}
   - component: {fileID: 9171585834057530360}
   - component: {fileID: 6278781439141796660}
+  - component: {fileID: 8379720691949803862}
   m_Layer: 0
   m_Name: SpawnTrooper
   m_TagString: Building
@@ -1135,6 +1136,7 @@ MonoBehaviour:
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
+  elementHandler: {fileID: 0}
 --- !u!114 &7940502387291234216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1191,6 +1193,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 5, z: 4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8379720691949803862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6616982141859131882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
+  burnDamage: 0
 --- !u!1 &8912490017854022604
 GameObject:
   m_ObjectHideFlags: 0

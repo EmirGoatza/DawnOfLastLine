@@ -8,7 +8,10 @@ public class UnitController : MonoBehaviour
 {
     protected enum State { Idle, Wander, Chase, Attack }
 
+    
+    
     [Header("Stats")]
+    public float damage = 50;
     public float wanderRange = 10f;
     public float detectionRange = 15f;
     public float attackRange = 2f;  // Melee by default
@@ -29,6 +32,8 @@ public class UnitController : MonoBehaviour
     protected Vector3 wanderPoint;
     protected bool wanderPointSet = false;
     protected bool canAttack = true;
+    
+    public ElementHandler elementHandler;
 
 
     protected virtual void Awake()
@@ -49,8 +54,13 @@ public class UnitController : MonoBehaviour
                 mySpline = b.spline;
         }
 
+        if (elementHandler == null) elementHandler = GetComponent<ElementHandler>();
 
+    }
 
+    public ElementStates.ElementType GetElementType()
+    {
+        return elementHandler.GetType();
     }
 
     protected virtual void Update()

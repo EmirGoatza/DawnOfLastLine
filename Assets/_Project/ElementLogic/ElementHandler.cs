@@ -5,8 +5,7 @@ using System;
 
 public class ElementHandler : MonoBehaviour
 {
-
-
+    
     private ElementType state;
     private ElementEffect effect;
 
@@ -36,6 +35,15 @@ public class ElementHandler : MonoBehaviour
     public ElementEffect GetEffect()
     {
         return effect;
+    }
+
+    public DamageHandler.DamageInfo GetDamageInfo(float damage)
+    {
+        DamageHandler.DamageInfo info = new DamageHandler.DamageInfo();
+        
+        info.damageAmount  = damage;
+        info.elementType = GetType();
+        return info;
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
