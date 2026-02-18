@@ -845,8 +845,8 @@ MonoBehaviour:
   rotationSpeed: 10
   moneyDropped: 10
   currentState: 0
-  detectionRange: 15
-  avoidanceDistance: 1.2
+  detectionRange: 5
+  avoidanceDistance: 2
   allyTag: Ally
   buildingTag: Building
   splineContainer: {fileID: 0}
