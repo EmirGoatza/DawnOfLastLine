@@ -219,8 +219,8 @@ MonoBehaviour:
   inputCooldown: 0
   fadeInDuration: 3
   fadeOutDuration: 0.75
-  forceFirstCard: 0
-  forcedCardName: CardOmnivamp
+  forceFirstCard: 1
+  forcedCardName: CardMana
 --- !u!114 &194415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -450,7 +450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: offset.y
-      value: 2
+      value: 18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -703,6 +703,10 @@ PrefabInstance:
     - target: {fileID: 3277657776788879989, guid: 2bbbaa195caef594d8d91135965894b9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6715086831514710429, guid: 2bbbaa195caef594d8d91135965894b9, type: 3}
+      propertyPath: actOnTimer
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6715086831514710429, guid: 2bbbaa195caef594d8d91135965894b9, type: 3}
       propertyPath: playerTransform
@@ -1130,6 +1134,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 348186952598200801, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
+      propertyPath: limit
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 348186952598200801, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
+      propertyPath: actOnTimer
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5225870643400865798, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1137,26 +1149,6 @@ PrefabInstance:
     - target: {fileID: 6616982141859131882, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: m_Name
       value: SpawnTrooper
-      objectReference: {fileID: 0}
-    - target: {fileID: 6616982141859131882, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
-      propertyPath: m_TagString
-      value: Building
-      objectReference: {fileID: 0}
-    - target: {fileID: 7521134790884278070, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
-      propertyPath: m_Convex
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8044645818953277044, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.76515
-      objectReference: {fileID: 0}
-    - target: {fileID: 8044645818953277044, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.76515
-      objectReference: {fileID: 0}
-    - target: {fileID: 8044645818953277044, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.76515
       objectReference: {fileID: 0}
     - target: {fileID: 8044645818953277044, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1200,16 +1192,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9171585834057530360, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: availableUpgrades.Array.size
-      value: 2
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 9171585834057530360, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
-      propertyPath: 'availableUpgrades.Array.data[0]'
+      propertyPath: 'availableUpgrades.Array.data[5]'
       value: 
-      objectReference: {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
-    - target: {fileID: 9171585834057530360, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
-      propertyPath: 'availableUpgrades.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
+      objectReference: {fileID: 11400000, guid: 7f0ee429913292c47be34347430d7cf5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2560,6 +2548,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 11bd1fb5d38a6744e9de8b8702ea7b10, type: 3}
       insertIndex: -1
       addedObject: {fileID: 10926868}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 11bd1fb5d38a6744e9de8b8702ea7b10, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1375316287}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 11bd1fb5d38a6744e9de8b8702ea7b10, type: 3}
       insertIndex: -1
@@ -3117,35 +3108,35 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -9.158153
+        z: -9.805781
       TangentOut:
         x: 0
         y: 0
-        z: 9.284199
+        z: 11.770038
       Rotation:
         value:
-          x: -2.5126393e-10
-          y: 0.9997366
-          z: -5.7690597e-12
-          w: 0.022954112
+          x: -2.511806e-10
+          y: 0.9994253
+          z: -8.519618e-12
+          w: 0.0338988
     - Position:
-        x: 27.086344
+        x: 35.26552
         y: 0
-        z: -81.63543
+        z: -91.58567
       TangentIn:
         x: -0
         y: -0
-        z: -3.178514
+        z: -4.4559717
       TangentOut:
         x: 0
         y: 0
-        z: 3.178514
+        z: 4.4559717
       Rotation:
         value:
-          x: -4.9965643e-15
-          y: 0.96430695
-          z: -1.3719965e-15
-          w: 0.26478705
+          x: -4.9648934e-15
+          y: 0.9582778
+          z: -1.4809468e-15
+          w: 0.28583866
     m_MetaData:
     - Mode: 0
       Tension: 0.5
@@ -4072,6 +4063,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1290414846}
   m_CullTransparentMesh: 1
+--- !u!1 &1375316286
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1375316287}
+  m_Layer: 9
+  m_Name: RespawnMort
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1375316287
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1375316286}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.53, y: -0.02, z: 4.04}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 869022115}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1382439367
 GameObject:
   m_ObjectHideFlags: 0
@@ -4370,8 +4392,6 @@ GameObject:
   - component: {fileID: 1519708031}
   - component: {fileID: 1519708030}
   - component: {fileID: 1519708032}
-  - component: {fileID: 1519708033}
-  - component: {fileID: 1519708034}
   m_Layer: 5
   m_Name: UpgradeBuildingPanel
   m_TagString: Untagged
@@ -4451,44 +4471,6 @@ MonoBehaviour:
   contentParent: {fileID: 1519708029}
   buttonPrefab: {fileID: 2505787869710046894, guid: c2bcfff7e58e522459faa4a35941198e, type: 3}
   inputCooldown: 0.2
---- !u!114 &1519708033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1519708028}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
-  m_Padding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
-  m_ChildAlignment: 4
-  m_Spacing: 0
-  m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
-  m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
-  m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 0
-  m_ReverseArrangement: 0
---- !u!225 &1519708034
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1519708028}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
 --- !u!1 &1596301110
 GameObject:
   m_ObjectHideFlags: 0
@@ -4650,8 +4632,10 @@ MonoBehaviour:
   gravity: -20
   jumpHeight: 1.5
   dashForce: 20
+  dashCooldown: 1
   jumpCost: 1
   dashCost: 1
+  dashAttackWindow: 0.5
   canMove: 1
   animator: {fileID: 1664687030}
 --- !u!143 &1664687025
@@ -4692,7 +4676,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
   respawnDelay: 3
-  respawnPoint: {fileID: 0}
+  respawnPoint: {fileID: 1375316287}
   deathUI: {fileID: 1069323436}
   deathText: {fileID: 894311625}
 --- !u!114 &1664687027
@@ -4975,35 +4959,35 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -12.9761715
+        z: -13.157542
       TangentOut:
         x: 0
         y: 0
-        z: 12.928077
+        z: 13.991127
       Rotation:
         value:
-          x: -2.6564248e-10
-          y: -0.5772264
-          z: 3.7579617e-10
-          w: 0.8165842
+          x: -2.6752034e-10
+          y: -0.5813135
+          z: 3.744553e-10
+          w: 0.81367975
     - Position:
-        x: -97.331894
+        x: -104.421394
         y: 0
-        z: 3.0640059
+        z: -5.6084204
       TangentIn:
         x: -0
         y: -0
-        z: -7.956255
+        z: -9.063375
       TangentOut:
         x: 0
         y: 0
-        z: 7.956255
+        z: 9.063375
       Rotation:
         value:
-          x: 7.734101e-15
-          y: 0.91139007
-          z: -3.4923789e-15
-          w: -0.4115436
+          x: 7.768382e-15
+          y: 0.91547114
+          z: -3.4144934e-15
+          w: -0.40238363
     m_MetaData:
     - Mode: 0
       Tension: 0.5

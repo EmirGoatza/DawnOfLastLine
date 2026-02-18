@@ -18,7 +18,6 @@ public class PlayerCombat : MonoBehaviour
 
     private const string light = "Light";
     private const string heavy = "Heavy";
-    private const string dashAttack = "DashAttack";
 
     private float regenerationTimer = 0f;
     
@@ -50,11 +49,8 @@ public class PlayerCombat : MonoBehaviour
             bool isInLightLockedCombo = currentState.IsTag("LightLocked");
             bool isInHeavyLockedCombo = currentState.IsTag("HeavyLocked");
             
-            if (inputLight && charMove != null && charMove.CanDashAttack)
-            {
-                PerformDashAttack();
-            }
-            else if (inputLight && !isInLightLockedCombo)
+
+            if (inputLight && !isInLightLockedCombo)
             {
                 PerformCombo(light);
             }
@@ -86,26 +82,6 @@ public class PlayerCombat : MonoBehaviour
         }
         
         anim.SetTrigger(currentCombo);
-    }
-
-    void PerformDashAttack()
-    {
-        if (charMove != null) charMove.ConsumeDashAttackWindow();
-
-        isAttacking = true;
-        if (charMove != null) charMove.canMove = false;
-
-        FaceTarget();
-
-        int currentDamage = Mathf.RoundToInt(combatStats.baseDamage * 1.2f);
-
-        if (combatSystem != null)
-        {
-            combatSystem.setcurrentDamage(currentDamage);
-            combatSystem.setHeavy(dashAttack);
-        }
-
-        anim.SetTrigger(dashAttack);
     }
     
     void FaceTarget()

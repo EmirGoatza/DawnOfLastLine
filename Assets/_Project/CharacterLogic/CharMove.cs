@@ -207,15 +207,8 @@ public class CharMove : MonoBehaviour
     {
         isDashing = false;
         smoothInputVelocity = Vector2.zero;
-        StartCoroutine(DashAttackWindowRoutine());
     }
-
-    private IEnumerator DashAttackWindowRoutine()
-    {
-        CanDashAttack = true;
-        yield return new WaitForSeconds(dashAttackWindow);
-        CanDashAttack = false;
-    }
+    
 
     public void ConsumeDashAttackWindow()
     {
