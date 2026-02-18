@@ -450,7 +450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: offset.y
-      value: 2
+      value: 18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
