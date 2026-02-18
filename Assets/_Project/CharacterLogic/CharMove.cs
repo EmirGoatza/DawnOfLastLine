@@ -15,7 +15,6 @@ public class CharMove : MonoBehaviour
     [Header("Jump & Dash Physics")]
     public float jumpHeight = 1.5f;
     public float dashForce = 20f;
-    public float dashDuration = 0.2f;
     
     [Header("Stamina Costs")]
     public float jumpCost = 1f;
@@ -42,8 +41,9 @@ public class CharMove : MonoBehaviour
     // Logique Dash/Sprint
     private float sprintButtonDownTime;
     private bool sprintButtonHeld;
-    private float lastDashTime;
-    private bool isDashing;
+
+    private bool isDashing = false; 
+    private Vector3 dashDirection;
     private const float SPRINT_THRESHOLD = 0.25f;
 
     void Start()
@@ -63,7 +63,11 @@ public class CharMove : MonoBehaviour
     void Update()
     {
         if(health != null && health.IsDead) return;
-        if (isDashing) return;
+        if (isDashing)
+        {
+            HandleDashMovement();
+            return;
+        }
 
         ApplyGravity();
 
@@ -144,7 +148,7 @@ public class CharMove : MonoBehaviour
                 if (charStam.HasStamina(dashCost))
                 {
                     charStam.UseStamina(dashCost);
-                    StartCoroutine(PerformDash());
+                    PerformDash();
                 }
             }
         }
@@ -167,13 +171,11 @@ public class CharMove : MonoBehaviour
         if (animator != null) animator.SetTrigger("Jump");
     }
 
-    IEnumerator PerformDash()
+    void PerformDash()
     {
         isDashing = true;
-        if (animator != null) animator.SetTrigger("Dash");
-
-        float startTime = Time.time;
-        Vector3 dashDirection = transform.forward; 
+        
+        dashDirection = transform.forward;
 
         if (currentInputVector.magnitude > 0.1f)
         {
@@ -184,18 +186,23 @@ public class CharMove : MonoBehaviour
 
             dashDirection = (camForward * currentInputVector.y) + (camRight * currentInputVector.x);
             dashDirection.Normalize();
+            
             transform.rotation = Quaternion.LookRotation(dashDirection);
         }
-
-        verticalVelocity = 0f;
-
-        while (Time.time < startTime + dashDuration)
-        {
-            controller.Move(dashDirection * dashForce * Time.deltaTime);
-            yield return null;
-        }
+        if (animator != null) animator.SetTrigger("Dash");
         
+        verticalVelocity = 0f;
+    }
+
+    void HandleDashMovement()
+    {
+        controller.Move(dashDirection * dashForce * Time.deltaTime);
+    }
+
+    public void OnDashEnd()
+    {
         isDashing = false;
+        smoothInputVelocity = Vector2.zero; 
     }
 
     void ApplyGravity()
