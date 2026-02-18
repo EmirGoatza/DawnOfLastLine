@@ -15,7 +15,7 @@ public class UpgradeMenuManager : MonoBehaviour
     private List<UpgradeButtonUI> buttons = new();
     private UpgradeBuilding currentBuilding;
 
-    private int currentIndex = 0;
+    private int currentIndex = -1;
     private float lastInputTime;
     private bool stickInUse = false;
     private bool isActive = false;
@@ -24,7 +24,7 @@ public class UpgradeMenuManager : MonoBehaviour
 
     private CharMove playerMove;
 
-
+    const float deadZone = 0.5f;
 
     void Awake()
     {
@@ -49,10 +49,11 @@ public class UpgradeMenuManager : MonoBehaviour
 
         SpawnButtons(upgrades);
 
-        currentIndex = 0;
+        currentIndex = -1;
         HighlightCurrent();
         playerMove = FindObjectOfType<CharMove>();
-        if (playerMove != null){
+        if (playerMove != null)
+        {
             playerMove.canMove = false;
             playerMove.ForceIdle();
         }
@@ -118,8 +119,15 @@ public class UpgradeMenuManager : MonoBehaviour
 
         Vector2 stick = Gamepad.current.leftStick.ReadValue();
 
-        if (stick.magnitude < 0.4f)
+        if (stick.magnitude < deadZone)
+        {
+            if (currentIndex != -1)
+            {
+                currentIndex = -1;
+                HighlightCurrent();
+            }
             return;
+        }
 
         float angle = Mathf.Atan2(stick.y, stick.x) * Mathf.Rad2Deg;
 
@@ -134,6 +142,7 @@ public class UpgradeMenuManager : MonoBehaviour
             HighlightCurrent();
         }
     }
+
 
     void HandleSelection()
     {
