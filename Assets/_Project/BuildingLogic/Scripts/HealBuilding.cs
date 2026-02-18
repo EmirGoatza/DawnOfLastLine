@@ -41,7 +41,7 @@ public class HealBuilding : MonoBehaviour
         }
     }
 
-    private void TryHeal()
+    public void TryHeal()
     {
         if (buildingHealth == null || playerMoney == null || playerTransform == null || gameManager == null) { return; }
 

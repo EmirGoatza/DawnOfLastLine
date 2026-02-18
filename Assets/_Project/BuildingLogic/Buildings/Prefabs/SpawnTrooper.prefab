@@ -1107,7 +1107,7 @@ MonoBehaviour:
   level1model: {fileID: 4491367664510513139}
   level2model: {fileID: 5823771145333282374}
   level3model: {fileID: 6058527030581125344}
-  countdown: 5
+  countdown: 10
   playerTransform: {fileID: 0}
   actOnTimer: 0
   distance: 10
