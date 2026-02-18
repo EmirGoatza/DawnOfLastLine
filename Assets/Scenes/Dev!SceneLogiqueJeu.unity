@@ -1239,35 +1239,35 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -12.9761715
+        z: -13.260864
       TangentOut:
         x: 0
         y: 0
-        z: 12.928077
+        z: 14.264352
       Rotation:
         value:
-          x: -2.6564248e-10
-          y: -0.5772264
-          z: 3.7579617e-10
-          w: 0.8165842
+          x: -2.6729177e-10
+          y: -0.58081335
+          z: 3.746218e-10
+          w: 0.81403685
     - Position:
-        x: -97.331894
+        x: -106.13139
         y: 0
-        z: 3.0640059
+        z: -6.8684206
       TangentIn:
         x: -0
         y: -0
-        z: -7.956255
+        z: -9.274585
       TangentOut:
         x: 0
         y: 0
-        z: 7.956255
+        z: 9.274585
       Rotation:
         value:
-          x: 7.734101e-15
-          y: 0.91139007
-          z: -3.4923789e-15
-          w: -0.4115436
+          x: 7.764363e-15
+          y: 0.9149759
+          z: -3.4241188e-15
+          w: -0.40350845
     m_MetaData:
     - Mode: 0
       Tension: 0.5
@@ -2377,41 +2377,61 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -9.158153
+        z: -8.778552
       TangentOut:
         x: 0
         y: 0
-        z: 9.284199
+        z: 8.080713
       Rotation:
         value:
-          x: -2.5126393e-10
-          y: 0.9997366
-          z: -5.7690597e-12
-          w: 0.022954112
+          x: -2.512752e-10
+          y: 0.9998633
+          z: -4.153831e-12
+          w: 0.016528746
     - Position:
-        x: 27.086344
+        x: 23.653793
         y: 0
-        z: -81.63543
+        z: -77.17537
+      TangentIn:
+        x: 0
+        y: 0
+        z: -7.5970163
+      TangentOut:
+        x: 0.00000023841858
+        y: 5.551115e-17
+        z: 2.728797
+      Rotation:
+        value:
+          x: -2.373069e-10
+          y: 0.94418186
+          z: -8.279632e-11
+          w: 0.3294248
+    - Position:
+        x: 32.905518
+        y: 0
+        z: -92.65567
       TangentIn:
         x: -0
         y: -0
-        z: -3.178514
+        z: -1.8034248
       TangentOut:
         x: 0
         y: 0
-        z: 3.178514
+        z: 1.8034248
       Rotation:
         value:
-          x: -4.9965643e-15
-          y: 0.96430695
-          z: -1.3719965e-15
-          w: 0.26478705
+          x: -4.9496874e-15
+          y: 0.9639459
+          z: -1.3663661e-15
+          w: 0.2660982
     m_MetaData:
     - Mode: 0
       Tension: 0.5
     - Mode: 2
       Tension: 0.5
     - Mode: 0
+      Tension: 0.5
+    - Mode: 4
       Tension: 0.5
     - Mode: 0
       Tension: 0.5
@@ -6235,7 +6255,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 8, y: 14, z: 6}
+  m_Size: {x: 9, y: 14, z: 6}
   m_Center: {x: -2, y: 7.5, z: 1}
 --- !u!114 &1920391798
 MonoBehaviour:

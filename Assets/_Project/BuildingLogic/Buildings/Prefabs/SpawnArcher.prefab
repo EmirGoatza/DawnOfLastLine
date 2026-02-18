@@ -224,6 +224,7 @@ GameObject:
   - component: {fileID: -6514562071535121370}
   - component: {fileID: 487955321882384982}
   - component: {fileID: 9041991869026405240}
+  - component: {fileID: -5317149412583312416}
   m_Layer: 0
   m_Name: SpawnArcher
   m_TagString: Building
@@ -323,6 +324,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeBuilding
   detectionRange: 5
   availableUpgrades: []
+--- !u!65 &-5317149412583312416
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6823125488924625524}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4, y: 5, z: 4}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8845728030477588233
 GameObject:
   m_ObjectHideFlags: 0

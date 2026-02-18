@@ -227,7 +227,14 @@ public abstract class Enemy : MonoBehaviour
         // On cherche d'aboprd si le bâtiment principal est à portée, c'est la cible prioritaire pour les ennemis
         if (bestTarget == null && mainBuilding != null)
         {
-            float distToBuilding = Vector3.Distance(transform.position, mainBuilding.position);
+            Collider mainCollider = mainBuilding.GetComponent<Collider>();
+            
+            Vector3 targetPoint = (mainCollider != null) 
+                ? mainCollider.ClosestPoint(transform.position) 
+                : mainBuilding.position;
+
+            float distToBuilding = Vector3.Distance(transform.position, targetPoint);
+            
             if (distToBuilding < detectionRange)
             {
                 bestTarget = mainBuilding;
