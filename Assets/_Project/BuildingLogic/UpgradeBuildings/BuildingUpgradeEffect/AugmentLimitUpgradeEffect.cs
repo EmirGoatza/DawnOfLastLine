@@ -10,6 +10,7 @@ public class AugmentLimitUpgradeEffect : BuildingUpgradeEffect
         SpawnBuilding spawnBuilding = building.GetComponent<SpawnBuilding>();
         if (spawnBuilding != null)
         {
+            Debug.Log($"[Upgrade] Applying Augment Limit Upgrade to {building.name}. Current limit: {spawnBuilding.limit}");
             spawnBuilding.limit += additionalAugments;
             Debug.Log($"[Upgrade] {building.name} -> Augment limit increased by {additionalAugments}. New limit: {spawnBuilding.limit}");
         }
