@@ -845,7 +845,7 @@ MonoBehaviour:
   rotationSpeed: 10
   moneyDropped: 10
   currentState: 0
-  detectionRange: 20
+  detectionRange: 8
   avoidanceDistance: 1.2
   allyTag: Ally
   buildingTag: Building
