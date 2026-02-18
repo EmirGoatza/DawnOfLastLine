@@ -119,8 +119,10 @@ public class PlayerRespawn : MonoBehaviour
 
         // Réactive collisions
         foreach (var c in colliders)
+        {
+            
             c.enabled = true;
-
+        }
         if (CameraManager.Instance != null)
         {
             // On attend que la transition de retour soit finie pour rendre le contrôle
