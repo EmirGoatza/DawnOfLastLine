@@ -1216,7 +1216,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9171585834057530360, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: availableUpgrades.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 9171585834057530360, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: 'availableUpgrades.Array.data[0]'
@@ -1224,6 +1224,10 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
     - target: {fileID: 9171585834057530360, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: 'availableUpgrades.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
+    - target: {fileID: 9171585834057530360, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
+      propertyPath: 'availableUpgrades.Array.data[2]'
       value: 
       objectReference: {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
     m_RemovedComponents: []
@@ -4423,8 +4427,6 @@ GameObject:
   - component: {fileID: 1519708031}
   - component: {fileID: 1519708030}
   - component: {fileID: 1519708032}
-  - component: {fileID: 1519708033}
-  - component: {fileID: 1519708034}
   m_Layer: 5
   m_Name: UpgradeBuildingPanel
   m_TagString: Untagged
@@ -4504,44 +4506,7 @@ MonoBehaviour:
   contentParent: {fileID: 1519708029}
   buttonPrefab: {fileID: 2505787869710046894, guid: c2bcfff7e58e522459faa4a35941198e, type: 3}
   inputCooldown: 0.2
---- !u!114 &1519708033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1519708028}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
-  m_Padding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
-  m_ChildAlignment: 4
-  m_Spacing: 0
-  m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
-  m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
-  m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 0
-  m_ReverseArrangement: 0
---- !u!225 &1519708034
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1519708028}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
+  wheelRadius: 200
 --- !u!1 &1596301110
 GameObject:
   m_ObjectHideFlags: 0
@@ -4729,6 +4694,7 @@ MonoBehaviour:
   gravity: -20
   jumpHeight: 1.5
   dashForce: 20
+  dashCooldown: 1
   jumpCost: 1
   dashCost: 1
   canMove: 1
