@@ -31,7 +31,7 @@ public class HealBuilding : MonoBehaviour
 
     void Update()
     {
-        bool pPressed = Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame;
+        bool pPressed = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
         bool trianglePressed = Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame;
 
 

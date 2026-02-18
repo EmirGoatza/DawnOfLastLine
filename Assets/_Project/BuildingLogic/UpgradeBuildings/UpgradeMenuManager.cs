@@ -186,7 +186,7 @@ public class UpgradeMenuManager : MonoBehaviour
             released = true;
         }
 
-        if (Keyboard.current != null && Keyboard.current.pKey.wasReleasedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.eKey.wasReleasedThisFrame)
             released = true;
 
         if (!released) return;

@@ -27,7 +27,7 @@ public class UpgradeBuilding : MonoBehaviour
 
         bool holdInput =
             (Gamepad.current != null && Gamepad.current.buttonNorth.isPressed) ||
-            (Keyboard.current != null && Keyboard.current.pKey.isPressed);
+            (Keyboard.current != null && Keyboard.current.eKey.isPressed);
 
         // Si le menu est fermé, on reset le flag
         if (!UpgradeMenuManager.Instance.IsOpen)
