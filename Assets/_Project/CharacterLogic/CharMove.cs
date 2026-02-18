@@ -15,6 +15,10 @@ public class CharMove : MonoBehaviour
     [Header("Jump & Dash Physics")]
     public float jumpHeight = 1.5f;
     public float dashForce = 20f;
+
+    [Header("Cooldown")]
+    public float dashCooldown = 1.0f;
+    private float nextDashTime = 0f;
     
     [Header("Stamina Costs")]
     public float jumpCost = 1f;
@@ -143,7 +147,7 @@ public class CharMove : MonoBehaviour
             sprintButtonHeld = false;
             IsRunning = false; 
 
-            if (holdDuration < SPRINT_THRESHOLD)
+            if (holdDuration < SPRINT_THRESHOLD && !isDashing && Time.time >= nextDashTime)
             {
                 if (charStam.HasStamina(dashCost))
                 {
@@ -175,6 +179,7 @@ public class CharMove : MonoBehaviour
     {
         isDashing = true;
         
+        nextDashTime = Time.time + dashCooldown;
         dashDirection = transform.forward;
 
         if (currentInputVector.magnitude > 0.1f)
