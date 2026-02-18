@@ -56,6 +56,7 @@ public class UpgradeMenuManager : MonoBehaviour
             playerMove.canMove = false;
             playerMove.ForceIdle();
         }
+        Time.timeScale = 0.4f;
 
     }
 
@@ -67,6 +68,7 @@ public class UpgradeMenuManager : MonoBehaviour
         currentBuilding = null;
         if (playerMove != null)
             playerMove.canMove = true;
+        Time.timeScale = 1f;
     }
 
     // On va faire spawn des boutons en cercle

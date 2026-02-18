@@ -1216,7 +1216,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9171585834057530360, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: availableUpgrades.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 9171585834057530360, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: 'availableUpgrades.Array.data[0]'
@@ -1228,6 +1228,10 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
     - target: {fileID: 9171585834057530360, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: 'availableUpgrades.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
+    - target: {fileID: 9171585834057530360, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
+      propertyPath: 'availableUpgrades.Array.data[3]'
       value: 
       objectReference: {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
     m_RemovedComponents: []
