@@ -11,12 +11,18 @@ public class DamageHandler : MonoBehaviour
         Enemy,
         Ally
     }
+
+    public struct DamageInfo
+    {
+        public float damageAmount;
+        public ElementStates.ElementType elementType;
+    }
     
     [Header("Durée de la hitbox")]
     [Tooltip("Temps en secondes avant que le collider ne se désactive.")]
     public float activeDuration = 0.05f;
 
-    [HideInInspector] public int damageAmount;
+    [HideInInspector] public DamageInfo damageInfo = new DamageInfo();
     
     protected Collider myCollider;
     protected HashSet<GameObject> hitEnemies = new HashSet<GameObject>();
@@ -33,10 +39,12 @@ public class DamageHandler : MonoBehaviour
             myCollider.enabled = false; // collider désactivé par défaut
     }
     
-    public void ActivateHitbox(int damage)
+    public void ActivateHitbox(DamageInfo damageInfo)
     {
         // Debug.Log($"[ACTIVATE] ActivateHitbox called. Clearing list. Previous count: {hitEnemies.Count}");
-        damageAmount = damage;
+        this.damageInfo.damageAmount = damageInfo.damageAmount;
+        this.damageInfo.elementType = damageInfo.elementType;
+        
         hitEnemies.Clear();
         // Debug.Log($"[ACTIVATE] List cleared. New count: {hitEnemies.Count}");
 
@@ -78,7 +86,7 @@ public class DamageHandler : MonoBehaviour
                     (t == TargetType.Player && other.CompareTag("Player")) ||
                     (t == TargetType.Ally && other.CompareTag("Ally")))
                 {
-                    targetHealth.TakeDamage(damageAmount);
+                    targetHealth.TakeDamage(damageInfo);
                     hitEnemies.Add(other.gameObject);
                     
                     break; // on sort de la boucle dès qu’on a trouvé un type valide
