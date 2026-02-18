@@ -6,6 +6,8 @@ public class UpgradeBuilding : MonoBehaviour
     private Transform playerTransform;
     [SerializeField] private float detectionRange = 5f;
 
+    [SerializeField] private BuildingUpgradeData[] availableUpgrades;
+
     private bool playerIsHere = false;
 
     void Start()
@@ -27,7 +29,7 @@ public class UpgradeBuilding : MonoBehaviour
             if (!playerIsHere)
             {
                 playerIsHere = true;
-                UpgradeMenuManager.Instance.ShowMenu();
+                UpgradeMenuManager.Instance.ShowMenu(this, availableUpgrades);
             }
         }
         else if (playerIsHere)
@@ -35,5 +37,10 @@ public class UpgradeBuilding : MonoBehaviour
             playerIsHere = false;
             UpgradeMenuManager.Instance.HideMenu();
         }
+    }
+
+    public void ApplyUpgrade(BuildingUpgradeData upgrade)
+    {
+        upgrade.effect.Apply(gameObject);
     }
 }

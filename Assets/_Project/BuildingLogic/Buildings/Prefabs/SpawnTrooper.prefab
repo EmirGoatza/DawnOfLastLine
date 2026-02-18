@@ -1040,8 +1040,8 @@ GameObject:
   - component: {fileID: 8044645818953277044}
   - component: {fileID: 348186952598200801}
   - component: {fileID: -8675511101639888885}
-  - component: {fileID: 9171585834057530360}
   - component: {fileID: 7940502387291234216}
+  - component: {fileID: 9171585834057530360}
   m_Layer: 0
   m_Name: SpawnTrooper
   m_TagString: Building
@@ -1112,19 +1112,6 @@ MonoBehaviour:
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &9171585834057530360
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6616982141859131882}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8219432cb32530042aded0b92cfb26da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgradeBuilding
-  detectionRange: 5
 --- !u!114 &7940502387291234216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1140,6 +1127,20 @@ MonoBehaviour:
   healAmount: 10
   healCost: 20
   detectionRange: 5
+--- !u!114 &9171585834057530360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6616982141859131882}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8219432cb32530042aded0b92cfb26da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeBuilding
+  detectionRange: 5
+  availableUpgrades: []
 --- !u!1 &8912490017854022604
 GameObject:
   m_ObjectHideFlags: 0
