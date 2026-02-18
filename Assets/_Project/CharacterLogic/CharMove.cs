@@ -17,12 +17,16 @@ public class CharMove : MonoBehaviour
     public float dashForce = 20f;
 
     [Header("Cooldown")]
-    public float dashCooldown = 1.0f;
+    public float dashCooldown = 0.8f;
     private float nextDashTime = 0f;
     
     [Header("Stamina Costs")]
     public float jumpCost = 1f;
     public float dashCost = 1f;
+
+    [Header("Combat Interaction")]
+    public float dashAttackWindow = 0.5f;
+    public bool CanDashAttack { get; private set; }
 
     [Header("State")]
     public bool IsRunning { get; private set; }
@@ -42,7 +46,6 @@ public class CharMove : MonoBehaviour
     private Vector2 smoothInputVelocity; 
     private float smoothInputSpeed = 0.1f;
 
-    // Logique Dash/Sprint
     private float sprintButtonDownTime;
     private bool sprintButtonHeld;
 
@@ -96,7 +99,6 @@ public class CharMove : MonoBehaviour
         bool sprintBtnUp = false;
         bool sprintBtnIsPressed = false;
 
-        // --- CLAVIER ---
         if (Keyboard.current != null)
         {
             if (Keyboard.current.wKey.isPressed) targetInput.y = 1;
@@ -111,7 +113,6 @@ public class CharMove : MonoBehaviour
             if (Keyboard.current.leftShiftKey.isPressed) sprintBtnIsPressed = true;
         }
 
-        // --- MANETTE ---
         if (Gamepad.current != null)
         {
             Vector2 stickInput = Gamepad.current.leftStick.ReadValue();
@@ -124,7 +125,6 @@ public class CharMove : MonoBehaviour
             if (Gamepad.current.buttonEast.isPressed) sprintBtnIsPressed = true;
         }
 
-        // --- SAUT ---
         if (jumpPressed)
         {
             if (charStam.HasStamina(jumpCost))
@@ -134,7 +134,6 @@ public class CharMove : MonoBehaviour
             }
         }
 
-        // --- DASH ---
         if (sprintBtnDown)
         {
             sprintButtonDownTime = Time.time;
@@ -207,7 +206,20 @@ public class CharMove : MonoBehaviour
     public void OnDashEnd()
     {
         isDashing = false;
-        smoothInputVelocity = Vector2.zero; 
+        smoothInputVelocity = Vector2.zero;
+        StartCoroutine(DashAttackWindowRoutine());
+    }
+
+    private IEnumerator DashAttackWindowRoutine()
+    {
+        CanDashAttack = true;
+        yield return new WaitForSeconds(dashAttackWindow);
+        CanDashAttack = false;
+    }
+
+    public void ConsumeDashAttackWindow()
+    {
+        CanDashAttack = false;
     }
 
     void ApplyGravity()

@@ -8,25 +8,19 @@ public class PlayerCombat : MonoBehaviour
     public PlayerStats combatStats = new PlayerStats();
     
     [Header("Scaling")]
-    [Tooltip("Grossissement du VFX pour l'attaque lourde")]
     public float heavyScaleMultiplier = 1.5f;
 
     private CombatSystem combatSystem;
-    
-
     private bool isAttacking = false;
-
-
     private CharMove charMove;
     private EnemyTarget targeting;
     private Animator anim;
 
     private const string light = "Light";
     private const string heavy = "Heavy";
-
+    private const string dashAttack = "DashAttack";
 
     private float regenerationTimer = 0f;
-    
     
     void Start()
     {
@@ -56,13 +50,17 @@ public class PlayerCombat : MonoBehaviour
             bool isInLightLockedCombo = currentState.IsTag("LightLocked");
             bool isInHeavyLockedCombo = currentState.IsTag("HeavyLocked");
             
-            if (inputLight && !isInLightLockedCombo)
+            if (inputLight && charMove != null && charMove.CanDashAttack)
             {
-                    PerformCombo(light);
+                PerformDashAttack();
+            }
+            else if (inputLight && !isInLightLockedCombo)
+            {
+                PerformCombo(light);
             }
             else if (inputHeavy && !isInHeavyLockedCombo)
             {
-                    PerformCombo(heavy);
+                PerformCombo(heavy);
             }
         }
     }
@@ -71,7 +69,6 @@ public class PlayerCombat : MonoBehaviour
     {
         isAttacking = true;
         if (charMove != null) charMove.canMove = false;
-
         
         FaceTarget();
 
@@ -82,20 +79,33 @@ public class PlayerCombat : MonoBehaviour
             currentDamage = Mathf.RoundToInt(combatStats.baseDamage * combatStats.heavyMultiplier);
         }
         
-        
         if (combatSystem != null)
         {
             combatSystem.setcurrentDamage(currentDamage);
             combatSystem.setHeavy(currentCombo);
-            //OnAttackVFXCall();
-        }
-        else
-        {
-            Debug.LogError("Pas de CombatSystem trouvé !");
         }
         
         anim.SetTrigger(currentCombo);
+    }
 
+    void PerformDashAttack()
+    {
+        if (charMove != null) charMove.ConsumeDashAttackWindow();
+
+        isAttacking = true;
+        if (charMove != null) charMove.canMove = false;
+
+        FaceTarget();
+
+        int currentDamage = Mathf.RoundToInt(combatStats.baseDamage * 1.2f);
+
+        if (combatSystem != null)
+        {
+            combatSystem.setcurrentDamage(currentDamage);
+            combatSystem.setHeavy(dashAttack);
+        }
+
+        anim.SetTrigger(dashAttack);
     }
     
     void FaceTarget()
@@ -140,5 +150,4 @@ public class PlayerCombat : MonoBehaviour
     {
         if (charMove != null && !isAttacking) charMove.canMove = true;
     }
-    
 }
