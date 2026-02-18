@@ -15,5 +15,5 @@ MonoBehaviour:
   upgradeName: Renfort
   description: +1 sur la limite de soldats
   cost: 10
-  icon: {fileID: 21300000, guid: f158b96f072ca2f4296d28cedf3559d8, type: 3}
+  icon: {fileID: 21300000, guid: 0f90a1b7d33780d439e3b279d4ac4d02, type: 3}
   effect: {fileID: 11400000, guid: 030f0624093e26148bccb3534f6abc30, type: 2}
