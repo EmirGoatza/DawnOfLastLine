@@ -1158,6 +1158,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Building
       objectReference: {fileID: 0}
+    - target: {fileID: 7521134790884278070, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
+      propertyPath: m_Convex
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8044645818953277044, guid: 9f73f8881ae935a49963941b60b8488c, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.76515
@@ -4725,7 +4729,6 @@ MonoBehaviour:
   gravity: -20
   jumpHeight: 1.5
   dashForce: 20
-  dashDuration: 0.2
   jumpCost: 1
   dashCost: 1
   canMove: 1
