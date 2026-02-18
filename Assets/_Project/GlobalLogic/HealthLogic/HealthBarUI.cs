@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class HealthBarUI : MonoBehaviour
 {
     [SerializeField] private Slider slider;
-    [SerializeField] private Vector3 offset = new Vector3(0, 0.5f, 0); // Petit décalage au-dessus de la tête
+    [SerializeField] private Vector3 offset = new Vector3(0, 5f, 0); // Petit décalage au-dessus de la tête
     
     private Health healthComponent;
     private Transform targetTransform;
@@ -48,10 +48,10 @@ public class HealthBarUI : MonoBehaviour
 
     private void PositionAboveParent()
     {
-        Collider col = targetTransform.GetComponent<Collider>();
-        float yOffset = (col != null) ? col.bounds.size.y : 2f; 
+        // Collider col = targetTransform.GetComponent<Collider>();
+        // float yOffset = (col != null) ? col.bounds.size.y : 2f; 
 
-        transform.position = targetTransform.position + Vector3.up * yOffset + offset;
+        transform.position = targetTransform.position + offset;
     }
 
     private void RotateTowardsCamera()

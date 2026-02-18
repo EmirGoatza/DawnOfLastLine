@@ -112,6 +112,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7888834283215505962, guid: 1a1006f067fb669418e135425b937a49, type: 3}
+      propertyPath: offset.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8292134640948913639, guid: 1a1006f067fb669418e135425b937a49, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -160,15 +164,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.9762
+      value: 57.09357
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.42683
+      value: 28.5585
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.44285
+      value: -22.66925
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -857,7 +861,7 @@ MonoBehaviour:
   attackRange: 2
   attackCooldown: 2
   attackStopDuration: 2
-  damage: 50
+  damage: 10
 --- !u!114 &8351868733521863052
 MonoBehaviour:
   m_ObjectHideFlags: 0

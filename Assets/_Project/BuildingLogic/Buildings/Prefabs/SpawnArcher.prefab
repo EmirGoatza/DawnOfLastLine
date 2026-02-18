@@ -269,7 +269,7 @@ MonoBehaviour:
   level3model: {fileID: 406116291149891021}
   countdown: 5
   playerTransform: {fileID: 0}
-  actOnTimer: 0
+  actOnTimer: 1
   distance: 10
   spline: {fileID: 0}
   unitPrefab: {fileID: 7058218765552840809, guid: df7fe77c70483534690ed76529a86f57, type: 3}
@@ -789,6 +789,10 @@ PrefabInstance:
     - target: {fileID: 7653446958712595510, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: offset.y
+      value: 2.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
