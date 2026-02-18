@@ -15,6 +15,8 @@ public class UpgradeMenuManager : MonoBehaviour
     private List<UpgradeButtonUI> buttons = new();
     private UpgradeBuilding currentBuilding;
 
+    private PlayerMoney playerMoney;
+
     private int currentIndex = -1;
     private float lastInputTime;
     private bool stickInUse = false;
@@ -30,6 +32,7 @@ public class UpgradeMenuManager : MonoBehaviour
     {
         Instance = this;
         gameObject.SetActive(false);
+        playerMoney = FindObjectOfType<PlayerMoney>();
     }
 
     void Update()
@@ -161,7 +164,16 @@ public class UpgradeMenuManager : MonoBehaviour
         if (currentIndex >= 0 && currentIndex < buttons.Count)
         {
             var selectedUpgrade = buttons[currentIndex].upgradeData;
-            currentBuilding.ApplyUpgrade(selectedUpgrade);
+            if (playerMoney != null && playerMoney.Spend(selectedUpgrade.cost))
+            {
+                currentBuilding.ApplyUpgrade(selectedUpgrade);
+            }
+            else
+            {
+                Debug.Log("Not enough money");
+                HideMenu();
+                return; // on ne ferme pas le menu
+            }
         }
 
         HideMenu();
