@@ -36,13 +36,14 @@ public class CharDamageHandler : DamageHandler
                     (t == TargetType.Player && other.CompareTag("Player")) ||
                     (t == TargetType.Ally && other.CompareTag("Ally")))
                 {
-                    targetHealth.TakeDamage(damageAmount);
+                    //DamageInfo info = elementhandler
+                    targetHealth.TakeDamage(damageInfo);
                     hitEnemies.Add(other.gameObject);
 
                     // omnivampirisme
                     if (stats != null && stats.omnivampirisme > 0 && sourceHealth != null)
                     {
-                        float healAmount = damageAmount * (stats.omnivampirisme / 100f);
+                        float healAmount = targetHealth.DamageToTake(damageInfo) * (stats.omnivampirisme / 100f);
                         sourceHealth.Heal(healAmount);
                     }
                     break; // on sort de la boucle dès qu’on a trouvé un type valide

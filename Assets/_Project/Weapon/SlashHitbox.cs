@@ -49,8 +49,11 @@ public class SlashHitbox : MonoBehaviour
 
         if (enemyHealth != null)
         {
+            DamageHandler.DamageInfo info = new DamageHandler.DamageInfo();
+            info.damageAmount = damageAmount;
+            info.elementType = ElementStates.ElementType.Physical;
             // Application des dégâts à l'ennemi
-            enemyHealth.TakeDamage(damageAmount);
+            enemyHealth.TakeDamage(info);
             hitEnemies.Add(other.gameObject);
 
             // Application de l'omnivampirisme si le joueur en a

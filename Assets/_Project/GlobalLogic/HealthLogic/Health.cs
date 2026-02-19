@@ -12,6 +12,8 @@ public class Health : MonoBehaviour
     public UnityEvent OnDeath;
     public UnityEvent<float, float> OnHealthChanged;
 
+    [HideInInspector] public  ElementHandler elementHandler;
+
     public float MaxHealth
     {
         get => maxHealth;
@@ -52,17 +54,34 @@ public class Health : MonoBehaviour
         {
             gameObject.AddComponent<HealthAddedPopup>();
         }
+
+        if (elementHandler == null)
+        {
+            elementHandler = GetComponent<ElementHandler>();
+        }
     }
 
     void Update()
     {
         ApplyRegeneration();
+        ApplyBurn();
     }
 
-    public void TakeDamage(float amount)
+    public float DamageToTake(DamageHandler.DamageInfo damageInfo)
+    {
+        float amount = damageInfo.damageAmount;
+        float multiplier = elementHandler.DefenseValue(damageInfo.elementType);
+        
+        return amount * multiplier;
+    }
+    
+    public void TakeDamage(DamageHandler.DamageInfo damageInfo)
     {
         if (IsDead) return;
 
+        float amount = DamageToTake(damageInfo);
+        
+        
         CurrentHealth -= amount;
         // Debug.Log($"{gameObject.name} a maintenant {currentHealth} HP.");
 
@@ -100,6 +119,18 @@ public class Health : MonoBehaviour
             Heal(regenerationRate);
             regenerationTimer = 0f;
         }
+    }
+
+    public void ApplyBurn()
+    {
+        if (elementHandler.GetEffect() != ElementStates.ElementEffect.Burn)
+            return;
+
+        DamageHandler.DamageInfo damageInfo = new DamageHandler.DamageInfo();
+        damageInfo.elementType = ElementStates.ElementType.Fire;
+        damageInfo.damageAmount = elementHandler.burnDamage;
+
+        TakeDamage(damageInfo);
     }
 
 }

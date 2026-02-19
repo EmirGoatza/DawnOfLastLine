@@ -5,11 +5,17 @@ public class CombatSystem : MonoBehaviour
 {
     [Header("Réglages VFX")]
     public GameObject slashPrefab;
+    public GameObject fireSlashPrefab;
+    public GameObject electricitySlashPrefab;
+    public GameObject waterSlashPrefab;
+    
     public Transform slashSpawnPoint;
     public GameObject hitboxLight;
     public GameObject hitboxHeavy;
     
     private PlayerCombat playerCombat;
+    public ElementHandler elementHandler;
+    
     private int currentDamage;
     private bool heavy = false;
 
@@ -31,6 +37,7 @@ public class CombatSystem : MonoBehaviour
     void Start()
     {
         playerCombat = GetComponentInParent<PlayerCombat>();
+        elementHandler = GetComponent<ElementHandler>();
     }
 
     public void TriggerSlash()
@@ -38,8 +45,26 @@ public class CombatSystem : MonoBehaviour
         if (slashPrefab != null && slashSpawnPoint != null)
         {
             Quaternion finalRotation = transform.rotation * Quaternion.Euler(90, 0, 0);
-            
-            GameObject vfx = Instantiate(slashPrefab, slashSpawnPoint.position, finalRotation);
+
+            GameObject vfx;
+            switch(elementHandler.GetType())
+            {
+                case ElementStates.ElementType.Physical : 
+                    vfx = Instantiate(slashPrefab, slashSpawnPoint.position, finalRotation);
+                    break;
+                case ElementStates.ElementType.Fire :
+                    vfx = Instantiate(fireSlashPrefab, slashSpawnPoint.position, finalRotation);
+                    break;
+                case ElementStates.ElementType.Water:
+                    vfx = Instantiate(waterSlashPrefab, slashSpawnPoint.position, finalRotation);
+                    break;
+                case ElementStates.ElementType.Electricity:
+                    vfx = Instantiate(electricitySlashPrefab, slashSpawnPoint.position, finalRotation);
+                    break;
+                default:
+                    vfx = Instantiate(slashPrefab, slashSpawnPoint.position, finalRotation);
+                    break;
+            }
 
             if (playerCombat != null && heavy)
             {
@@ -64,16 +89,16 @@ public class CombatSystem : MonoBehaviour
 
     private void Heavy(int damage)
     {
-        CharDamageHandler handler = hitboxHeavy.GetComponent<CharDamageHandler>();
-        
-        handler.ActivateHitbox(damage);
+        CharDamageHandler damageHandler = hitboxHeavy.GetComponent<CharDamageHandler>();
+        DamageHandler.DamageInfo info = elementHandler.GetDamageInfo(damage);
+        damageHandler.ActivateHitbox(info);
     }
 
     private void Light(int damage)
     {
-        CharDamageHandler handler = hitboxLight.GetComponent<CharDamageHandler>();
-        
-        handler.ActivateHitbox(damage);
+        CharDamageHandler damageHandler  = hitboxLight.GetComponent<CharDamageHandler>();
+        DamageHandler.DamageInfo info = elementHandler.GetDamageInfo(damage);
+        damageHandler.ActivateHitbox(info);
     }
 
 }

@@ -801,6 +801,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5304413809218859039}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1215143962961212032}
   m_SourcePrefab: {fileID: 100100000, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
 --- !u!4 &1421330606115067092 stripped
 Transform:
@@ -832,6 +835,7 @@ MonoBehaviour:
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
+  elementHandler: {fileID: 0}
 --- !u!114 &7317594180659321241
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -848,8 +852,9 @@ MonoBehaviour:
   moveSpeed: 5
   rotationSpeed: 10
   moneyDropped: 10
+  elementHandler: {fileID: 0}
   currentState: 0
-  detectionRange: 5
+  detectionRange: 20
   avoidanceDistance: 2
   allyTag: Ally
   buildingTag: Building
@@ -978,3 +983,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::XPSource
   xpReward: 25
   oneTimeOnly: 1
+--- !u!114 &-1215143962961212032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797574016506089070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
+  burnDamage: 5
