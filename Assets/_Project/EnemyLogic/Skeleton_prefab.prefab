@@ -849,7 +849,7 @@ MonoBehaviour:
   rotationSpeed: 10
   moneyDropped: 10
   currentState: 0
-  detectionRange: 20
+  detectionRange: 5
   avoidanceDistance: 2
   allyTag: Ally
   buildingTag: Building
@@ -861,7 +861,7 @@ MonoBehaviour:
   attackRange: 2
   attackCooldown: 2
   attackStopDuration: 2
-  damage: 20
+  damage: 10
 --- !u!114 &8351868733521863052
 MonoBehaviour:
   m_ObjectHideFlags: 0
