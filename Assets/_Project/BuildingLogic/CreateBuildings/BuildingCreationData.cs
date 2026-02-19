@@ -9,3 +9,6 @@ public class BuildingCreationData : ScriptableObject
     public Sprite icon;
     public GameObject buildingPrefab; 
 }
+
+
+

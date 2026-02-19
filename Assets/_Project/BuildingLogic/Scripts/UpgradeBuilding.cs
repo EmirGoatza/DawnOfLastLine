@@ -8,6 +8,8 @@ public class UpgradeBuilding : MonoBehaviour
     [SerializeField] private float detectionRange = 5f;
 
     [SerializeField] private BuildingUpgradeData[] availableUpgrades;
+    [Header("Informations de base")]
+    public int originalCost;
 
     private bool playerIsHere = false;
 

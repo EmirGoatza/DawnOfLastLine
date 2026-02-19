@@ -63,7 +63,16 @@ public class CreateBuilding : MonoBehaviour
     // Fonction pour construire
     public void Build(BuildingCreationData buildingData)
     {
-        Instantiate(buildingData.buildingPrefab, transform.position, transform.rotation);
+        GameObject spawnedBuilding = Instantiate(buildingData.buildingPrefab, transform.position, transform.rotation);
+
+        // On cherche le script UpgradeBuilding sur ce nouveau bâtiment
+        UpgradeBuilding upgradeScript = spawnedBuilding.GetComponent<UpgradeBuilding>();
+
+        // Si on l'a trouvé, on lui transmet le prix
+        if (upgradeScript != null)
+        {
+            upgradeScript.originalCost = buildingData.cost; 
+        }
         
         isBuilt = true; // On bloque la zone
         
