@@ -5,7 +5,7 @@ public class CreateBuilding : MonoBehaviour
 {
     private GameManager gameManager;
     private Transform playerTransform; // Pour stocker la position du joueur
-    
+
     [SerializeField] private float detectionRange = 5f;
     [SerializeField] private BuildingCreationData[] availableBuildings;
     [SerializeField] private GameObject visualZone;
@@ -16,7 +16,7 @@ public class CreateBuilding : MonoBehaviour
     void Start()
     {
         gameManager = FindObjectOfType<GameManager>();
-        
+
         // On cherche le joueur par son Tag
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null) playerTransform = player.transform;
@@ -29,7 +29,7 @@ public class CreateBuilding : MonoBehaviour
 
         // On calcule la distance
         bool inRange = ToolsSceneRange.IsWithinRange(transform, playerTransform, detectionRange);
-        
+
         bool isPreparation = gameManager.currentPhase == GameManager.GamePhase.Preparation;
 
         bool holdInput =
@@ -63,22 +63,25 @@ public class CreateBuilding : MonoBehaviour
     // Fonction pour construire
     public void Build(BuildingCreationData buildingData)
     {
-        GameObject spawnedBuilding = Instantiate(buildingData.buildingPrefab, transform.position, transform.rotation);
+        Quaternion rotation = transform.rotation;
+        Debug.Log($"Spawning building {buildingData.buildingPrefab.name} at {transform.position} with rotation {rotation}");
 
-        // On cherche le script UpgradeBuilding sur ce nouveau bâtiment
+        GameObject spawnedBuilding = Instantiate(
+            buildingData.buildingPrefab,
+            transform.position,
+            rotation
+        );
+
         UpgradeBuilding upgradeScript = spawnedBuilding.GetComponent<UpgradeBuilding>();
 
-        // Si on l'a trouvé, on lui transmet le prix
         if (upgradeScript != null)
         {
-            upgradeScript.originalCost = buildingData.cost; 
+            upgradeScript.originalCost = buildingData.cost;
         }
-        
-        isBuilt = true; // On bloque la zone
-        
-        if (visualZone != null) 
-        {
-            visualZone.SetActive(false); // On cache la petite zone transparente
-        }
+
+        isBuilt = true;
+
+        if (visualZone != null)
+            visualZone.SetActive(false);
     }
 }

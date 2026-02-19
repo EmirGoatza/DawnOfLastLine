@@ -197,7 +197,7 @@ public abstract class Building : MonoBehaviour
         level2model.SetActive(currentLevel == 2);
         level3model.SetActive(currentLevel == 3);
 
-        Debug.Log($"Level {currentLevel} - L1:{level1model.activeSelf}, L2:{level2model.activeSelf}, L3:{level3model.activeSelf}");
+        // Debug.Log($"Level {currentLevel} - L1:{level1model.activeSelf}, L2:{level2model.activeSelf}, L3:{level3model.activeSelf}");
     }
 
     private void OnDisable()
