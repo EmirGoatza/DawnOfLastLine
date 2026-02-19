@@ -845,11 +845,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicEnemy
   enemyName: 
-  moveSpeed: 5
+  moveSpeed: 3
   rotationSpeed: 10
   moneyDropped: 10
   currentState: 0
-  detectionRange: 5
+  detectionRange: 20
   avoidanceDistance: 2
   allyTag: Ally
   buildingTag: Building
