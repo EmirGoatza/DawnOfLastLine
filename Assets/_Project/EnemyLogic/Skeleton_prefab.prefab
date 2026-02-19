@@ -996,7 +996,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
   burnDamage: 5
-  lightningVFXPrefab: {fileID: 0}
+  lightningVFXPrefab: {fileID: 5627696518775099638, guid: 6839a8d6998e86d4282063ffdacb0c15, type: 3}
   buildupDecayRate: 5
   buildupThreshold: 100
   effectDuration: 5

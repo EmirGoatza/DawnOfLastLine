@@ -2676,6 +2676,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
   burnDamage: 0
+  lightningVFXPrefab: {fileID: 0}
+  buildupDecayRate: 5
+  buildupThreshold: 100
+  effectDuration: 5
+  isBurning: 0
+  isWet: 0
+  radius: 5
+  shockDamage: 10
+  jumps: 3
+  wetMultiplier: 1.2
+  slowMultiplier: 0.7
 --- !u!1 &894311623
 GameObject:
   m_ObjectHideFlags: 0
@@ -5022,11 +5033,11 @@ MonoBehaviour:
   physicalSpecialPrefab: {fileID: 1116249604692860204, guid: 6869682d783b9c74bac030c9a07f8ed3, type: 3}
   fireSpecialPrefab: {fileID: 0}
   waterSpecialPrefab: {fileID: 0}
-  electricitySpecialPrefab: {fileID: 0}
+  electricitySpecialPrefab: {fileID: 1116249604692860204, guid: 6869682d783b9c74bac030c9a07f8ed3, type: 3}
   slashPrefab: {fileID: 6389406066330802589, guid: 5ef8d476ac4025a4e85cc5e7c5004889, type: 3}
-  fireSlashPrefab: {fileID: 0}
-  electricitySlashPrefab: {fileID: 0}
-  waterSlashPrefab: {fileID: 0}
+  fireSlashPrefab: {fileID: 5942177893964023165, guid: 438c0b7b02dcafa4996592b62d22671f, type: 3}
+  electricitySlashPrefab: {fileID: 174940048960636371, guid: 80271a6cac0af2d4b91d8f165572ff1d, type: 3}
+  waterSlashPrefab: {fileID: 3533896497101703157, guid: 46c6677acc09125439befccd2d07f387, type: 3}
   slashSpawnPoint: {fileID: 363095305}
   SpecialoffsetY: 2
   hitboxLight: {fileID: 380803588}
@@ -5212,6 +5223,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
   burnDamage: 10
+  lightningVFXPrefab: {fileID: 5627696518775099638, guid: 6839a8d6998e86d4282063ffdacb0c15, type: 3}
+  buildupDecayRate: 5
+  buildupThreshold: 100
+  effectDuration: 5
+  isBurning: 0
+  isWet: 0
+  radius: 5
+  shockDamage: 10
+  jumps: 3
+  wetMultiplier: 1.2
+  slowMultiplier: 0.7
 --- !u!224 &1819936621 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2816317974127677211, guid: 61587be752506d64d863df0633a7c563, type: 3}
