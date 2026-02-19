@@ -23,6 +23,8 @@ public class PlayerCombat : MonoBehaviour
 
     private const string light = "Light";
     private const string heavy = "Heavy";
+    private const string special = "Special";
+    public float specialMultiplier = 2.0f;
 
 
     private float regenerationTimer = 0f;
@@ -52,9 +54,13 @@ public class PlayerCombat : MonoBehaviour
             bool inputHeavy = (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame)
                               || (Gamepad.current != null && Gamepad.current.rightTrigger.wasPressedThisFrame);
 
+            bool inputSpecial = (Gamepad.current != null && Gamepad.current.leftTrigger.wasPressedThisFrame)
+                            || (Keyboard.current != null && Keyboard.current.aKey.wasPressedThisFrame);
+
             AnimatorStateInfo currentState = anim.GetCurrentAnimatorStateInfo(0);
             bool isInLightLockedCombo = currentState.IsTag("LightLocked");
             bool isInHeavyLockedCombo = currentState.IsTag("HeavyLocked");
+            bool isInSpecialLockedCombo = currentState.IsTag("SpecialLocked");
             
             if (inputLight && !isInLightLockedCombo)
             {
@@ -63,6 +69,10 @@ public class PlayerCombat : MonoBehaviour
             else if (inputHeavy && !isInHeavyLockedCombo)
             {
                     PerformCombo(heavy);
+            }
+            else if (inputSpecial && !isInSpecialLockedCombo)
+            {
+                PerformCombo(special);
             }
         }
     }
@@ -81,8 +91,13 @@ public class PlayerCombat : MonoBehaviour
         {
             currentDamage = Mathf.RoundToInt(combatStats.baseDamage * combatStats.heavyMultiplier);
         }
-        
-        
+
+        else if (currentCombo == special)
+        {
+            currentDamage = Mathf.RoundToInt(combatStats.baseDamage * specialMultiplier);
+        }
+
+
         if (combatSystem != null)
         {
             combatSystem.setcurrentDamage(currentDamage);
@@ -125,7 +140,11 @@ public class PlayerCombat : MonoBehaviour
             }
         }
     }
-    
+    public void OnSpecialVFXCall()
+    {
+        if (combatSystem != null) combatSystem.TriggerSpecial();
+    }
+
     public void OnAttackAnimationEnd()
     {
         isAttacking = false;
