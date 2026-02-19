@@ -1,17 +1,38 @@
 using UnityEngine;
 using static ElementStates;
 using System;
+using System.Collections;
+using System.Collections.Generic;
 
 
 public class ElementHandler : MonoBehaviour
 {
     
     private ElementType state;
-    private ElementEffect effect;
 
     public float burnDamage;
+    public GameObject lightningVFXPrefab;
+    
+    // --- Status buildup ---
+    [Header("Status Buildup")]
+    public float buildupDecayRate = 5f;       
+    public float buildupThreshold = 100f;     
+    public float effectDuration = 5f;     
+    private Dictionary<ElementType, bool> canDecay = new Dictionary<ElementType, bool>();
 
-    SkillType toType(ElementType type)
+    private Dictionary<ElementType, float> buildupAmounts = new();
+    [HideInInspector] public bool isBurning = false;
+    [HideInInspector] public bool isWet = false;
+
+    [Header("Shock Values")] public float radius = 5f;
+    public float shockDamage = 10f;
+    public int jumps = 3 ;
+
+    [Header("Wet Values")]
+    public float wetMultiplier = 1.2f;
+    public float slowMultiplier = 0.7f;
+
+    static SkillType ToType(ElementType type)
     {
         switch (type)
         {
@@ -24,34 +45,41 @@ public class ElementHandler : MonoBehaviour
             default:
                 throw new ArgumentException($"No corresponding SkillType for {type}");
         }
-        
     }
 
-    public ElementType GetType()
+    public ElementType GetElementType()
     {
         return state;
     }
-
-    public ElementEffect GetEffect()
-    {
-        return effect;
-    }
+    
 
     public DamageHandler.DamageInfo GetDamageInfo(float damage)
     {
         DamageHandler.DamageInfo info = new DamageHandler.DamageInfo();
         
         info.damageAmount  = damage;
-        info.elementType = GetType();
+        info.elementType = GetElementType();
         return info;
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (gameObject.layer == LayerMask.NameToLayer("Player"))
+        {
+            state = ElementType.Electricity;
+        }
+        else state = ElementType.Physical;
+        
+        foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
+        {
+            canDecay[type] = true;
+        }
+    }
 
-        state = ElementType.Physical;
-        effect = ElementEffect.None;
+    void Update()
+    {
+        DecayBuildup();
     }
     
 
@@ -66,7 +94,7 @@ public class ElementHandler : MonoBehaviour
         if (gameObject.layer == LayerMask.NameToLayer("Player"))
         {
             var ppm = PlayerProgressManager.Instance;
-            var element = toType(newState);
+            var element = ToType(newState);
 
             if (!ppm.IsUnlocked(element) && !ppm.TryUnlock(element))
                 return;
@@ -75,11 +103,86 @@ public class ElementHandler : MonoBehaviour
         state = newState;
     }
 
-
-    void ApplyEffect(ElementEffect newEffect)
+    public void AddBuildup(ElementType type, float amount)
     {
-        effect = newEffect;
+        
+        if (type == ElementType.Physical || type == state) return;
+    
+        if(type == ElementType.Water )
+            buildupAmounts[ElementType.Fire] = Mathf.Max(0f, buildupAmounts[ElementType.Fire] - amount);
+
+
+        if (!buildupAmounts.ContainsKey(type))
+            buildupAmounts[type] = 0f;
+
+        if (buildupAmounts[type] >= buildupThreshold) return;
+
+        if (isBurning && type == ElementType.Fire || isWet && type == ElementType.Water) return;
+
+        buildupAmounts[type] = Mathf.Min(buildupThreshold, buildupAmounts[type] + amount);
+        Debug.Log($"Buildup {type} updated to {buildupAmounts[type]} on {gameObject.name}");
+
+        // --- Freeze le decay pour 1 seconde ---
+        canDecay[type] = false;
+        StartCoroutine(UnfreezeDecay(type));        
+        
+        if (buildupAmounts[type] >= buildupThreshold)
+        {
+            switch (type)
+            {
+                case ElementType.Fire:
+                    isBurning = true;
+                    break;
+                case ElementType.Water:
+                    isWet = true;
+                    break;
+                case ElementType.Electricity:
+                    Health health = GetComponent<Health>();
+                    health.ApplyShock(shockDamage, radius,jumps);
+                    buildupAmounts[type] = 0;
+                    break;
+            }
+        }
+            
     }
+
+    public void DecayBuildup()
+    {
+        List<ElementType> keys = new List<ElementType>(buildupAmounts.Keys);
+
+        foreach (var type in keys)
+        {
+            if (!canDecay[type]) 
+                continue; // skip si gelé
+
+            if (buildupAmounts[type] <= 0f)
+                continue;
+
+            buildupAmounts[type] -= buildupDecayRate * Time.deltaTime;
+            buildupAmounts[type] = Mathf.Max(0f, buildupAmounts[type]);
+
+            if (buildupAmounts[type] == 0f)
+            {
+                switch (type)
+                {
+                    case ElementType.Fire:
+                        isBurning = false;
+                        break;
+
+                    case ElementType.Water:
+                        isWet = false;
+                        break;
+                }
+            }
+        }
+    }
+
+    private IEnumerator UnfreezeDecay(ElementType type)
+    {
+        yield return new WaitForSeconds(1f);
+        canDecay[type] = true;
+    }
+    
 
     public float DefenseValue(ElementType damageType)
     {
@@ -110,4 +213,24 @@ public class ElementHandler : MonoBehaviour
                (a == ElementType.Electricity && b == ElementType.Water);
     }
 
+    
+    public void SpawnShockVFX(Vector3 source, Vector3 destination)
+    {
+        // Instancier le VFX **au point de destination**
+        GameObject vfx = Instantiate(lightningVFXPrefab, destination, Quaternion.identity);
+
+        // Calculer la direction **vers la source**
+        Vector3 direction = source - destination; 
+        float distance = direction.magnitude;
+
+        // Aligner l’axe Y du prefab avec la direction
+        vfx.transform.up = direction.normalized;
+
+        // Ajuster la scale Y pour que l’éclair couvre toute la distance
+        Vector3 scale = vfx.transform.localScale;
+        scale.y = distance;
+        vfx.transform.localScale = scale;
+    }
+
+    
 }

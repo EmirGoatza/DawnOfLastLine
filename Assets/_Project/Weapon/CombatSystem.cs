@@ -3,13 +3,21 @@ using UnityEngine.Serialization;
 
 public class CombatSystem : MonoBehaviour
 {
+    [Header("Réglages Attaques Spéciales")]
+    public GameObject physicalSpecialPrefab;
+    public GameObject fireSpecialPrefab;
+    public GameObject waterSpecialPrefab;
+    public GameObject electricitySpecialPrefab;
+
     [Header("Réglages VFX")]
     public GameObject slashPrefab;
     public GameObject fireSlashPrefab;
     public GameObject electricitySlashPrefab;
     public GameObject waterSlashPrefab;
     
+    [Header("Position et taille")]
     public Transform slashSpawnPoint;
+    public float SpecialoffsetY;
     public GameObject hitboxLight;
     public GameObject hitboxHeavy;
     
@@ -84,6 +92,51 @@ public class CombatSystem : MonoBehaviour
             }*/
             
             Destroy(vfx, 2f); 
+        }
+    }
+
+    public void TriggerSpecial()
+{
+    GameObject prefabToSpawn = null;
+
+    // Sélectionne le bon prefab en fonction de l'élément actif
+    switch (elementHandler.GetType())
+    {
+        case ElementStates.ElementType.Physical:
+            prefabToSpawn = physicalSpecialPrefab;
+            break;
+        case ElementStates.ElementType.Fire:
+            prefabToSpawn = fireSpecialPrefab;
+            break;
+        case ElementStates.ElementType.Water:
+            prefabToSpawn = waterSpecialPrefab;
+            break;
+        case ElementStates.ElementType.Electricity:
+            prefabToSpawn = electricitySpecialPrefab;
+            break;
+    }
+
+        if (prefabToSpawn != null && slashSpawnPoint != null)
+        {
+            // Instancie l'attaque spéciale
+            Vector3 offsetY = new(0, SpecialoffsetY, 0);
+            GameObject specialVfx = Instantiate(prefabToSpawn, slashSpawnPoint.position - offsetY, transform.rotation);
+
+            // Initialise l'attaque via notre interface commune
+            SpecialBase specialLogic = specialVfx.GetComponent<SpecialBase>();
+
+            if (specialLogic != null)
+            {
+                DamageHandler.DamageInfo info = elementHandler.GetDamageInfo(currentDamage);
+                Health playerHealth = playerCombat.GetComponent<Health>();
+
+                // Passe les informations vitales à l'attaque
+                specialLogic.Initialize(info, playerCombat.combatStats, playerHealth);
+            }
+            else
+            {
+                Debug.LogWarning("Le prefab d'attaque spéciale n'a pas de script héritant de SpecialBase !");
+            }
         }
     }
 

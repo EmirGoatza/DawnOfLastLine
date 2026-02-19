@@ -5019,11 +5019,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50250ff42143a7418b77bdf80496826, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatSystem
+  physicalSpecialPrefab: {fileID: 1116249604692860204, guid: 6869682d783b9c74bac030c9a07f8ed3, type: 3}
+  fireSpecialPrefab: {fileID: 0}
+  waterSpecialPrefab: {fileID: 0}
+  electricitySpecialPrefab: {fileID: 0}
   slashPrefab: {fileID: 6389406066330802589, guid: 5ef8d476ac4025a4e85cc5e7c5004889, type: 3}
   fireSlashPrefab: {fileID: 0}
   electricitySlashPrefab: {fileID: 0}
   waterSlashPrefab: {fileID: 0}
   slashSpawnPoint: {fileID: 363095305}
+  SpecialoffsetY: 2
   hitboxLight: {fileID: 380803588}
   hitboxHeavy: {fileID: 748570833}
   elementHandler: {fileID: 0}
@@ -5070,6 +5075,7 @@ MonoBehaviour:
     omnivampirisme: 0
     regenerationRate: 0
   heavyScaleMultiplier: 1.5
+  specialMultiplier: 2
 --- !u!114 &1664687024
 MonoBehaviour:
   m_ObjectHideFlags: 0

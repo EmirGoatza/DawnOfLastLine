@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using System.Collections.Generic;
 
 public class Health : MonoBehaviour
 {
@@ -64,7 +65,7 @@ public class Health : MonoBehaviour
     void Update()
     {
         ApplyRegeneration();
-        ApplyBurn();
+        if(elementHandler.isBurning) ApplyBurn();
     }
 
     public float DamageToTake(DamageHandler.DamageInfo damageInfo)
@@ -80,11 +81,11 @@ public class Health : MonoBehaviour
         if (IsDead) return;
 
         float amount = DamageToTake(damageInfo);
-        
+        if(elementHandler.isWet) amount *= elementHandler.wetMultiplier;
         
         CurrentHealth -= amount;
         // Debug.Log($"{gameObject.name} a maintenant {currentHealth} HP.");
-
+        elementHandler.AddBuildup(damageInfo.elementType, 0.5f * damageInfo.damageAmount);
         if (currentHealth <= 0)
         {
             currentHealth = 0;
@@ -123,14 +124,64 @@ public class Health : MonoBehaviour
 
     public void ApplyBurn()
     {
-        if (elementHandler.GetEffect() != ElementStates.ElementEffect.Burn)
-            return;
 
         DamageHandler.DamageInfo damageInfo = new DamageHandler.DamageInfo();
         damageInfo.elementType = ElementStates.ElementType.Fire;
-        damageInfo.damageAmount = elementHandler.burnDamage;
+        damageInfo.damageAmount = elementHandler.burnDamage * Time.deltaTime;
 
         TakeDamage(damageInfo);
+    }
+
+    public void ApplyShock(float amount, float radius, int maxJumps)
+    {
+        HashSet<GameObject> alreadyHit = new HashSet<GameObject>();
+        Debug.Log("Applying shock");
+        ChainShock(transform.position, amount, radius, maxJumps, alreadyHit);
+    }
+
+    private void ChainShock(Vector3 position, float damage, float radius, int jumpsLeft, HashSet<GameObject> alreadyHit)
+    {
+        if (jumpsLeft <= 0 || damage <= 0f)
+            return;
+
+        Collider[] hits = Physics.OverlapSphere(position, radius);
+
+        foreach (var hit in hits)
+        {
+            string opponentTag = "";
+            switch (gameObject.tag)
+            {
+                case "Player":
+                    opponentTag = "Enemy";
+                    break;
+                case "Ally" :
+                    opponentTag = "Enemy";
+                    break;
+                case "Enemy" :
+                    opponentTag = "Ally";
+                    break;
+            }
+            
+            if (hit.CompareTag(opponentTag))
+            {
+                if (alreadyHit.Contains(hit.gameObject))
+                    continue;
+
+                alreadyHit.Add(hit.gameObject);
+
+                Health health = hit.GetComponent<Health>();
+                if (health != null)
+                {
+                    DamageHandler.DamageInfo damageInfo = new DamageHandler.DamageInfo();
+                    damageInfo.elementType = ElementStates.ElementType.Electricity;
+                    damageInfo.damageAmount = damage;
+
+                    health.TakeDamage(damageInfo);
+                    elementHandler.SpawnShockVFX(position, hit.transform.position);
+                    ChainShock(hit.transform.position, damage * 0.7f, radius, jumpsLeft - 1, alreadyHit);
+                }
+            }
+        }
     }
 
 }
