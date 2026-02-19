@@ -497,7 +497,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b04595cde4c161742ae2e1b5381fb711, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopLogic
-  wanderRange: 2
+  wanderRange: 5
   detectionRange: 25
   attackRange: 4
   attackCooldown: 5

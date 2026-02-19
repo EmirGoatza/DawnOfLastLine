@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ReventeUpgradeData
   m_EditorClassIdentifier: Assembly-CSharp::BuildingUpgradeData
   upgradeName: Revente
-  description: Revend le batiment pour 20
+  description: Revend le batiment pour 70% de son prix d'origine
   cost: 0
   icon: {fileID: 21300000, guid: 93b5b28db06f8d2439c780ec3aeb28d2, type: 3}
   effect: {fileID: 11400000, guid: 14634957793495e4996011085c8cf987, type: 2}

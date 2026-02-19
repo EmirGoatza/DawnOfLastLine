@@ -1303,7 +1303,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f554a567a5bf714449fc506882ec4cc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcherLogic
-  wanderRange: 10
+  wanderRange: 5
   detectionRange: 25
   attackRange: 10
   attackCooldown: 1
