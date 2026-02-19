@@ -12,13 +12,15 @@ public abstract class Enemy : MonoBehaviour
     protected NavMeshAgent agent;
     protected NavMeshObstacle obstacle;
     protected Health health;
+    
 
     [Header("Statistiques de Base")]
     [SerializeField] protected string enemyName;
     [SerializeField] protected float moveSpeed;
     [SerializeField] protected float rotationSpeed = 10f;
     [SerializeField] protected float moneyDropped = 10f;
-
+    [SerializeField] public ElementHandler elementHandler;
+    
     [Header("Machine d'État")]
     [SerializeField] private EnemyState currentState = EnemyState.FollowingSpline;
 
@@ -52,6 +54,7 @@ public abstract class Enemy : MonoBehaviour
 
         agent = GetComponent<NavMeshAgent>();
         obstacle = GetComponent<NavMeshObstacle>();
+        elementHandler = GetComponent<ElementHandler>();
         if (agent != null)
         {
             agent.speed = moveSpeed;
@@ -100,9 +103,9 @@ public abstract class Enemy : MonoBehaviour
         if (health != null) health.OnDeath.RemoveListener(Die);
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(DamageHandler.DamageInfo info)
     {
-        if (health != null) health.TakeDamage(amount);
+        if (health != null) health.TakeDamage(info);
     }
 
     protected virtual void Die()
