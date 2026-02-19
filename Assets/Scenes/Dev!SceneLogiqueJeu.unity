@@ -4856,6 +4856,7 @@ MonoBehaviour:
   detectionRange: 5
   availableBuildings:
   - {fileID: 11400000, guid: 5c833f8878e6dbc41b90aeec6b74126c, type: 2}
+  - {fileID: 11400000, guid: 123fd1ffd4128cc49827cdb3c02afa2f, type: 2}
   visualZone: {fileID: 1125843479}
 --- !u!65 &1825010439
 BoxCollider:
