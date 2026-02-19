@@ -464,9 +464,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8912698425164486141}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1877351859252047842}
   m_SourcePrefab: {fileID: 100100000, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
 --- !u!4 &2565738844769597991 stripped
 Transform:
@@ -500,8 +497,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b04595cde4c161742ae2e1b5381fb711, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopLogic
-  damage: 5
-  wanderRange: 2
+  wanderRange: 5
   detectionRange: 25
   attackRange: 4
   attackCooldown: 5
@@ -509,13 +505,13 @@ MonoBehaviour:
   enemyTag: Enemy
   targetEnemy: {fileID: 0}
   spawn: {fileID: 0}
-  elementHandler: {fileID: 0}
   slashvfxPrefab: {fileID: 5545173171955001552, guid: 7ac879c2caac1ca41b6c438e77d8b25d, type: 3}
   firevfxPrefab: {fileID: 5313456068782518071, guid: 50f1354827c77ef4b99c4dca0ee3411d, type: 3}
   shockvfxPrefab: {fileID: 9177886612219991525, guid: f90fc7acf1ef2fa4c85896a9afc17028, type: 3}
   watervfxPrefab: {fileID: 856368647163548680, guid: 724d151229932ba47931fcc83c083470, type: 3}
   hitboxPrefab: {fileID: 1375744396887235007}
   slashSpawnPoint: {fileID: 9176530468437422987}
+  damage: 5
 --- !u!195 &8272614603943484943
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -558,17 +554,3 @@ MonoBehaviour:
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
-  elementHandler: {fileID: 0}
---- !u!114 &1877351859252047842
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9007121007746849570}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
-  burnDamage: 5

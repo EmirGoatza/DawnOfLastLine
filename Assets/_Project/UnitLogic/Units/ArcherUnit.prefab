@@ -1238,9 +1238,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5575464664133407063}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3506859864209146980}
   m_SourcePrefab: {fileID: 100100000, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
 --- !u!4 &2500554794310765406 stripped
 Transform:
@@ -1306,8 +1303,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f554a567a5bf714449fc506882ec4cc2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcherLogic
-  damage: 50
-  wanderRange: 10
+  wanderRange: 5
   detectionRange: 25
   attackRange: 10
   attackCooldown: 1
@@ -1315,7 +1311,6 @@ MonoBehaviour:
   enemyTag: Enemy
   targetEnemy: {fileID: 0}
   spawn: {fileID: 0}
-  elementHandler: {fileID: 0}
   arrowInHand: {fileID: 2209124886053933259}
   arrowToShoot: {fileID: 1225370512109555040, guid: cbc3e4e7ac66ec64390c6122adb2b2d7, type: 3}
   arrowSpeed: 50
@@ -1343,20 +1338,6 @@ MonoBehaviour:
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
-  elementHandler: {fileID: 0}
---- !u!114 &3506859864209146980
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7058218765552840809}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
-  burnDamage: 5
 --- !u!4 &7689901030778448595 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}

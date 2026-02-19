@@ -35,7 +35,7 @@ public class PlayerMoney : MonoBehaviour
 
     public bool Spend(int amount)
     {
-        if (amount <= 0) return false;
+        if (amount < 0) return false;
         if (CurrentAmount < amount) return false;
 
         CurrentAmount -= amount;

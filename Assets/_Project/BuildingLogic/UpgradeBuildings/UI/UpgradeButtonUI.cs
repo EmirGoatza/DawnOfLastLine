@@ -14,8 +14,10 @@ public class UpgradeButtonUI : MonoBehaviour
     public void Setup(BuildingUpgradeData data)
     {
         upgradeData = data;
+        background.sprite = data.icon;
         titleText.text = data.upgradeName;
         descriptionText.text = data.description;
+        descriptionText.fontSize = 24;
         costText.text = data.cost.ToString();
     }
 

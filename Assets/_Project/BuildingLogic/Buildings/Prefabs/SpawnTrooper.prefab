@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 321501416254698513}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.72, z: 0}
+  m_LocalPosition: {x: 0.2, y: 0.72, z: -5.93}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -370,7 +370,6 @@ GameObject:
   - component: {fileID: 4491367664511415285}
   - component: {fileID: 4491367664512512309}
   - component: {fileID: 4491367664508404053}
-  - component: {fileID: 107363856537128107}
   m_Layer: 0
   m_Name: MedievalTentBig
   m_TagString: Untagged
@@ -469,32 +468,11 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 1c20290b98829a042b2bb65ca6f90c1b, type: 3}
---- !u!65 &107363856537128107
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4491367664510513141}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 2, y: 2, z: 1.1950853}
-  m_Center: {x: -0.00000093482436, y: -1.665511e-10, z: 0.57623255}
 --- !u!1 &4491367664510513143
 GameObject:
   m_ObjectHideFlags: 0
@@ -1108,9 +1086,9 @@ MonoBehaviour:
   level1model: {fileID: 4491367664510513139}
   level2model: {fileID: 5823771145333282374}
   level3model: {fileID: 6058527030581125344}
-  countdown: 5
+  countdown: 10
   playerTransform: {fileID: 0}
-  actOnTimer: 0
+  actOnTimer: 1
   distance: 10
   spline: {fileID: 0}
   unitPrefab: {fileID: 9007121007746849570, guid: f17444d87f1198345b82133b99d624c2, type: 3}
@@ -1166,12 +1144,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeBuilding
   detectionRange: 5
   availableUpgrades:
-  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
-  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
-  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
-  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
-  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
-  - {fileID: 11400000, guid: 4615956ac90a29a488e6f67a8c9153dc, type: 2}
+  - {fileID: 11400000, guid: c201a1f537fe52e468a2ef29cd5391cc, type: 2}
+  - {fileID: 11400000, guid: 7f0ee429913292c47be34347430d7cf5, type: 2}
+  - {fileID: 11400000, guid: f67c7661bbd179543bae13b1373bfe1d, type: 2}
+  - {fileID: 11400000, guid: ec72617b7a9e59b4382ee9174d617364, type: 2}
+  - {fileID: 11400000, guid: 8ece6f510d481b84d9755b9f5c7f5914, type: 2}
+  originalCost: 0
 --- !u!65 &6278781439141796660
 BoxCollider:
   m_ObjectHideFlags: 0

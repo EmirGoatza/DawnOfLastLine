@@ -8,6 +8,8 @@ public class UpgradeBuilding : MonoBehaviour
     [SerializeField] private float detectionRange = 5f;
 
     [SerializeField] private BuildingUpgradeData[] availableUpgrades;
+    [Header("Informations de base")]
+    public int originalCost;
 
     private bool playerIsHere = false;
 
@@ -27,7 +29,7 @@ public class UpgradeBuilding : MonoBehaviour
 
         bool holdInput =
             (Gamepad.current != null && Gamepad.current.buttonNorth.isPressed) ||
-            (Keyboard.current != null && Keyboard.current.pKey.isPressed);
+            (Keyboard.current != null && Keyboard.current.eKey.isPressed);
 
         // Si le menu est fermé, on reset le flag
         if (!UpgradeMenuManager.Instance.IsOpen)

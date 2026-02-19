@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b563665a72576439a90fec2f03d741, type: 3}
   m_Name: AugmentLimitData
   m_EditorClassIdentifier: Assembly-CSharp::BuildingUpgradeData
-  upgradeName: Travaill'up
+  upgradeName: Renfort
   description: +1 sur la limite de soldats
   cost: 10
-  icon: {fileID: 21300000, guid: 93b5b28db06f8d2439c780ec3aeb28d2, type: 3}
+  icon: {fileID: 21300000, guid: 0f90a1b7d33780d439e3b279d4ac4d02, type: 3}
   effect: {fileID: 11400000, guid: 030f0624093e26148bccb3534f6abc30, type: 2}

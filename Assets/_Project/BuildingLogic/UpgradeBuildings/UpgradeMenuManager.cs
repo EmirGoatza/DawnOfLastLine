@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using TMPro;
+using System.Collections;
+
 
 public class UpgradeMenuManager : MonoBehaviour
 {
@@ -15,6 +18,8 @@ public class UpgradeMenuManager : MonoBehaviour
     private List<UpgradeButtonUI> buttons = new();
     private UpgradeBuilding currentBuilding;
 
+    private PlayerMoney playerMoney;
+
     private int currentIndex = -1;
     private float lastInputTime;
     private bool stickInUse = false;
@@ -26,10 +31,15 @@ public class UpgradeMenuManager : MonoBehaviour
 
     const float deadZone = 0.5f;
 
+    [Header("Not enough money popup")]
+    [SerializeField] private FloatingMessageUI floatingMessage;
+
+
     void Awake()
     {
         Instance = this;
         gameObject.SetActive(false);
+        playerMoney = FindObjectOfType<PlayerMoney>();
     }
 
     void Update()
@@ -37,6 +47,7 @@ public class UpgradeMenuManager : MonoBehaviour
         if (!isActive) return;
 
         HandleNavigation();
+        HandleMouseNavigation();
         HandleSelection();
     }
 
@@ -59,6 +70,10 @@ public class UpgradeMenuManager : MonoBehaviour
         }
         Time.timeScale = 0.4f;
 
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
     }
 
     public void HideMenu()
@@ -70,6 +85,8 @@ public class UpgradeMenuManager : MonoBehaviour
         if (playerMove != null)
             playerMove.canMove = true;
         Time.timeScale = 1f;
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     // On va faire spawn des boutons en cercle
@@ -108,7 +125,11 @@ public class UpgradeMenuManager : MonoBehaviour
     void ClearButtons()
     {
         foreach (Transform child in contentParent)
+        {
+            if (child.name == "NotEnoughMoneyText")
+                continue;
             Destroy(child.gameObject);
+        }
 
         buttons.Clear();
     }
@@ -143,6 +164,29 @@ public class UpgradeMenuManager : MonoBehaviour
         }
     }
 
+    void HandleMouseNavigation()
+    {
+        if (!Input.mousePresent) return;
+
+
+        for (int i = 0; i < buttons.Count; i++)
+        {
+            if (RectTransformUtility.RectangleContainsScreenPoint(
+                buttons[i].GetComponent<RectTransform>(),
+                Input.mousePosition,
+                null))
+            {
+                if (currentIndex != i)
+                {
+                    currentIndex = i;
+                    HighlightCurrent();
+                }
+                break;
+            }
+        }
+
+    }
+
 
     void HandleSelection()
     {
@@ -153,7 +197,7 @@ public class UpgradeMenuManager : MonoBehaviour
             released = true;
         }
 
-        if (Keyboard.current != null && Keyboard.current.pKey.wasReleasedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.eKey.wasReleasedThisFrame)
             released = true;
 
         if (!released) return;
@@ -161,7 +205,16 @@ public class UpgradeMenuManager : MonoBehaviour
         if (currentIndex >= 0 && currentIndex < buttons.Count)
         {
             var selectedUpgrade = buttons[currentIndex].upgradeData;
-            currentBuilding.ApplyUpgrade(selectedUpgrade);
+            if (playerMoney != null && playerMoney.Spend(selectedUpgrade.cost))
+            {
+                currentBuilding.ApplyUpgrade(selectedUpgrade);
+            }
+            else
+            {
+                floatingMessage.Show("Pas assez d'argent pour cette amélioration!");
+                HideMenu();
+                return;
+            }
         }
 
         HideMenu();
