@@ -11,8 +11,8 @@ public class CreateMenuManager : MonoBehaviour
     [SerializeField] private float wheelRadius = 200f;
 
     private List<CreateButtonUI> buttons = new();
-    
-    private CreateBuilding currentZone; 
+
+    private CreateBuilding currentZone;
 
     private PlayerMoney playerMoney;
 
@@ -24,6 +24,9 @@ public class CreateMenuManager : MonoBehaviour
     private CharMove playerMove;
 
     const float deadZone = 0.5f;
+
+    [Header("Not enough money popup")]
+    [SerializeField] private FloatingMessageUI floatingMessage;
 
     void Awake()
     {
@@ -53,14 +56,14 @@ public class CreateMenuManager : MonoBehaviour
 
         currentIndex = -1;
         HighlightCurrent();
-        
+
         playerMove = FindObjectOfType<CharMove>();
         if (playerMove != null)
         {
             playerMove.canMove = false;
             playerMove.ForceIdle();
         }
-        
+
         Time.timeScale = 0.4f;
 
         Cursor.visible = true;
@@ -73,10 +76,10 @@ public class CreateMenuManager : MonoBehaviour
         isActive = false;
         gameObject.SetActive(false);
         currentZone = null;
-        
+
         if (playerMove != null)
             playerMove.canMove = true;
-            
+
         Time.timeScale = 1f;
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
@@ -94,7 +97,7 @@ public class CreateMenuManager : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             GameObject go = Instantiate(buttonPrefab, contentParent);
-            
+
             // On récupère le composant CreateButtonUI
             var ui = go.GetComponent<CreateButtonUI>();
             ui.Setup(buildings[i]);
@@ -190,7 +193,7 @@ public class CreateMenuManager : MonoBehaviour
         if (currentIndex >= 0 && currentIndex < buttons.Count)
         {
             var selectedBuilding = buttons[currentIndex].buildingData;
-            
+
             // On vérifie qu'on a l'argent
             if (playerMoney != null && playerMoney.Spend(selectedBuilding.cost))
             {
@@ -199,9 +202,9 @@ public class CreateMenuManager : MonoBehaviour
             }
             else
             {
-                Debug.Log("Not enough money");
+                floatingMessage.Show("Pas assez d'argent pour cet achat!");
                 HideMenu();
-                return; 
+                return;
             }
         }
 

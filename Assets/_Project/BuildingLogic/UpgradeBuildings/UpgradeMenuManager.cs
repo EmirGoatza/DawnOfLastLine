@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using TMPro;
+using System.Collections;
+
 
 public class UpgradeMenuManager : MonoBehaviour
 {
@@ -27,6 +30,10 @@ public class UpgradeMenuManager : MonoBehaviour
     private CharMove playerMove;
 
     const float deadZone = 0.5f;
+
+    [Header("Not enough money popup")]
+    [SerializeField] private FloatingMessageUI floatingMessage;
+
 
     void Awake()
     {
@@ -118,7 +125,11 @@ public class UpgradeMenuManager : MonoBehaviour
     void ClearButtons()
     {
         foreach (Transform child in contentParent)
+        {
+            if (child.name == "NotEnoughMoneyText")
+                continue;
             Destroy(child.gameObject);
+        }
 
         buttons.Clear();
     }
@@ -200,9 +211,9 @@ public class UpgradeMenuManager : MonoBehaviour
             }
             else
             {
-                Debug.Log("Not enough money");
+                floatingMessage.Show("Pas assez d'argent pour cette amélioration!");
                 HideMenu();
-                return; // on ne ferme pas le menu
+                return;
             }
         }
 
