@@ -60,7 +60,7 @@ public class UnitController : MonoBehaviour
 
     public ElementStates.ElementType GetElementType()
     {
-        return elementHandler.GetType();
+        return elementHandler.GetElementType();
     }
 
     protected virtual void Update()

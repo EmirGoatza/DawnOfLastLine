@@ -827,7 +827,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff8fd86b30e97f340b0290db83a14383, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 50
+  maxHealth: 300
   regenerationRate: 0
   OnDeath:
     m_PersistentCalls:
@@ -866,7 +866,7 @@ MonoBehaviour:
   attackRange: 2
   attackCooldown: 2
   attackStopDuration: 2
-  damage: 10
+  damage: 1
 --- !u!114 &8351868733521863052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -996,3 +996,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
   burnDamage: 5
+  lightningVFXPrefab: {fileID: 0}
+  buildupDecayRate: 5
+  buildupThreshold: 100
+  effectDuration: 5
+  isBurning: 0
+  isWet: 0
+  radius: 5
+  shockDamage: 0
+  jumps: 0
+  wetMultiplier: 1.2
+  slowMultiplier: 0.7

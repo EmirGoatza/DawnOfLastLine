@@ -172,7 +172,7 @@ public class CharMove : MonoBehaviour
     void Jump()
     {
         verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-        if (animator != null) animator.SetTrigger("Jump");
+        //if (animator != null) animator.SetTrigger("Jump");
     }
 
     void PerformDash()

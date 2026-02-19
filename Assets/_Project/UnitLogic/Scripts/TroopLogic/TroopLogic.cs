@@ -142,7 +142,7 @@ public class TroopLogic : UnitController
         {
         
             GameObject vfx = Instantiate(slashvfxPrefab, slashSpawnPoint.position, slashSpawnPoint.rotation);
-            switch(elementHandler.GetType())
+            switch(elementHandler.GetElementType())
             {
                 case ElementStates.ElementType.Physical : 
                     vfx = Instantiate(slashvfxPrefab, slashSpawnPoint.position, slashSpawnPoint.rotation);
