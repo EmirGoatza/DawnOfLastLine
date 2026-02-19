@@ -55,7 +55,7 @@ public class CombatSystem : MonoBehaviour
             Quaternion finalRotation = transform.rotation * Quaternion.Euler(90, 0, 0);
 
             GameObject vfx;
-            switch(elementHandler.GetType())
+            switch(elementHandler.GetElementType())
             {
                 case ElementStates.ElementType.Physical : 
                     vfx = Instantiate(slashPrefab, slashSpawnPoint.position, finalRotation);
@@ -100,7 +100,7 @@ public class CombatSystem : MonoBehaviour
     GameObject prefabToSpawn = null;
 
     // Sélectionne le bon prefab en fonction de l'élément actif
-    switch (elementHandler.GetType())
+    switch (elementHandler.GetElementType())
     {
         case ElementStates.ElementType.Physical:
             prefabToSpawn = physicalSpecialPrefab;
