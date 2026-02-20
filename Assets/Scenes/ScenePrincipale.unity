@@ -1415,6 +1415,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lane 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4160916315002864089, guid: a54fd9ca41d1f314e9a647b25fef484d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4344129253292269507, guid: a54fd9ca41d1f314e9a647b25fef484d, type: 3}
       propertyPath: m_LocalRotation.w
       value: -0.97185236
@@ -3837,6 +3841,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lane 2
       objectReference: {fileID: 0}
+    - target: {fileID: 3811387521307268278, guid: 62ab7606db2fd754da5fd367a34e6bbf, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3915717867694225615, guid: 62ab7606db2fd754da5fd367a34e6bbf, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.38268343
@@ -3889,6 +3897,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: 96.099
       objectReference: {fileID: 0}
+    - target: {fileID: 6044087813158505881, guid: 62ab7606db2fd754da5fd367a34e6bbf, type: 3}
+      propertyPath: enemyPrefab
+      value: 
+      objectReference: {fileID: 8510646641744008101, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
     - target: {fileID: 7492269240460555097, guid: 62ab7606db2fd754da5fd367a34e6bbf, type: 3}
       propertyPath: m_LocalRotation.w
       value: -0.07059823
@@ -4838,6 +4850,10 @@ PrefabInstance:
     - target: {fileID: 7839048084208566848, guid: fa3978fa8f922dc42952911194d53192, type: 3}
       propertyPath: m_Name
       value: Lane 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7839048084208566848, guid: fa3978fa8f922dc42952911194d53192, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
