@@ -859,6 +859,7 @@ MonoBehaviour:
   avoidanceDistance: 2
   allyTag: Ally
   buildingTag: Building
+  targetCheckInterval: 0.5
   splineContainer: {fileID: 0}
   sideOffset: 0
   enemyLayer:
