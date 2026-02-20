@@ -1379,6 +1379,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: 230
       objectReference: {fileID: 0}
+    - target: {fileID: 2846038178408581415, guid: a54fd9ca41d1f314e9a647b25fef484d, type: 3}
+      propertyPath: enemyPrefab
+      value: 
+      objectReference: {fileID: 8510646641744008101, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
     - target: {fileID: 2874792415662121406, guid: a54fd9ca41d1f314e9a647b25fef484d, type: 3}
       propertyPath: m_LocalRotation.w
       value: -0.9961947

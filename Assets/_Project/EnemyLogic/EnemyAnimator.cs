@@ -49,4 +49,19 @@ public class EnemyAnimator : MonoBehaviour
             animator.SetTrigger("Hit");
         }
     }
+
+    public void PlaySpellEnter()
+    {
+        if(animator != null) animator.SetTrigger("SpellEnter");
+    }
+
+    public void PlaySpellShoot()
+    {
+        if(animator != null) animator.SetTrigger("SpellShoot");
+    }
+
+    public void PlaySpellExit()
+    {
+        if(animator != null) animator.SetTrigger("SpellExit");
+    }
 }

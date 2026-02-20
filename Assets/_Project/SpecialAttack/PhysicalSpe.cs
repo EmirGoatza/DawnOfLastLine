@@ -19,8 +19,17 @@ public class PhysicalSpe : SpecialBase
             
             if (targetHealth != null)
             {
-                targetHealth.TakeDamage(damageInfo);
+                Enemy enemyScript = hitCollider.GetComponentInParent<Enemy>();
                 
+                if (enemyScript != null)
+                {
+                    enemyScript.TakeDamage(damageInfo);
+                }
+                else
+                {
+                    targetHealth.TakeDamage(damageInfo);
+                }
+
                 if (playerStats != null && playerStats.omnivampirisme > 0 && playerHealth != null)
                 {
                     float healAmount = targetHealth.DamageToTake(damageInfo) * (playerStats.omnivampirisme / 100f);

@@ -670,6 +670,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 5855ffaf4cbc7a74d8edaeb097ffefc2, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6184708063277301469, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -854,6 +858,7 @@ MonoBehaviour:
   rotationSpeed: 10
   moneyDropped: 10
   elementHandler: {fileID: 0}
+  knockbackDuration: 0.5
   currentState: 0
   detectionRange: 10
   avoidanceDistance: 2
