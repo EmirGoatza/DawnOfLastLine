@@ -124,7 +124,11 @@ public abstract class Enemy : MonoBehaviour
     {
         currentState = EnemyState.KnockedBack;
 
-        if (agent != null) agent.enabled = false;
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.updateRotation = false;
+        }
         if (obstacle != null) obstacle.enabled = false; 
 
         EnemyAnimator anim = GetComponent<EnemyAnimator>();
@@ -140,42 +144,39 @@ public abstract class Enemy : MonoBehaviour
             pushDirection = (transform.position - currentTarget.position).normalized;
         }
         pushDirection.y = 0;
-        Vector3 startPos = transform.position;
-        Vector3 targetPos = startPos + pushDirection * knockbackDistance;
 
-        if (NavMesh.SamplePosition(targetPos, out NavMeshHit hit, 2.0f, NavMesh.AllAreas))
-        {
-            targetPos = hit.position;
-        }
-        else
-        {
-            targetPos = startPos; 
-        }
+        float knockbackSpeed = knockbackDistance / actualKnockbackDuration;
 
         while (timer < actualKnockbackDuration)
         {
             timer += Time.deltaTime;
-            transform.position = Vector3.Lerp(startPos, targetPos, timer / actualKnockbackDuration);
+
+            if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
+            {
+                agent.Move(pushDirection * (knockbackSpeed * Time.deltaTime));
+            }
+            else
+            {
+                transform.position += pushDirection * (knockbackSpeed * Time.deltaTime);
+            }
+            
             yield return null; 
         }
 
         if (!health.IsDead)
         {
-            if (agent != null) 
+            if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh) 
             {
-                agent.Warp(transform.position); 
-                agent.enabled = true;
-                
-                if (agent.isOnNavMesh)
-                {
-                    agent.ResetPath();
-                }
+                agent.isStopped = false;
+                agent.updateRotation = true;
+                agent.ResetPath();
             }
             
             if (currentTarget != null) currentState = EnemyState.ChasingTarget;
             else currentState = EnemyState.ReturningToSpline;
         }
     }
+
     protected virtual void Die()
     {
         // Debug.Log($"{enemyName} est mort !");
@@ -239,20 +240,27 @@ public abstract class Enemy : MonoBehaviour
         }
         else
         {
-            // On rend l'objet mobile à nouveau
+            // On enlève l'obstacle
             if (obstacle != null) obstacle.enabled = false;
 
-            if (agent != null)
-            {
-                agent.enabled = true;
-                // pour être sûr qu'il ne se téléporte pas
-                agent.Warp(transform.position);
-            }
-            ;
-
-            if (currentTarget != null) currentState = EnemyState.ChasingTarget;
-            else currentState = EnemyState.ReturningToSpline;
+            // On lance la Coroutine pour attendre que le NavMesh se rebouche
+            StartCoroutine(ReenableAgentRoutine());
         }
+    }
+
+    private System.Collections.IEnumerator ReenableAgentRoutine()
+    {
+        // On attend la frame suivante
+        yield return null; 
+
+        if (agent != null)
+        {
+            agent.enabled = true;
+            agent.Warp(transform.position); 
+        }
+
+        if (currentTarget != null) currentState = EnemyState.ChasingTarget;
+        else currentState = EnemyState.ReturningToSpline;
     }
 
     protected void RotateTowardsTarget()
@@ -408,7 +416,9 @@ public abstract class Enemy : MonoBehaviour
         float distanceToTarget = Vector3.Distance(transform.position, currentTarget.position);
 
         // Si la cible est trop loin, on retourne à la spline
-        if (distanceToTarget > detectionRange * 1.5f)
+        float giveUpDistance = Mathf.Max(detectionRange * 1.5f, StoppingDistance + 3f);
+
+        if (distanceToTarget > giveUpDistance)
         {
             currentState = EnemyState.ReturningToSpline;
         }
@@ -433,7 +443,7 @@ public abstract class Enemy : MonoBehaviour
         // Cible de retour = Point sur la spline + le décalage latéral d'origine
         Vector3 targetPosWithOffset = posOnSpline + (sideDirection * sideOffset);
 
-        if (NavMesh.SamplePosition(targetPosWithOffset, out NavMeshHit hit, 2.0f, NavMesh.AllAreas))
+        if (NavMesh.SamplePosition(targetPosWithOffset, out NavMeshHit hit, 5.0f, NavMesh.AllAreas))
         {
             agent.isStopped = false;
             agent.SetDestination(hit.position);
