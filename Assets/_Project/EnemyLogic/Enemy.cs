@@ -115,7 +115,7 @@ public abstract class Enemy : MonoBehaviour
 
         if (health != null && !health.IsDead)
         {
-            StopAllCoroutines(); 
+            StopAllCoroutines();
             StartCoroutine(HandleKnockbackRoutine());
         }
     }
@@ -129,13 +129,13 @@ public abstract class Enemy : MonoBehaviour
             agent.isStopped = true;
             agent.updateRotation = false;
         }
-        if (obstacle != null) obstacle.enabled = false; 
+        if (obstacle != null) obstacle.enabled = false;
 
         EnemyAnimator anim = GetComponent<EnemyAnimator>();
         if (anim != null) anim.PlayHit();
 
         float timer = 0f;
-        float actualKnockbackDuration = Mathf.Max(knockbackDuration, 0.4f); 
+        float actualKnockbackDuration = Mathf.Max(knockbackDuration, 0.4f);
         float knockbackDistance = 1.5f;
 
         Vector3 pushDirection = -transform.forward;
@@ -159,20 +159,19 @@ public abstract class Enemy : MonoBehaviour
             {
                 transform.position += pushDirection * (knockbackSpeed * Time.deltaTime);
             }
-            
-            yield return null; 
+
+            yield return null;
         }
 
         if (!health.IsDead)
         {
-            
-            if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh) 
+            if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
             {
-                    agent.isStopped = false;
-                    agent.updateRotation = true;
-                    agent.ResetPath();
+                agent.isStopped = false;
+                agent.updateRotation = true;
+                agent.ResetPath();
             }
-            
+
             if (currentTarget != null) currentState = EnemyState.ChasingTarget;
             else currentState = EnemyState.ReturningToSpline;
         }
@@ -206,9 +205,6 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void Move()
     {
-        if (agent == null || !agent.enabled)
-            return;
-        
         switch (currentState)
         {
             case EnemyState.FollowingSpline:
@@ -255,12 +251,12 @@ public abstract class Enemy : MonoBehaviour
     private System.Collections.IEnumerator ReenableAgentRoutine()
     {
         // On attend la frame suivante
-        yield return null; 
+        yield return null;
 
         if (agent != null)
         {
             agent.enabled = true;
-            agent.Warp(transform.position); 
+            agent.Warp(transform.position);
         }
 
         if (currentTarget != null) currentState = EnemyState.ChasingTarget;
@@ -417,7 +413,14 @@ public abstract class Enemy : MonoBehaviour
         agent.isStopped = false;
         agent.SetDestination(destination);
 
-        float distanceToTarget = Vector3.Distance(transform.position, currentTarget.position);
+        Vector3 targetPoint = currentTarget.position;
+
+        if (targetCollider != null)
+        {
+            targetPoint = targetCollider.ClosestPoint(transform.position);
+        }
+
+        float distanceToTarget = Vector3.Distance(transform.position, targetPoint);
 
         // Si la cible est trop loin, on retourne à la spline
         float giveUpDistance = Mathf.Max(detectionRange * 1.5f, StoppingDistance + 3f);
