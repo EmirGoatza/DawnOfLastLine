@@ -867,7 +867,7 @@ MonoBehaviour:
   attackRange: 2
   attackCooldown: 2
   attackStopDuration: 2
-  damage: 25
+  damage: 2
 --- !u!114 &8351868733521863052
 MonoBehaviour:
   m_ObjectHideFlags: 0
