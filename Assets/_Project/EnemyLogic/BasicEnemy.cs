@@ -11,11 +11,11 @@ public class BasicEnemy : Enemy
     private float nextAttackTime;
     private EnemyAnimator enemyAnimator;
 
-    protected override float StoppingDistance => attackRange - 0.2f;
+    protected override float StoppingDistance => attackRange;
 
     protected override void Awake()
     {
-        base.Awake(); 
+        base.Awake();
 
         enemyAnimator = GetComponent<EnemyAnimator>();
     }
@@ -35,8 +35,13 @@ public class BasicEnemy : Enemy
             }
 
             float distanceToTargetSurface = Vector3.Distance(transform.position, targetPoint);
+            Debug.Log(distanceToTargetSurface);
 
-            if (distanceToTargetSurface <= attackRange)
+            if (agent != null &&
+                agent.isActiveAndEnabled &&
+                agent.isOnNavMesh &&
+                !agent.pathPending &&
+                agent.remainingDistance <= agent.stoppingDistance + 0.1f)
             {
                 TryAttack();
             }
@@ -62,7 +67,7 @@ public class BasicEnemy : Enemy
     {
         base.SetAttackingState(true);
 
-        yield return new WaitForSeconds(0.2f); 
+        yield return new WaitForSeconds(0.2f);
 
         Health targetHealth = currentTarget != null ? currentTarget.GetComponent<Health>() : null;
         if (targetHealth != null && !targetHealth.IsDead)
