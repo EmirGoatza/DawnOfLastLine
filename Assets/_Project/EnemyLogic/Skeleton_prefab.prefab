@@ -1009,8 +1009,8 @@ MonoBehaviour:
   effectDuration: 5
   isBurning: 0
   isWet: 0
-  radius: 5
-  shockDamage: 0
-  jumps: 0
+  radius: 20
+  shockDamage: 10
+  jumps: 2
   wetMultiplier: 1.2
   slowMultiplier: 0.7

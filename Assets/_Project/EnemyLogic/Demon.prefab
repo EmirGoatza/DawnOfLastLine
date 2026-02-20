@@ -660,8 +660,8 @@ MonoBehaviour:
   isBurning: 0
   isWet: 0
   radius: 5
-  shockDamage: 0
-  jumps: 0
+  shockDamage: 10
+  jumps: 20
   wetMultiplier: 1.2
   slowMultiplier: 0.7
 --- !u!136 &-8745227835163100180
