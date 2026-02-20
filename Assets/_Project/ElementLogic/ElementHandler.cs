@@ -218,8 +218,9 @@ public class ElementHandler : MonoBehaviour
     {
         // Instancier le VFX **au point de destination**
         GameObject vfx = Instantiate(lightningVFXPrefab, destination, Quaternion.identity);
-
-        // Calculer la direction **vers la source**
+        Debug.Log("Spawning shock vfx...");
+        
+        /*// Calculer la direction **vers la source**
         Vector3 direction = source - destination; 
         float distance = direction.magnitude;
 
@@ -229,7 +230,7 @@ public class ElementHandler : MonoBehaviour
         // Ajuster la scale Y pour que l’éclair couvre toute la distance
         Vector3 scale = vfx.transform.localScale;
         scale.y = distance;
-        vfx.transform.localScale = scale;
+        vfx.transform.localScale = scale;*/
     }
 
     
