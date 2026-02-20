@@ -163,6 +163,18 @@ public abstract class Enemy : MonoBehaviour
             yield return null;
         }
 
+        // Recadre l'agent sur le NavMesh au cas où il a été poussé en dehors
+        UnityEngine.AI.NavMeshHit hit;
+        if (UnityEngine.AI.NavMesh.SamplePosition(transform.position, out hit, 2.0f, UnityEngine.AI.NavMesh.AllAreas))
+        {
+            transform.position = hit.position;
+            if (agent != null)
+            {
+                agent.enabled = true;
+                agent.Warp(hit.position);
+            }
+        }
+
         if (!health.IsDead)
         {
             if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
@@ -200,6 +212,8 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void Update()
     {
+        if (currentState == EnemyState.KnockedBack || health.IsDead) return;
+
         Move();
     }
 
