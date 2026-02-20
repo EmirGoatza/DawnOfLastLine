@@ -4440,7 +4440,7 @@ MonoBehaviour:
   currentPhase: 0
   preparationDuration: 60
   waveDisplayUI: {fileID: 199782688}
-  currentWave: 16
+  currentWave: 0
   lanes:
   - {fileID: 438011330}
   - {fileID: 1255119391}

@@ -4,10 +4,10 @@ using System.Collections.Generic;
 
 public class CharDamageHandler : DamageHandler
 {
-    
+
     private Health sourceHealth;
     private PlayerStats stats;
-    
+
 
     void Start()
     {
@@ -15,11 +15,11 @@ public class CharDamageHandler : DamageHandler
         stats = playerCombat.combatStats;
         sourceHealth = GetComponentInParent<Health>();
     }
-    
+
 
     public override void OnTriggerEnter(Collider other)
     {
-        if (base.hitEnemies.Contains(other.gameObject))        
+        if (base.hitEnemies.Contains(other.gameObject))
         {
             Debug.Log("Hit already" + other.gameObject.name);
             return;
@@ -52,6 +52,6 @@ public class CharDamageHandler : DamageHandler
         }
     }
 
-   
+
 }
 
