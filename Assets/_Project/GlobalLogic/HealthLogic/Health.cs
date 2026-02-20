@@ -148,21 +148,7 @@ public class Health : MonoBehaviour
 
         foreach (var hit in hits)
         {
-            string opponentTag = "";
-            switch (gameObject.tag)
-            {
-                case "Player":
-                    opponentTag = "Enemy";
-                    break;
-                case "Ally" :
-                    opponentTag = "Enemy";
-                    break;
-                case "Enemy" :
-                    opponentTag = "Ally";
-                    break;
-            }
-            
-            if (hit.CompareTag(opponentTag))
+            if (hit.CompareTag(gameObject.tag))
             {
                 if (alreadyHit.Contains(hit.gameObject))
                     continue;

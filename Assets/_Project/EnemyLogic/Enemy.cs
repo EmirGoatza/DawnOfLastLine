@@ -165,11 +165,12 @@ public abstract class Enemy : MonoBehaviour
 
         if (!health.IsDead)
         {
+            
             if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh) 
             {
-                agent.isStopped = false;
-                agent.updateRotation = true;
-                agent.ResetPath();
+                    agent.isStopped = false;
+                    agent.updateRotation = true;
+                    agent.ResetPath();
             }
             
             if (currentTarget != null) currentState = EnemyState.ChasingTarget;
@@ -205,6 +206,9 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void Move()
     {
+        if (agent == null || !agent.enabled)
+            return;
+        
         switch (currentState)
         {
             case EnemyState.FollowingSpline:
