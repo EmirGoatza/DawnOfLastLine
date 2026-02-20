@@ -25,19 +25,26 @@ public class CharDamageHandler : DamageHandler
             return;
         }
 
-
         Health targetHealth = other.GetComponentInParent<Health>();
         if (targetHealth != null)
         {
-            // Vérifie le type de cible en utilisant le tag du GameObject
             foreach (TargetType t in targets)
             {
                 if ((t == TargetType.Enemy && other.CompareTag("Enemy")) ||
                     (t == TargetType.Player && other.CompareTag("Player")) ||
                     (t == TargetType.Ally && other.CompareTag("Ally")))
                 {
-                    //DamageInfo info = elementhandler
-                    targetHealth.TakeDamage(damageInfo);
+                    Enemy enemyScript = other.GetComponentInParent<Enemy>();
+                    
+                    if (enemyScript != null)
+                    {
+                        enemyScript.TakeDamage(damageInfo);
+                    }
+                    else
+                    {
+                        targetHealth.TakeDamage(damageInfo);
+                    }
+
                     hitEnemies.Add(other.gameObject);
 
                     // omnivampirisme
@@ -46,6 +53,7 @@ public class CharDamageHandler : DamageHandler
                         float healAmount = targetHealth.DamageToTake(damageInfo) * (stats.omnivampirisme / 100f);
                         sourceHealth.Heal(healAmount);
                     }
+                    
                     break; // on sort de la boucle dès qu’on a trouvé un type valide
                 }
             }
