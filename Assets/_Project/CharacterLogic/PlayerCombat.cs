@@ -8,15 +8,10 @@ public class PlayerCombat : MonoBehaviour
     public PlayerStats combatStats = new PlayerStats();
     
     [Header("Scaling")]
-    [Tooltip("Grossissement du VFX pour l'attaque lourde")]
     public float heavyScaleMultiplier = 1.5f;
 
     private CombatSystem combatSystem;
-    
-
     private bool isAttacking = false;
-
-
     private CharMove charMove;
     private EnemyTarget targeting;
     private Animator anim;
@@ -26,9 +21,7 @@ public class PlayerCombat : MonoBehaviour
     private const string special = "Special";
     public float specialMultiplier = 2.0f;
 
-
     private float regenerationTimer = 0f;
-    
     
     void Start()
     {
@@ -62,13 +55,14 @@ public class PlayerCombat : MonoBehaviour
             bool isInHeavyLockedCombo = currentState.IsTag("HeavyLocked");
             bool isInSpecialLockedCombo = currentState.IsTag("SpecialLocked");
             
+
             if (inputLight && !isInLightLockedCombo)
             {
-                    PerformCombo(light);
+                PerformCombo(light);
             }
             else if (inputHeavy && !isInHeavyLockedCombo)
             {
-                    PerformCombo(heavy);
+                PerformCombo(heavy);
             }
             else if (inputSpecial && !isInSpecialLockedCombo)
             {
@@ -81,7 +75,6 @@ public class PlayerCombat : MonoBehaviour
     {
         isAttacking = true;
         if (charMove != null) charMove.canMove = false;
-
         
         FaceTarget();
 
@@ -102,15 +95,9 @@ public class PlayerCombat : MonoBehaviour
         {
             combatSystem.setcurrentDamage(currentDamage);
             combatSystem.setHeavy(currentCombo);
-            //OnAttackVFXCall();
-        }
-        else
-        {
-            Debug.LogError("Pas de CombatSystem trouvé !");
         }
         
         anim.SetTrigger(currentCombo);
-
     }
     
     void FaceTarget()
@@ -159,5 +146,4 @@ public class PlayerCombat : MonoBehaviour
     {
         if (charMove != null && !isAttacking) charMove.canMove = true;
     }
-    
 }

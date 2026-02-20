@@ -5124,6 +5124,7 @@ MonoBehaviour:
   dashCooldown: 1
   jumpCost: 1
   dashCost: 1
+  dashAttackWindow: 0.5
   canMove: 1
   animator: {fileID: 1664687030}
 --- !u!143 &1664687025
