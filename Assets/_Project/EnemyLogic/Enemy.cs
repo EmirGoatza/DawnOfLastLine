@@ -247,8 +247,8 @@ public abstract class Enemy : MonoBehaviour
         // En deuxième priorité, on cherche les bâtiments
         if (bestTarget == null) {
             // On cherche les objets avec le tag "Building"
-            GameObject[] buildings = GameObject.FindGameObjectsWithTag(buildingTag);
-            foreach (GameObject bld in buildings)
+            // GameObject[] buildings = GameObject.FindGameObjectsWithTag(buildingTag);
+            foreach (Transform bld in TargetManager.Instance.Buildings)
             {
                 Collider bldCollider = bld.GetComponent<Collider>();
                 Vector3 targetPoint = (bldCollider != null) 
@@ -267,8 +267,8 @@ public abstract class Enemy : MonoBehaviour
 
         // On cherche l'objet le plus proche avec le tag Ally
         if (bestTarget == null) {
-            GameObject[] allies = GameObject.FindGameObjectsWithTag(allyTag);
-            foreach (GameObject ally in allies)
+            // GameObject[] allies = GameObject.FindGameObjectsWithTag(allyTag);
+            foreach (Transform ally in TargetManager.Instance.Allies)
             {
                 // On recup le collider pour calculer la distance à la surface, pas au centre
                 Collider allyCollider = ally.GetComponent<Collider>();

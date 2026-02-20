@@ -17,9 +17,6 @@ public class BasicEnemy : Enemy
     {
         base.Awake(); 
 
-        enemyName = "Soldat de base";
-        base.health.MaxHealth = 50f;
-
         enemyAnimator = GetComponent<EnemyAnimator>();
     }
 

@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public class Health : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100f;
-    private float currentHealth;
+    [SerializeField] private float currentHealth;
 
     public float regenerationRate = 0f; // En points de vie par seconde
     private float regenerationTimer = 0f;

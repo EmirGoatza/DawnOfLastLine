@@ -827,7 +827,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff8fd86b30e97f340b0290db83a14383, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 300
+  maxHealth: 100
+  currentHealth: 0
   regenerationRate: 0
   OnDeath:
     m_PersistentCalls:
@@ -854,7 +855,7 @@ MonoBehaviour:
   moneyDropped: 10
   elementHandler: {fileID: 0}
   currentState: 0
-  detectionRange: 20
+  detectionRange: 10
   avoidanceDistance: 2
   allyTag: Ally
   buildingTag: Building
@@ -866,7 +867,7 @@ MonoBehaviour:
   attackRange: 2
   attackCooldown: 2
   attackStopDuration: 2
-  damage: 1
+  damage: 2
 --- !u!114 &8351868733521863052
 MonoBehaviour:
   m_ObjectHideFlags: 0

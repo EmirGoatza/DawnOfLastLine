@@ -1,14 +1,9 @@
 fileFormatVersion: 2
-guid: 98b42c131a1552c4398f1dab66635d30
+guid: 5f87614f0f95eb14cac00c07394cd53a
 ModelImporter:
-  serializedVersion: 22200
+  serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Mat_Shield
-    second: {fileID: 2100000, guid: 9aa301720ac3f9646890029153ed6e8e, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -21,8 +16,6 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 0
     motionNodeName: 
-    rigImportErrors: 
-    rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
@@ -63,6 +56,9 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
@@ -112,10 +108,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 329710
-  packageName: NordicFantasyCharacter_Einheri
-  packageVersion: 1.0
-  assetPath: Assets/gr.desert/NordicFantasyCharacter_Einheri/Model/Mesh_Shield.fbx
-  uploadId: 780167

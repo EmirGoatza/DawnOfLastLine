@@ -114,11 +114,13 @@ public class UnitController : MonoBehaviour
     void OnEnable()
     {
         if (health != null) health.OnDeath.AddListener(Die);
+        TargetManager.Instance.RegisterAlly(transform);
     }
 
     void OnDisable()
     {
         if (health != null) health.OnDeath.RemoveListener(Die);
+        TargetManager.Instance.UnregisterAlly(transform);
     }
 
     protected virtual void Idle()

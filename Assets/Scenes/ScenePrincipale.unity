@@ -2655,6 +2655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  currentHealth: 0
   regenerationRate: 0
   OnDeath:
     m_PersistentCalls:
@@ -4416,6 +4417,7 @@ GameObject:
   - component: {fileID: 1382439369}
   - component: {fileID: 1382439372}
   - component: {fileID: 1382439371}
+  - component: {fileID: 1382439373}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -4438,7 +4440,7 @@ MonoBehaviour:
   currentPhase: 0
   preparationDuration: 60
   waveDisplayUI: {fileID: 199782688}
-  currentWave: 0
+  currentWave: 16
   lanes:
   - {fileID: 438011330}
   - {fileID: 1255119391}
@@ -4495,6 +4497,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerProgressManager
   skillConfig: {fileID: 11400000, guid: be8b72bc42795724e919cee77ec7c657, type: 2}
+--- !u!114 &1382439373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382439367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 091694108c623964d98073f49104d22d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetManager
+  Buildings: []
+  Allies: []
 --- !u!1 &1384483218
 GameObject:
   m_ObjectHideFlags: 0
@@ -5164,6 +5180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  currentHealth: 0
   regenerationRate: 0
   OnDeath:
     m_PersistentCalls:

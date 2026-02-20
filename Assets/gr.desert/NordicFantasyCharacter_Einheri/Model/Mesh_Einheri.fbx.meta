@@ -1,44 +1,9 @@
 fileFormatVersion: 2
-guid: 92b523aa3bc6c0547afe252ce5d4e928
+guid: 107f0a77ed599e14bb2064d5f2309d6a
 ModelImporter:
-  serializedVersion: 22200
+  serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Mat_Clothes
-    second: {fileID: 2100000, guid: 973d72ac11fd4624ebac2bc2df66d325, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Mat_Leather
-    second: {fileID: 2100000, guid: 8d5a0fe3de9289b45afb140a23eec6c7, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Mat_Metal
-    second: {fileID: 2100000, guid: b409ec7966eab604782c2e9870e1c668, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Mat_Metal02
-    second: {fileID: 2100000, guid: 1e4821504289f0d4fbbca1d4dbb68b92, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Mat_Metal03
-    second: {fileID: 2100000, guid: 9e264f4d90138d941822d0203473d401, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Texture_Eyes
-    second: {fileID: 2100000, guid: b72011b363718c246b900a06a8a4f608, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Texture_Skin
-    second: {fileID: 2100000, guid: 6dde3fc47d8762543bbb01b3681725ce, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -51,8 +16,6 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 0
     motionNodeName: 
-    rigImportErrors: 
-    rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
@@ -93,6 +56,9 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
@@ -142,10 +108,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 329710
-  packageName: NordicFantasyCharacter_Einheri
-  packageVersion: 1.0
-  assetPath: Assets/gr.desert/NordicFantasyCharacter_Einheri/Model/Mesh_Einheri.fbx
-  uploadId: 780167

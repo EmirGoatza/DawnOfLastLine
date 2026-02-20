@@ -72,5 +72,12 @@ public class WaveManager : MonoBehaviour
             enemyScript.sideOffset = xPos;
             enemyScript.SetInitialDistanceOffset(indexInGroup * spacingZ);
         }
+
+        Health health = enemyInstance.GetComponent<Health>();
+        if (health != null)
+        {
+            Debug.Log("La vie de base de l'ennemi est : " + health.MaxHealth);
+            Debug.Log("La vie actuelle de l'ennemi est : " + health.CurrentHealth);
+        }
     }
 }

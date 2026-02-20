@@ -103,6 +103,7 @@ public abstract class Building : MonoBehaviour
     private void OnEnable()
     {
         buildings.Add(this);
+        TargetManager.Instance.RegisterBuilding(transform);
     }
 
     void Start()
@@ -203,6 +204,7 @@ public abstract class Building : MonoBehaviour
     private void OnDisable()
     {
         buildings.Remove(this);
+        TargetManager.Instance.UnregisterBuilding(transform);
     }
 
     private void HandleDeath()

@@ -1,14 +1,9 @@
 fileFormatVersion: 2
-guid: 81e000f97bc0cfe4c967f83b5aa5bc79
+guid: e77d4d6236d0dba48b37c8c051b51576
 ModelImporter:
-  serializedVersion: 22200
+  serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: Mat_Sword
-    second: {fileID: 2100000, guid: bd5c0d8ff1ed10c45bb7ab31a7dd07ea, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -21,8 +16,6 @@ ModelImporter:
     optimizeGameObjects: 0
     removeConstantScaleCurves: 0
     motionNodeName: 
-    rigImportErrors: 
-    rigImportWarnings: 
     animationImportErrors: 
     animationImportWarnings: 
     animationRetargetingWarnings: 
@@ -63,6 +56,9 @@ ModelImporter:
     maxBonesPerVertex: 4
     minBoneWeight: 0.001
     optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
     meshOptimizationFlags: -1
     indexFormat: 0
     secondaryUVAngleDistortion: 8
@@ -112,10 +108,3 @@ ModelImporter:
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 329710
-  packageName: NordicFantasyCharacter_Einheri
-  packageVersion: 1.0
-  assetPath: Assets/gr.desert/NordicFantasyCharacter_Einheri/Model/Mesh_Sword.fbx
-  uploadId: 780167
