@@ -6,7 +6,7 @@ using UnityEngine.AI;
 
 public abstract class Enemy : MonoBehaviour
 {
-    public enum EnemyState { FollowingSpline, ChasingTarget, ReturningToSpline, Attacking }
+    public enum EnemyState { FollowingSpline, ChasingTarget, ReturningToSpline, Attacking, KnockedBack }
 
     [Header("Composants & Références Internes")]
     protected NavMeshAgent agent;
@@ -20,6 +20,7 @@ public abstract class Enemy : MonoBehaviour
     [SerializeField] protected float rotationSpeed = 10f;
     [SerializeField] protected float moneyDropped = 10f;
     [SerializeField] public ElementHandler elementHandler;
+    [SerializeField] protected float knockbackDuration = 0.5f;
 
     [Header("Machine d'État")]
     [SerializeField] private EnemyState currentState = EnemyState.FollowingSpline;
@@ -111,8 +112,70 @@ public abstract class Enemy : MonoBehaviour
     public void TakeDamage(DamageHandler.DamageInfo info)
     {
         if (health != null) health.TakeDamage(info);
+
+        if (health != null && !health.IsDead)
+        {
+            StopAllCoroutines(); 
+            StartCoroutine(HandleKnockbackRoutine());
+        }
     }
 
+    private System.Collections.IEnumerator HandleKnockbackRoutine()
+    {
+        currentState = EnemyState.KnockedBack;
+
+        if (agent != null) agent.enabled = false;
+        if (obstacle != null) obstacle.enabled = false; 
+
+        EnemyAnimator anim = GetComponent<EnemyAnimator>();
+        if (anim != null) anim.PlayHit();
+
+        float timer = 0f;
+        float actualKnockbackDuration = Mathf.Max(knockbackDuration, 0.4f); 
+        float knockbackDistance = 1.5f;
+
+        Vector3 pushDirection = -transform.forward;
+        if (currentTarget != null)
+        {
+            pushDirection = (transform.position - currentTarget.position).normalized;
+        }
+        pushDirection.y = 0;
+        Vector3 startPos = transform.position;
+        Vector3 targetPos = startPos + pushDirection * knockbackDistance;
+
+        if (NavMesh.SamplePosition(targetPos, out NavMeshHit hit, 2.0f, NavMesh.AllAreas))
+        {
+            targetPos = hit.position;
+        }
+        else
+        {
+            targetPos = startPos; 
+        }
+
+        while (timer < actualKnockbackDuration)
+        {
+            timer += Time.deltaTime;
+            transform.position = Vector3.Lerp(startPos, targetPos, timer / actualKnockbackDuration);
+            yield return null; 
+        }
+
+        if (!health.IsDead)
+        {
+            if (agent != null) 
+            {
+                agent.Warp(transform.position); 
+                agent.enabled = true;
+                
+                if (agent.isOnNavMesh)
+                {
+                    agent.ResetPath();
+                }
+            }
+            
+            if (currentTarget != null) currentState = EnemyState.ChasingTarget;
+            else currentState = EnemyState.ReturningToSpline;
+        }
+    }
     protected virtual void Die()
     {
         // Debug.Log($"{enemyName} est mort !");

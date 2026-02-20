@@ -41,4 +41,12 @@ public class EnemyAnimator : MonoBehaviour
 
         lastPosition = transform.position;
     }
+
+    public void PlayHit()
+    {
+        if(animator != null)
+        {
+            animator.SetTrigger("Hit");
+        }
+    }
 }
