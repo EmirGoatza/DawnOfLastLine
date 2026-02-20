@@ -256,6 +256,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: offset.y
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -350,15 +354,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.4926243
+      value: -34.20106
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.000018085193
+      value: 5.49932
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.96517104
+      value: 28.44291
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -460,6 +464,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8912698425164486141}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5221856282589382200}
   m_SourcePrefab: {fileID: 100100000, guid: 2faa610713d3b3c439473daa55e8c60a, type: 3}
 --- !u!4 &2565738844769597991 stripped
 Transform:
@@ -493,7 +500,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b04595cde4c161742ae2e1b5381fb711, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TroopLogic
-  wanderRange: 10
+  damage: 5
+  wanderRange: 5
   detectionRange: 25
   attackRange: 4
   attackCooldown: 5
@@ -501,13 +509,13 @@ MonoBehaviour:
   enemyTag: Enemy
   targetEnemy: {fileID: 0}
   spawn: {fileID: 0}
+  elementHandler: {fileID: 0}
   slashvfxPrefab: {fileID: 5545173171955001552, guid: 7ac879c2caac1ca41b6c438e77d8b25d, type: 3}
   firevfxPrefab: {fileID: 5313456068782518071, guid: 50f1354827c77ef4b99c4dca0ee3411d, type: 3}
   shockvfxPrefab: {fileID: 9177886612219991525, guid: f90fc7acf1ef2fa4c85896a9afc17028, type: 3}
   watervfxPrefab: {fileID: 856368647163548680, guid: 724d151229932ba47931fcc83c083470, type: 3}
   hitboxPrefab: {fileID: 1375744396887235007}
   slashSpawnPoint: {fileID: 9176530468437422987}
-  damage: 5
 --- !u!195 &8272614603943484943
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -550,3 +558,17 @@ MonoBehaviour:
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
+  elementHandler: {fileID: 0}
+--- !u!114 &5221856282589382200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9007121007746849570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
+  burnDamage: 5

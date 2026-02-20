@@ -32,10 +32,12 @@ public class PlayerRespawn : MonoBehaviour
         combat = GetComponent<PlayerCombat>();
 
         renderers = GetComponentsInChildren<Renderer>();
-        colliders = GetComponentsInChildren<Collider>();
 
-        // On exclut le CharacterController
-        colliders = System.Array.FindAll(colliders, c => !(c is CharacterController));
+        colliders = System.Array.FindAll(
+            GetComponentsInChildren<Collider>(),
+            c => !(c is CharacterController)
+            && c.GetComponent<CharDamageHandler>() == null
+            );
     }
 
     void OnEnable()
@@ -119,8 +121,10 @@ public class PlayerRespawn : MonoBehaviour
 
         // Réactive collisions
         foreach (var c in colliders)
-            c.enabled = true;
+        {
 
+            c.enabled = true;
+        }
         if (CameraManager.Instance != null)
         {
             // On attend que la transition de retour soit finie pour rendre le contrôle
@@ -130,7 +134,6 @@ public class PlayerRespawn : MonoBehaviour
         // Réactive contrôles
         if (charMove != null) charMove.canMove = true;
         if (combat != null) combat.enabled = true;
-
     }
 
 }

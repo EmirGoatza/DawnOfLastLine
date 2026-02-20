@@ -185,24 +185,34 @@ public class AugmentSelectionUI : MonoBehaviour
 
         float move = 0f;
 
+        // ===== KEYBOARD =====
         if (Keyboard.current != null)
         {
             if (Keyboard.current.rightArrowKey.wasPressedThisFrame) move = 1;
             if (Keyboard.current.leftArrowKey.wasPressedThisFrame) move = -1;
         }
 
+        // ===== GAMEPAD =====
         if (Gamepad.current != null)
         {
+            // ---- DPAD (flèches manette) ----
+            if (Gamepad.current.dpad.right.wasPressedThisFrame)
+                move = 1;
+
+            if (Gamepad.current.dpad.left.wasPressedThisFrame)
+                move = -1;
+
+            // ---- STICK ----
             float stick = Gamepad.current.leftStick.x.ReadValue();
 
             if (!stickInUse && Mathf.Abs(stick) > 0.5f)
             {
                 move = Mathf.Sign(stick);
-                stickInUse = true; // on bloque
+                stickInUse = true;
             }
             else if (Mathf.Abs(stick) < 0.2f)
             {
-                stickInUse = false; // reset quand le stick revient au centre
+                stickInUse = false;
             }
         }
 
@@ -214,10 +224,11 @@ public class AugmentSelectionUI : MonoBehaviour
         }
     }
 
+
     void HandleSelection()
     {
-        bool validate = (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame) ||
-                        (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
+        bool validate = (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) ||
+                        (Gamepad.current != null && (Gamepad.current.buttonNorth.wasPressedThisFrame || Gamepad.current.buttonSouth.wasPressedThisFrame));
 
         if (validate && cards.Count > 0)
         {

@@ -112,6 +112,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7888834283215505962, guid: 1a1006f067fb669418e135425b937a49, type: 3}
+      propertyPath: offset.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8292134640948913639, guid: 1a1006f067fb669418e135425b937a49, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -160,15 +164,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.9762
+      value: 57.09357
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.42683
+      value: 28.5585
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.44285
+      value: -22.66925
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -797,6 +801,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5304413809218859039}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1215143962961212032}
   m_SourcePrefab: {fileID: 100100000, guid: 5d48d9d1219f63b49af60a222ca77bc4, type: 3}
 --- !u!4 &1421330606115067092 stripped
 Transform:
@@ -820,7 +827,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff8fd86b30e97f340b0290db83a14383, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 50
+  maxHealth: 100
+  currentHealth: 0
   regenerationRate: 0
   OnDeath:
     m_PersistentCalls:
@@ -828,6 +836,7 @@ MonoBehaviour:
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
+  elementHandler: {fileID: 0}
 --- !u!114 &7317594180659321241
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -841,14 +850,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicEnemy
   enemyName: 
-  moveSpeed: 5
+  moveSpeed: 3
   rotationSpeed: 10
   moneyDropped: 10
+  elementHandler: {fileID: 0}
   currentState: 0
-  detectionRange: 20
-  avoidanceDistance: 1.2
+  detectionRange: 10
+  avoidanceDistance: 2
   allyTag: Ally
   buildingTag: Building
+  targetCheckInterval: 0.5
   splineContainer: {fileID: 0}
   sideOffset: 0
   enemyLayer:
@@ -892,7 +903,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1.8
+  m_Height: 10
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
 --- !u!54 &4442879279014698124
@@ -940,7 +951,7 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 2
+  m_Height: 10
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
@@ -974,3 +985,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::XPSource
   xpReward: 25
   oneTimeOnly: 1
+--- !u!114 &-1215143962961212032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797574016506089070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
+  burnDamage: 5
+  lightningVFXPrefab: {fileID: 5627696518775099638, guid: 6839a8d6998e86d4282063ffdacb0c15, type: 3}
+  buildupDecayRate: 5
+  buildupThreshold: 100
+  effectDuration: 5
+  isBurning: 0
+  isWet: 0
+  radius: 5
+  shockDamage: 0
+  jumps: 0
+  wetMultiplier: 1.2
+  slowMultiplier: 0.7

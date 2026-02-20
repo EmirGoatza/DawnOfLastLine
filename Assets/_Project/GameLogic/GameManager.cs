@@ -49,6 +49,10 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         preparationText.text = "Préparez-vous contre la horde...\nDébut dans " + Mathf.CeilToInt(preparationDuration) + " secondes";
+        if (waveDisplayUI != null)
+        {
+            waveDisplayUI.text = "Manche : " + currentWave;
+        }
         StartPreparationPhase();
     }
 
@@ -87,7 +91,7 @@ public class GameManager : MonoBehaviour
                 int alphaInt = Mathf.RoundToInt(alpha * 255);
                 string alphaHex = alphaInt.ToString("X2");
 
-                baseText += $"\n\n<color=#FFFF00{alphaHex}>Appuyez sur P ou Triangle pour appeler la horde en avance</color>";
+                baseText += $"\n\n<color=#FFFF00{alphaHex}>Appuyez sur E ou Triangle pour appeler la horde en avance</color>";
 
             }
 
@@ -99,7 +103,7 @@ public class GameManager : MonoBehaviour
 
 
         bool inputPressed =
-            Keyboard.current.pKey.wasPressedThisFrame ||
+            Keyboard.current.eKey.wasPressedThisFrame ||
             (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
 
         if (timerFinished || (playerNear && inputPressed))

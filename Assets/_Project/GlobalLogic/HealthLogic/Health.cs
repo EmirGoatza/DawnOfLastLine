@@ -1,16 +1,19 @@
 using UnityEngine;
 using UnityEngine.Events;
+using System.Collections.Generic;
 
 public class Health : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100f;
-    private float currentHealth;
+    [SerializeField] private float currentHealth;
 
     public float regenerationRate = 0f; // En points de vie par seconde
     private float regenerationTimer = 0f;
 
     public UnityEvent OnDeath;
     public UnityEvent<float, float> OnHealthChanged;
+
+    [HideInInspector] public  ElementHandler elementHandler;
 
     public float MaxHealth
     {
@@ -52,20 +55,37 @@ public class Health : MonoBehaviour
         {
             gameObject.AddComponent<HealthAddedPopup>();
         }
+
+        if (elementHandler == null)
+        {
+            elementHandler = GetComponent<ElementHandler>();
+        }
     }
 
     void Update()
     {
         ApplyRegeneration();
+        if(elementHandler.isBurning) ApplyBurn();
     }
 
-    public void TakeDamage(float amount)
+    public float DamageToTake(DamageHandler.DamageInfo damageInfo)
+    {
+        float amount = damageInfo.damageAmount;
+        float multiplier = elementHandler.DefenseValue(damageInfo.elementType);
+        
+        return amount * multiplier;
+    }
+    
+    public void TakeDamage(DamageHandler.DamageInfo damageInfo)
     {
         if (IsDead) return;
 
+        float amount = DamageToTake(damageInfo);
+        if(elementHandler.isWet) amount *= elementHandler.wetMultiplier;
+        
         CurrentHealth -= amount;
         // Debug.Log($"{gameObject.name} a maintenant {currentHealth} HP.");
-
+        elementHandler.AddBuildup(damageInfo.elementType, 3.0f * damageInfo.damageAmount);
         if (currentHealth <= 0)
         {
             currentHealth = 0;
@@ -99,6 +119,68 @@ public class Health : MonoBehaviour
         {
             Heal(regenerationRate);
             regenerationTimer = 0f;
+        }
+    }
+
+    public void ApplyBurn()
+    {
+
+        DamageHandler.DamageInfo damageInfo = new DamageHandler.DamageInfo();
+        damageInfo.elementType = ElementStates.ElementType.Fire;
+        damageInfo.damageAmount = elementHandler.burnDamage * Time.deltaTime;
+
+        TakeDamage(damageInfo);
+    }
+
+    public void ApplyShock(float amount, float radius, int maxJumps)
+    {
+        HashSet<GameObject> alreadyHit = new HashSet<GameObject>();
+        Debug.Log("Applying shock");
+        ChainShock(transform.position, amount, radius, maxJumps, alreadyHit);
+    }
+
+    private void ChainShock(Vector3 position, float damage, float radius, int jumpsLeft, HashSet<GameObject> alreadyHit)
+    {
+        if (jumpsLeft <= 0 || damage <= 0f)
+            return;
+
+        Collider[] hits = Physics.OverlapSphere(position, radius);
+
+        foreach (var hit in hits)
+        {
+            string opponentTag = "";
+            switch (gameObject.tag)
+            {
+                case "Player":
+                    opponentTag = "Enemy";
+                    break;
+                case "Ally" :
+                    opponentTag = "Enemy";
+                    break;
+                case "Enemy" :
+                    opponentTag = "Ally";
+                    break;
+            }
+            
+            if (hit.CompareTag(opponentTag))
+            {
+                if (alreadyHit.Contains(hit.gameObject))
+                    continue;
+
+                alreadyHit.Add(hit.gameObject);
+
+                Health health = hit.GetComponent<Health>();
+                if (health != null)
+                {
+                    DamageHandler.DamageInfo damageInfo = new DamageHandler.DamageInfo();
+                    damageInfo.elementType = ElementStates.ElementType.Electricity;
+                    damageInfo.damageAmount = damage;
+
+                    health.TakeDamage(damageInfo);
+                    elementHandler.SpawnShockVFX(position, hit.transform.position);
+                    ChainShock(hit.transform.position, damage * 0.7f, radius, jumpsLeft - 1, alreadyHit);
+                }
+            }
         }
     }
 

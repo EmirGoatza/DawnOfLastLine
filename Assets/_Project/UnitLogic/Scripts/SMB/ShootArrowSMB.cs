@@ -23,7 +23,10 @@ public class ShootArrowSMB : StateMachineBehaviour
             Quaternion arrowRotation = Quaternion.LookRotation(direction);
 
             GameObject arrow = Instantiate(logic.arrowToShoot, spawnPosition, arrowRotation);
-
+            Arrow arrowScript = arrow.GetComponent<Arrow>();
+            arrowScript.elementType = logic.elementHandler.GetElementType();
+            arrowScript.damage = logic.damage;
+            
             Rigidbody rb = arrow.GetComponent<Rigidbody>();
             if (rb != null)
             {

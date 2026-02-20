@@ -23,7 +23,6 @@ public class TroopLogic : UnitController
     [FormerlySerializedAs("slashsSpawnPoint")] public Transform slashSpawnPoint;
 
 
-    [Header("Stats")] public int damage = 50;
     
     protected override void Start()
     {
@@ -143,9 +142,30 @@ public class TroopLogic : UnitController
         {
         
             GameObject vfx = Instantiate(slashvfxPrefab, slashSpawnPoint.position, slashSpawnPoint.rotation);
+            switch(elementHandler.GetElementType())
+            {
+                case ElementStates.ElementType.Physical : 
+                    vfx = Instantiate(slashvfxPrefab, slashSpawnPoint.position, slashSpawnPoint.rotation);
+                    break;
+                case ElementStates.ElementType.Fire :
+                    vfx = Instantiate(firevfxPrefab, slashSpawnPoint.position, slashSpawnPoint.rotation);
+                    break;
+                case ElementStates.ElementType.Water:
+                    vfx = Instantiate(watervfxPrefab, slashSpawnPoint.position, slashSpawnPoint.rotation);
+                    break;
+                case ElementStates.ElementType.Electricity:
+                    vfx = Instantiate(shockvfxPrefab, slashSpawnPoint.position, slashSpawnPoint.rotation);
+                    break;
+                default:
+                    vfx = Instantiate(slashvfxPrefab, slashSpawnPoint.position, slashSpawnPoint.rotation);
+                    break;
+            }
 
             DamageHandler damageHandler = hitboxPrefab.GetComponent<DamageHandler>();
-            damageHandler.ActivateHitbox(damage);
+            
+            DamageHandler.DamageInfo info = elementHandler.GetDamageInfo(damage);
+            
+            damageHandler.ActivateHitbox(info);
             
             /*SlashHitbox hitbox = vfx.GetComponent<SlashHitbox>();
             if (hitbox != null)

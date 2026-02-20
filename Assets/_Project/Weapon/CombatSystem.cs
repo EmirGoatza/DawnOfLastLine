@@ -3,13 +3,27 @@ using UnityEngine.Serialization;
 
 public class CombatSystem : MonoBehaviour
 {
+    [Header("Réglages Attaques Spéciales")]
+    public GameObject physicalSpecialPrefab;
+    public GameObject fireSpecialPrefab;
+    public GameObject waterSpecialPrefab;
+    public GameObject electricitySpecialPrefab;
+
     [Header("Réglages VFX")]
     public GameObject slashPrefab;
+    public GameObject fireSlashPrefab;
+    public GameObject electricitySlashPrefab;
+    public GameObject waterSlashPrefab;
+    
+    [Header("Position et taille")]
     public Transform slashSpawnPoint;
+    public float SpecialoffsetY;
     public GameObject hitboxLight;
     public GameObject hitboxHeavy;
     
     private PlayerCombat playerCombat;
+    public ElementHandler elementHandler;
+    
     private int currentDamage;
     private bool heavy = false;
 
@@ -31,6 +45,7 @@ public class CombatSystem : MonoBehaviour
     void Start()
     {
         playerCombat = GetComponentInParent<PlayerCombat>();
+        elementHandler = GetComponent<ElementHandler>();
     }
 
     public void TriggerSlash()
@@ -38,8 +53,26 @@ public class CombatSystem : MonoBehaviour
         if (slashPrefab != null && slashSpawnPoint != null)
         {
             Quaternion finalRotation = transform.rotation * Quaternion.Euler(90, 0, 0);
-            
-            GameObject vfx = Instantiate(slashPrefab, slashSpawnPoint.position, finalRotation);
+
+            GameObject vfx;
+            switch(elementHandler.GetElementType())
+            {
+                case ElementStates.ElementType.Physical : 
+                    vfx = Instantiate(slashPrefab, slashSpawnPoint.position, finalRotation);
+                    break;
+                case ElementStates.ElementType.Fire :
+                    vfx = Instantiate(fireSlashPrefab, slashSpawnPoint.position, finalRotation);
+                    break;
+                case ElementStates.ElementType.Water:
+                    vfx = Instantiate(waterSlashPrefab, slashSpawnPoint.position, finalRotation);
+                    break;
+                case ElementStates.ElementType.Electricity:
+                    vfx = Instantiate(electricitySlashPrefab, slashSpawnPoint.position, finalRotation);
+                    break;
+                default:
+                    vfx = Instantiate(slashPrefab, slashSpawnPoint.position, finalRotation);
+                    break;
+            }
 
             if (playerCombat != null && heavy)
             {
@@ -62,18 +95,63 @@ public class CombatSystem : MonoBehaviour
         }
     }
 
+    public void TriggerSpecial()
+{
+    GameObject prefabToSpawn = null;
+
+    // Sélectionne le bon prefab en fonction de l'élément actif
+    switch (elementHandler.GetElementType())
+    {
+        case ElementStates.ElementType.Physical:
+            prefabToSpawn = physicalSpecialPrefab;
+            break;
+        case ElementStates.ElementType.Fire:
+            prefabToSpawn = fireSpecialPrefab;
+            break;
+        case ElementStates.ElementType.Water:
+            prefabToSpawn = waterSpecialPrefab;
+            break;
+        case ElementStates.ElementType.Electricity:
+            prefabToSpawn = electricitySpecialPrefab;
+            break;
+    }
+
+        if (prefabToSpawn != null && slashSpawnPoint != null)
+        {
+            // Instancie l'attaque spéciale
+            Vector3 offsetY = new(0, SpecialoffsetY, 0);
+            GameObject specialVfx = Instantiate(prefabToSpawn, slashSpawnPoint.position - offsetY, transform.rotation);
+
+            // Initialise l'attaque via notre interface commune
+            SpecialBase specialLogic = specialVfx.GetComponent<SpecialBase>();
+
+            if (specialLogic != null)
+            {
+                DamageHandler.DamageInfo info = elementHandler.GetDamageInfo(currentDamage);
+                Health playerHealth = playerCombat.GetComponent<Health>();
+
+                // Passe les informations vitales à l'attaque
+                specialLogic.Initialize(info, playerCombat.combatStats, playerHealth);
+            }
+            else
+            {
+                Debug.LogWarning("Le prefab d'attaque spéciale n'a pas de script héritant de SpecialBase !");
+            }
+        }
+    }
+
     private void Heavy(int damage)
     {
-        CharDamageHandler handler = hitboxHeavy.GetComponent<CharDamageHandler>();
-        
-        handler.ActivateHitbox(damage);
+        CharDamageHandler damageHandler = hitboxHeavy.GetComponent<CharDamageHandler>();
+        DamageHandler.DamageInfo info = elementHandler.GetDamageInfo(damage);
+        damageHandler.ActivateHitbox(info);
     }
 
     private void Light(int damage)
     {
-        CharDamageHandler handler = hitboxLight.GetComponent<CharDamageHandler>();
-        
-        handler.ActivateHitbox(damage);
+        CharDamageHandler damageHandler  = hitboxLight.GetComponent<CharDamageHandler>();
+        DamageHandler.DamageInfo info = elementHandler.GetDamageInfo(damage);
+        damageHandler.ActivateHitbox(info);
     }
 
 }

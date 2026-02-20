@@ -13,11 +13,13 @@ public abstract class Enemy : MonoBehaviour
     protected NavMeshObstacle obstacle;
     protected Health health;
 
+
     [Header("Statistiques de Base")]
     [SerializeField] protected string enemyName;
     [SerializeField] protected float moveSpeed;
     [SerializeField] protected float rotationSpeed = 10f;
     [SerializeField] protected float moneyDropped = 10f;
+    [SerializeField] public ElementHandler elementHandler;
 
     [Header("Machine d'État")]
     [SerializeField] private EnemyState currentState = EnemyState.FollowingSpline;
@@ -30,12 +32,17 @@ public abstract class Enemy : MonoBehaviour
     [SerializeField] private string buildingTag = "Building";
     protected Transform currentTarget;
 
+    [SerializeField] private float targetCheckInterval = 0.3f;
+    private float nextTargetCheck;
+
     [Header("Logique Spline")]
     [SerializeField] public SplineContainer splineContainer;
-    public float sideOffset = 0f; 
+    public float sideOffset = 0f;
     private float distanceTraveled = 0f;
-    
+
     [SerializeField] private LayerMask enemyLayer; // pour ne détecter que les ennemis
+
+    private Vector3 lastDestination;
 
     [Header("Références Externes (Auto-remplies)")]
     protected Transform player;
@@ -52,13 +59,14 @@ public abstract class Enemy : MonoBehaviour
 
         agent = GetComponent<NavMeshAgent>();
         obstacle = GetComponent<NavMeshObstacle>();
+        elementHandler = GetComponent<ElementHandler>();
         if (agent != null)
         {
             agent.speed = moveSpeed;
             agent.updateRotation = true;
-            
+
             // On synchronise la stoppingDistance
-            agent.stoppingDistance = StoppingDistance; 
+            agent.stoppingDistance = StoppingDistance;
         }
 
         // Configuration de l'obstacle
@@ -100,9 +108,9 @@ public abstract class Enemy : MonoBehaviour
         if (health != null) health.OnDeath.RemoveListener(Die);
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(DamageHandler.DamageInfo info)
     {
-        if (health != null) health.TakeDamage(amount);
+        if (health != null) health.TakeDamage(info);
     }
 
     protected virtual void Die()
@@ -137,20 +145,23 @@ public abstract class Enemy : MonoBehaviour
         {
             case EnemyState.FollowingSpline:
                 FollowSplineLogic();
-                CheckForTargets();
+                if (ShouldWeCheckForTargets())
+                    CheckForTargets();
                 break;
 
             case EnemyState.ChasingTarget:
                 MoveTowardsTarget();
-                CheckForTargets();
+                if (ShouldWeCheckForTargets())
+                    CheckForTargets();
                 break;
 
             case EnemyState.ReturningToSpline:
-                CheckForTargets();
+                if (ShouldWeCheckForTargets())
+                    CheckForTargets();
                 ReturnToSplineLogic();
                 break;
             case EnemyState.Attacking:
-                RotateTowardsTarget(); 
+                RotateTowardsTarget();
                 break;
         }
     }
@@ -160,7 +171,7 @@ public abstract class Enemy : MonoBehaviour
         if (isAttacking)
         {
             currentState = EnemyState.Attacking;
-            if (agent != null) agent.enabled = false; 
+            if (agent != null) agent.enabled = false;
             if (obstacle != null) obstacle.enabled = true;
         }
         else
@@ -168,12 +179,13 @@ public abstract class Enemy : MonoBehaviour
             // On rend l'objet mobile à nouveau
             if (obstacle != null) obstacle.enabled = false;
 
-            if (agent != null) 
+            if (agent != null)
             {
                 agent.enabled = true;
                 // pour être sûr qu'il ne se téléporte pas
-                agent.Warp(transform.position); 
-            };
+                agent.Warp(transform.position);
+            }
+            ;
 
             if (currentTarget != null) currentState = EnemyState.ChasingTarget;
             else currentState = EnemyState.ReturningToSpline;
@@ -198,7 +210,7 @@ public abstract class Enemy : MonoBehaviour
     private void FollowSplineLogic()
     {
         if (splineContainer == null) return;
-        
+
         distanceTraveled += moveSpeed * Time.deltaTime;
         float actualDistance = Mathf.Max(0, distanceTraveled); // si la distance est négative, l'ennemi reste bloqué au point 0 (le départ) en attendant son tour (pour en faire spown pleins pas sur de garder).
         float t = actualDistance / splineContainer.CalculateLength();
@@ -214,7 +226,11 @@ public abstract class Enemy : MonoBehaviour
         // On calcule la position cible avec le décalage
         Vector3 targetPosWithOffset = pos + (sideDirection * sideOffset);
 
-        agent.SetDestination(targetPosWithOffset);
+        if (Vector3.Distance(lastDestination, targetPosWithOffset) > 0.5f)
+        {
+            agent.SetDestination(targetPosWithOffset);
+            lastDestination = targetPosWithOffset;
+        }
 
     }
 
@@ -224,26 +240,55 @@ public abstract class Enemy : MonoBehaviour
         Transform bestTarget = null;
         float closestDistance = detectionRange;
 
-        // On cherche d'abord si le joueur est à portée
-        if (player != null && playerHealth != null && !playerHealth.IsDead)
+        // On cherche d'aboprd si le bâtiment principal est à portée, c'est la cible prioritaire pour les ennemis
+        if (bestTarget == null && mainBuilding != null)
         {
-            float distToPlayer = Vector3.Distance(transform.position, player.position);
-            if (distToPlayer < closestDistance)
+            Collider mainCollider = mainBuilding.GetComponent<Collider>();
+
+            Vector3 targetPoint = (mainCollider != null)
+                ? mainCollider.ClosestPoint(transform.position)
+                : mainBuilding.position;
+
+            float distToBuilding = Vector3.Distance(transform.position, targetPoint);
+
+            if (distToBuilding < detectionRange)
             {
-                bestTarget = player;
-                closestDistance = distToPlayer;
+                bestTarget = mainBuilding;
+            }
+        }
+
+        // En deuxième priorité, on cherche les bâtiments
+        if (bestTarget == null)
+        {
+            // On cherche les objets avec le tag "Building"
+            // GameObject[] buildings = GameObject.FindGameObjectsWithTag(buildingTag);
+            foreach (Transform bld in TargetManager.Instance.Buildings)
+            {
+                Collider bldCollider = bld.GetComponent<Collider>();
+                Vector3 targetPoint = (bldCollider != null)
+                ? bldCollider.ClosestPoint(transform.position)
+                : bld.transform.position;
+
+                float distToBld = Vector3.Distance(transform.position, targetPoint);
+
+                if (distToBld < closestDistance)
+                {
+                    closestDistance = distToBld;
+                    bestTarget = bld.transform;
+                }
             }
         }
 
         // On cherche l'objet le plus proche avec le tag Ally
-        if (bestTarget == null) {
-            GameObject[] allies = GameObject.FindGameObjectsWithTag(allyTag);
-            foreach (GameObject ally in allies)
+        if (bestTarget == null)
+        {
+            // GameObject[] allies = GameObject.FindGameObjectsWithTag(allyTag);
+            foreach (Transform ally in TargetManager.Instance.Allies)
             {
                 // On recup le collider pour calculer la distance à la surface, pas au centre
                 Collider allyCollider = ally.GetComponent<Collider>();
-                Vector3 targetPoint = (allyCollider != null) 
-                ? allyCollider.ClosestPoint(transform.position) 
+                Vector3 targetPoint = (allyCollider != null)
+                ? allyCollider.ClosestPoint(transform.position)
                 : ally.transform.position;
 
                 // On calcule la distance par rapport à la surface
@@ -258,35 +303,14 @@ public abstract class Enemy : MonoBehaviour
             }
         }
 
-        // En troisième priorité, on cherche les bâtiments (sauf si on a déjà trouvé un joueur ou un allié à attaquer)
-        if (bestTarget == null) {
-            // On cherche les objets avec le tag "Building"
-            GameObject[] buildings = GameObject.FindGameObjectsWithTag(buildingTag);
-            foreach (GameObject bld in buildings)
-            {
-                Collider bldCollider = bld.GetComponent<Collider>();
-                Vector3 targetPoint = (bldCollider != null) 
-                ? bldCollider.ClosestPoint(transform.position) 
-                : bld.transform.position;
-
-                float distToBld = Vector3.Distance(transform.position, targetPoint);
-
-                if (distToBld < closestDistance)
-                {
-                    closestDistance = distToBld;
-                    bestTarget = bld.transform;
-                }
-            }
-        }
-
-
-        // On ne le check que si on n'a pas trouvé de cible plus urgente (joueur ou allié)
-        if (bestTarget == null && mainBuilding != null)
+        // On cherche enfin si le joueur est à portée
+        if (player != null && playerHealth != null && !playerHealth.IsDead)
         {
-            float distToBuilding = Vector3.Distance(transform.position, mainBuilding.position);
-            if (distToBuilding < detectionRange)
+            float distToPlayer = Vector3.Distance(transform.position, player.position);
+            if (distToPlayer < closestDistance)
             {
-                bestTarget = mainBuilding;
+                bestTarget = player;
+                closestDistance = distToPlayer;
             }
         }
 
@@ -301,14 +325,14 @@ public abstract class Enemy : MonoBehaviour
     // Aller vers la cible
     private void MoveTowardsTarget()
     {
-        if (currentTarget == null || (currentTarget == player && playerHealth != null && playerHealth.IsDead)) 
-        { 
-            currentState = EnemyState.ReturningToSpline; 
-            return; 
+        if (currentTarget == null || (currentTarget == player && playerHealth != null && playerHealth.IsDead))
+        {
+            currentState = EnemyState.ReturningToSpline;
+            return;
         }
         Vector3 destination = currentTarget.position;
         Collider targetCollider = currentTarget.GetComponent<Collider>();
-        
+
         // Si c'est un gros bâtiment, on vise le bord, pas le centre
         if (targetCollider != null && (currentTarget.CompareTag("MainBuilding") || currentTarget.CompareTag(buildingTag)))
         {
@@ -370,7 +394,7 @@ public abstract class Enemy : MonoBehaviour
     {
         // On lance un rayon vers l'avant (à hauteur de taille pour ne pas détecter le sol)
         Ray ray = new Ray(transform.position + Vector3.up * 0.5f, transform.forward);
-        
+
         if (Physics.Raycast(ray, out RaycastHit hit, avoidanceDistance))
         {
             // Si on touche quelque chose qui n'est pas notre cible actuelle
@@ -381,5 +405,16 @@ public abstract class Enemy : MonoBehaviour
             }
         }
         return false;
+    }
+
+
+    private bool ShouldWeCheckForTargets()
+    {
+        bool shouldwe = Time.time >= nextTargetCheck;
+        if (shouldwe)
+        {
+            nextTargetCheck = Time.time + targetCheckInterval;
+        }
+        return shouldwe;
     }
 }

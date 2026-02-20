@@ -224,6 +224,8 @@ GameObject:
   - component: {fileID: -6514562071535121370}
   - component: {fileID: 487955321882384982}
   - component: {fileID: 9041991869026405240}
+  - component: {fileID: -5317149412583312416}
+  - component: {fileID: 1020761795530389070}
   m_Layer: 0
   m_Name: SpawnArcher
   m_TagString: Building
@@ -266,9 +268,9 @@ MonoBehaviour:
   level1model: {fileID: 883370370911949652}
   level2model: {fileID: 5707333631771554803}
   level3model: {fileID: 406116291149891021}
-  countdown: 5
+  countdown: 10
   playerTransform: {fileID: 0}
-  actOnTimer: 0
+  actOnTimer: 1
   distance: 10
   spline: {fileID: 0}
   unitPrefab: {fileID: 7058218765552840809, guid: df7fe77c70483534690ed76529a86f57, type: 3}
@@ -294,6 +296,7 @@ MonoBehaviour:
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
+  elementHandler: {fileID: 0}
 --- !u!114 &487955321882384982
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -316,13 +319,52 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6823125488924625524}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8219432cb32530042aded0b92cfb26da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeBuilding
   detectionRange: 5
-  availableUpgrades: []
+  availableUpgrades:
+  - {fileID: 11400000, guid: c201a1f537fe52e468a2ef29cd5391cc, type: 2}
+  - {fileID: 11400000, guid: 7f0ee429913292c47be34347430d7cf5, type: 2}
+  - {fileID: 11400000, guid: f67c7661bbd179543bae13b1373bfe1d, type: 2}
+  - {fileID: 11400000, guid: ec72617b7a9e59b4382ee9174d617364, type: 2}
+  - {fileID: 11400000, guid: 8ece6f510d481b84d9755b9f5c7f5914, type: 2}
+--- !u!65 &-5317149412583312416
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6823125488924625524}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4, y: 5, z: 4}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1020761795530389070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6823125488924625524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
+  burnDamage: 0
 --- !u!1 &8845728030477588233
 GameObject:
   m_ObjectHideFlags: 0
@@ -767,6 +809,10 @@ PrefabInstance:
     - target: {fileID: 7653446958712595510, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: offset.y
+      value: 2.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 using System.Collections;
 
 [RequireComponent(typeof(CharacterController))]
-[RequireComponent(typeof(CharStam))] 
+[RequireComponent(typeof(CharStam))]
 public class CharMove : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -19,7 +19,7 @@ public class CharMove : MonoBehaviour
     [Header("Cooldown")]
     public float dashCooldown = 0.8f;
     private float nextDashTime = 0f;
-    
+
     [Header("Stamina Costs")]
     public float jumpCost = 1f;
     public float dashCost = 1f;
@@ -43,13 +43,13 @@ public class CharMove : MonoBehaviour
 
     private float verticalVelocity;
     private Vector2 currentInputVector;
-    private Vector2 smoothInputVelocity; 
+    private Vector2 smoothInputVelocity;
     private float smoothInputSpeed = 0.1f;
 
     private float sprintButtonDownTime;
     private bool sprintButtonHeld;
 
-    private bool isDashing = false; 
+    private bool isDashing = false;
     private Vector3 dashDirection;
     private const float SPRINT_THRESHOLD = 0.25f;
 
@@ -62,14 +62,14 @@ public class CharMove : MonoBehaviour
 
         if (animator == null) animator = GetComponent<Animator>();
         if (Camera.main != null) cam = Camera.main.transform;
-        
-        Cursor.lockState = CursorLockMode.Locked; 
+
+        Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
     void Update()
     {
-        if(health != null && health.IsDead) return;
+        if (health != null && health.IsDead) return;
         if (isDashing)
         {
             HandleDashMovement();
@@ -82,19 +82,19 @@ public class CharMove : MonoBehaviour
         {
             controller.Move(new Vector3(0, verticalVelocity, 0) * Time.deltaTime);
             UpdateAnimatorParameters();
-            return; 
+            return;
         }
 
         HandleInput();
         ApplyMovement();
         UpdateAnimatorParameters();
     }
-    
+
     void HandleInput()
     {
         Vector2 targetInput = Vector2.zero;
         bool jumpPressed = false;
-        
+
         bool sprintBtnDown = false;
         bool sprintBtnUp = false;
         bool sprintBtnIsPressed = false;
@@ -105,7 +105,7 @@ public class CharMove : MonoBehaviour
             if (Keyboard.current.sKey.isPressed) targetInput.y = -1;
             if (Keyboard.current.dKey.isPressed) targetInput.x = 1;
             if (Keyboard.current.aKey.isPressed) targetInput.x = -1;
-            
+
             if (Keyboard.current.spaceKey.wasPressedThisFrame) jumpPressed = true;
 
             if (Keyboard.current.leftShiftKey.wasPressedThisFrame) sprintBtnDown = true;
@@ -117,7 +117,7 @@ public class CharMove : MonoBehaviour
         {
             Vector2 stickInput = Gamepad.current.leftStick.ReadValue();
             if (stickInput.magnitude > 0.1f) targetInput = stickInput;
-            
+
             if (Gamepad.current.buttonSouth.wasPressedThisFrame) jumpPressed = true;
 
             if (Gamepad.current.buttonEast.wasPressedThisFrame) sprintBtnDown = true;
@@ -144,7 +144,7 @@ public class CharMove : MonoBehaviour
         {
             float holdDuration = Time.time - sprintButtonDownTime;
             sprintButtonHeld = false;
-            IsRunning = false; 
+            IsRunning = false;
 
             if (holdDuration < SPRINT_THRESHOLD && !isDashing && Time.time >= nextDashTime)
             {
@@ -171,13 +171,13 @@ public class CharMove : MonoBehaviour
     void Jump()
     {
         verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-        if (animator != null) animator.SetTrigger("Jump");
+        //if (animator != null) animator.SetTrigger("Jump");
     }
 
     void PerformDash()
     {
         isDashing = true;
-        
+
         nextDashTime = Time.time + dashCooldown;
         dashDirection = transform.forward;
 
@@ -190,11 +190,11 @@ public class CharMove : MonoBehaviour
 
             dashDirection = (camForward * currentInputVector.y) + (camRight * currentInputVector.x);
             dashDirection.Normalize();
-            
+
             transform.rotation = Quaternion.LookRotation(dashDirection);
         }
         if (animator != null) animator.SetTrigger("Dash");
-        
+
         verticalVelocity = 0f;
     }
 
@@ -251,8 +251,8 @@ public class CharMove : MonoBehaviour
         }
 
         float targetSpeed = IsRunning ? runSpeed : moveSpeed;
-        float inputMagnitude = Mathf.Clamp01(currentInputVector.magnitude); 
-        
+        float inputMagnitude = Mathf.Clamp01(currentInputVector.magnitude);
+
         Vector3 finalVelocity = moveDirection * (targetSpeed * inputMagnitude);
         finalVelocity.y = verticalVelocity;
 
@@ -268,9 +268,22 @@ public class CharMove : MonoBehaviour
         if (isLockedOn) { x = currentInputVector.x; z = currentInputVector.y; }
         else { x = 0f; z = currentInputVector.magnitude; }
 
-        if (IsRunning && z > 0.1f) z = 2f; 
+        if (IsRunning && z > 0.1f) z = 2f;
 
         animator.SetFloat("PosX", x, 0.1f, Time.deltaTime);
         animator.SetFloat("PosY", z, 0.1f, Time.deltaTime);
+    }
+
+    public void ForceIdle()
+    {
+        currentInputVector = Vector2.zero;
+        smoothInputVelocity = Vector2.zero;
+        IsRunning = false;
+
+        if (animator != null)
+        {
+            animator.SetFloat("PosX", 0f);
+            animator.SetFloat("PosY", 0f);
+        }
     }
 }
