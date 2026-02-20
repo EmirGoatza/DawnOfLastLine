@@ -48,7 +48,7 @@ public class PlayerCombat : MonoBehaviour
                               || (Gamepad.current != null && Gamepad.current.rightTrigger.wasPressedThisFrame);
 
             bool inputSpecial = (Gamepad.current != null && Gamepad.current.leftTrigger.wasPressedThisFrame)
-                            || (Keyboard.current != null && Keyboard.current.aKey.wasPressedThisFrame);
+                            || (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame);
 
             AnimatorStateInfo currentState = anim.GetCurrentAnimatorStateInfo(0);
             bool isInLightLockedCombo = currentState.IsTag("LightLocked");
