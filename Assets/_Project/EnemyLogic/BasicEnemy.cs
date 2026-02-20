@@ -35,15 +35,31 @@ public class BasicEnemy : Enemy
             }
 
             float distanceToTargetSurface = Vector3.Distance(transform.position, targetPoint);
-            Debug.Log(distanceToTargetSurface);
+
+            bool isBuilding =
+                currentTarget.CompareTag("MainBuilding");
 
             if (agent != null &&
                 agent.isActiveAndEnabled &&
                 agent.isOnNavMesh &&
-                !agent.pathPending &&
-                agent.remainingDistance <= agent.stoppingDistance + 0.1f)
+                !agent.pathPending)
             {
-                TryAttack();
+                if (isBuilding)
+                {
+                    // Pour les bâtiments : on se base sur le path
+                    if (agent.remainingDistance <= agent.stoppingDistance + 0.2f)
+                    {
+                        TryAttack();
+                    }
+                }
+                else
+                {
+                    // Pour les cibles mobiles : vraie distance
+                    if (distanceToTargetSurface <= attackRange + 0.1f)
+                    {
+                        TryAttack();
+                    }
+                }
             }
         }
     }

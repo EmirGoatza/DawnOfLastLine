@@ -3960,7 +3960,7 @@ PrefabInstance:
     - target: {fileID: 6044087813158505881, guid: 62ab7606db2fd754da5fd367a34e6bbf, type: 3}
       propertyPath: enemyPrefab
       value: 
-      objectReference: {fileID: 8510646641744008101, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
+      objectReference: {fileID: 1797574016506089070, guid: cea43f7ba41133e4cbf529b14e3f9810, type: 3}
     - target: {fileID: 7492269240460555097, guid: 62ab7606db2fd754da5fd367a34e6bbf, type: 3}
       propertyPath: m_LocalRotation.w
       value: -0.07059823
