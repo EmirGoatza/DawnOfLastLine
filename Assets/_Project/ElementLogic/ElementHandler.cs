@@ -208,6 +208,7 @@ public class ElementHandler : MonoBehaviour
     // Helper pour savoir si 'a' est faible contre 'b'
     bool IsWeakAgainst(ElementType a, ElementType b)
     {
+        
         return (a == ElementType.Water && b == ElementType.Fire) ||
                (a == ElementType.Fire && b == ElementType.Electricity) ||
                (a == ElementType.Electricity && b == ElementType.Water);
