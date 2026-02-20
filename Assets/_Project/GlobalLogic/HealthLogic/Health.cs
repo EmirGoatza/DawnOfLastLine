@@ -96,6 +96,27 @@ public class Health : MonoBehaviour
             OnDeath?.Invoke();
         }
     }
+    
+    public void TakeDamage(DamageHandler.DamageInfo damageInfo, bool buildup)
+    {
+        if (IsDead) return;
+
+        float amount = DamageToTake(damageInfo);
+        if(elementHandler.isWet) amount *= elementHandler.wetMultiplier;
+        
+        CurrentHealth -= amount;
+        // Debug.Log($"{gameObject.name} a maintenant {currentHealth} HP.");
+        if(buildup) elementHandler.AddBuildup(damageInfo.elementType, 1.5f * damageInfo.damageAmount);
+        if (currentHealth <= 0)
+        {
+            currentHealth = 0;
+            IsDead = true;
+
+            // Debug.Log($"{gameObject.name} meurt !");
+            // On prévient tous ceux qui écoutent
+            OnDeath?.Invoke();
+        }
+    }
 
     public void ResetHealth()
     {
@@ -122,14 +143,21 @@ public class Health : MonoBehaviour
         }
     }
 
-    public void ApplyBurn()
+    private float burnTickInterval = 0.5f; 
+    private float nextBurnTick = 0f;
+
+    private void ApplyBurn()
     {
+        if (Time.time >= nextBurnTick)
+        {
+            nextBurnTick = Time.time + burnTickInterval;
 
-        DamageHandler.DamageInfo damageInfo = new DamageHandler.DamageInfo();
-        damageInfo.elementType = ElementStates.ElementType.Fire;
-        damageInfo.damageAmount = elementHandler.burnDamage * Time.deltaTime;
+            DamageHandler.DamageInfo damageInfo = new DamageHandler.DamageInfo();
+            damageInfo.elementType = ElementStates.ElementType.Fire;
+            damageInfo.damageAmount = elementHandler.burnDamage; 
 
-        TakeDamage(damageInfo);
+            TakeDamage(damageInfo, false);
+        }
     }
 
     public void ApplyShock(float amount, float radius, int maxJumps)
@@ -162,7 +190,7 @@ public class Health : MonoBehaviour
                     damageInfo.elementType = ElementStates.ElementType.Electricity;
                     damageInfo.damageAmount = damage;
 
-                    health.TakeDamage(damageInfo);
+                    health.TakeDamage(damageInfo, false);
                     elementHandler.SpawnShockVFX(position, hit.transform.position);
                     ChainShock(hit.transform.position, damage * 0.7f, radius, jumpsLeft - 1, alreadyHit);
                 }

@@ -652,7 +652,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
-  burnDamage: 5
+  burnDamage: 1
   lightningVFXPrefab: {fileID: 5627696518775099638, guid: b9006bf1a0b6b994bbe0d867a1c2f33a, type: 3}
   buildupDecayRate: 5
   buildupThreshold: 100
@@ -664,6 +664,10 @@ MonoBehaviour:
   jumps: 20
   wetMultiplier: 1.2
   slowMultiplier: 0.7
+  FireEntryfbx: {fileID: 0}
+  WaterEntryfbx: {fileID: 0}
+  ElectricityEntryfbx: {fileID: 0}
+  bottom: {fileID: 0}
 --- !u!136 &-8745227835163100180
 CapsuleCollider:
   m_ObjectHideFlags: 0

@@ -8,6 +8,9 @@ TagManager:
   - Enemy
   - MainBuilding
   - Building
+  - Fire
+  - Electricity
+  - Water
   layers:
   - Default
   - TransparentFX
