@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class UpgradeBuilding : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class UpgradeBuilding : MonoBehaviour
     public int originalCost;
 
     private bool playerIsHere = false;
+
+    private Dictionary<BuildingUpgradeData, int> upgradesTaken = new();
 
     void Start()
     {
@@ -60,5 +63,18 @@ public class UpgradeBuilding : MonoBehaviour
     public void ApplyUpgrade(BuildingUpgradeData upgrade)
     {
         upgrade.effect.Apply(gameObject);
+        if (!upgradesTaken.ContainsKey(upgrade))
+            upgradesTaken[upgrade] = 0;
+
+        upgradesTaken[upgrade]++;
     }
+
+
+    public int GetUpgradeCount(BuildingUpgradeData upgrade)
+    {
+        if (upgradesTaken.TryGetValue(upgrade, out int count))
+            return count;
+        return 0;
+    }
+
 }
