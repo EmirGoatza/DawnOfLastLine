@@ -178,14 +178,6 @@ public abstract class Enemy : MonoBehaviour
         if (!health.IsDead)
         {
             
-            if (!agent.isOnNavMesh)
-            {
-                if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 5f, NavMesh.AllAreas))
-                {
-                    agent.Warp(hit.position);
-                }
-            }
-
             if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
             {
                 agent.isStopped = false;
