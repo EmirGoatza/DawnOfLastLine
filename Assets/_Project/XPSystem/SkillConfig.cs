@@ -25,23 +25,25 @@ public class SkillConfig : ScriptableObject
     public SkillEntry electricitySpecial1 = new SkillEntry("Éclair",   3);
     public SkillEntry electricitySpecial2 = new SkillEntry("Tempête",  4);
 
-    [Header("─── Progression XP ──────────────────────────")]
-    [Tooltip("XP nécessaire pour chaque niveau : index 0 = niveau 1→2, index 1 = niveau 2→3, etc.")]
-    public int[] xpPerLevel = { 100, 250, 500, 900, 1400, 2000, 2700, 3500, 4500, 6000 };
+    [Header("─── Progression XP Infinie ──────────────────")]
+    [Tooltip("XP de base requise pour le premier niveau")]
+    public int baseXpRequired = 100;
 
-    [Tooltip("Points de compétence gagnés à chaque niveau (même indexation)")]
-    public int[] skillPointsPerLevel = { 2, 2, 3, 3, 3, 4, 4, 4, 5, 5 };
+    [Tooltip("Montant d'XP supplémentaire requis à chaque niveau")]
+    public int xpIncreasePerLevel = 25;
+
+    // NOUVEAU NOM ici pour régler le bug d'Unity
+    [Tooltip("Points de compétence fixes gagnés à chaque niveau")]
+    public int pointsGagnesParNiveau = 2;
 
     /// <summary>
-    /// Retourne l'XP total nécessaire pour atteindre un niveau donné.
+    /// Retourne l'XP total nécessaire depuis le début pour atteindre un niveau donné.
     /// </summary>
     public int GetXPRequiredForLevel(int level)
     {
         if (level <= 1) return 0;
-        int total = 0;
-        for (int i = 0; i < level - 1 && i < xpPerLevel.Length; i++)
-            total += xpPerLevel[i];
-        return total;
+        int n = level - 1;
+        return (n * baseXpRequired) + (n * (n - 1) / 2) * xpIncreasePerLevel;
     }
 
     /// <summary>
@@ -49,9 +51,7 @@ public class SkillConfig : ScriptableObject
     /// </summary>
     public int GetXPToNextLevel(int currentLevel)
     {
-        int idx = currentLevel - 1;
-        if (idx < 0 || idx >= xpPerLevel.Length) return int.MaxValue; // niveau max
-        return xpPerLevel[idx];
+        return baseXpRequired + (currentLevel - 1) * xpIncreasePerLevel;
     }
 
     /// <summary>
@@ -59,9 +59,8 @@ public class SkillConfig : ScriptableObject
     /// </summary>
     public int GetSkillPointsForLevel(int newLevel)
     {
-        int idx = newLevel - 2; // le gain est obtenu en atteignant le niveau
-        if (idx < 0 || idx >= skillPointsPerLevel.Length) return 1;
-        return skillPointsPerLevel[idx];
+        // On retourne la nouvelle variable propre
+        return pointsGagnesParNiveau;
     }
 }
 
