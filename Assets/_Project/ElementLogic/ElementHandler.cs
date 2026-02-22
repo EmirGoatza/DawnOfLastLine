@@ -3,6 +3,7 @@ using static ElementStates;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 
 public class ElementHandler : MonoBehaviour
@@ -67,7 +68,7 @@ public class ElementHandler : MonoBehaviour
     {
         if (gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            state = ElementType.Electricity;
+            state = ElementType.Physical;
         }
         else state = ElementType.Physical;
         
@@ -80,8 +81,78 @@ public class ElementHandler : MonoBehaviour
     void Update()
     {
         DecayBuildup();
+
+
+        if (gameObject.layer == LayerMask.NameToLayer("Player"))
+        {
+            HandleInput();
+        }
     }
-    
+
+private void HandleInput()
+    {
+        bool pressUp    = Input.GetKeyDown(KeyCode.I);
+        bool pressLeft  = Input.GetKeyDown(KeyCode.J);
+        bool pressDown  = Input.GetKeyDown(KeyCode.K);
+        bool pressRight = Input.GetKeyDown(KeyCode.L);
+
+        // Détection Manette (D-Pad)
+        if (Gamepad.current != null)
+        {
+            pressUp    |= Gamepad.current.dpad.up.wasPressedThisFrame;
+            pressLeft  |= Gamepad.current.dpad.left.wasPressedThisFrame;
+            pressDown  |= Gamepad.current.dpad.down.wasPressedThisFrame;
+            pressRight |= Gamepad.current.dpad.right.wasPressedThisFrame;
+        }
+
+        // Application de l'élément sélectionné
+        if (pressUp)    TrySelectElement(ElementType.Fire);
+        if (pressLeft)  TrySelectElement(ElementType.Water);
+        if (pressRight) TrySelectElement(ElementType.Electricity);
+        if (pressDown)  TrySelectElement(ElementType.Physical);
+    }
+
+    private void TrySelectElement(ElementType targetType)
+    {
+        if (targetType == ElementType.Physical)
+        {
+            if (state != ElementType.Physical)
+            {
+                state = targetType;
+                Debug.Log("[ElementHandler] Élément sélectionné : Physique (Bas)");
+            }
+            return;
+        }
+
+        SkillType skill = ToType(targetType);
+        var ppm = PlayerProgressManager.Instance;
+
+        // Si l'élément est déjà débloqué, on l'équipe
+        if (ppm.IsUnlocked(skill))
+        {
+            if (state != targetType)
+            {
+                state = targetType;
+                Debug.Log($"[ElementHandler] Élément sélectionné : {targetType}");
+            }
+        }
+        // Sinon, on tente de le débloquer
+        else
+        {
+            Debug.Log($"[ElementHandler] Élément {targetType} non débloqué. Tentative d'achat avec les points de compétence...");
+
+            if (ppm.TryUnlock(skill))
+            {
+                state = targetType;
+                Debug.Log($"[ElementHandler] Succès ! Élément {targetType} débloqué et équipé !");
+            }
+            else
+            {
+                Debug.Log($"[ElementHandler] Échec : Pas assez de points pour débloquer {targetType}. Il faut {ppm.GetCost(skill)} points.");
+            }
+        }
+    }
+
 
     void ChangeState(ElementType newState)
     {

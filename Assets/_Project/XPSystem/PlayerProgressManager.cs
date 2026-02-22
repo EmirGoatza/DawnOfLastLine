@@ -128,9 +128,7 @@ public class PlayerProgressManager : MonoBehaviour
     {
         int xpToNext = skillConfig.GetXPToNextLevel(_data.level);
 
-        // Boucle pour gérer plusieurs montées de niveau d'un coup
-        while (_data.totalXP >= skillConfig.GetXPRequiredForLevel(_data.level) + xpToNext
-               && xpToNext != int.MaxValue)
+        while (_data.totalXP >= skillConfig.GetXPRequiredForLevel(_data.level) + xpToNext)
         {
             _data.level++;
             int gained = skillConfig.GetSkillPointsForLevel(_data.level);
@@ -145,40 +143,35 @@ public class PlayerProgressManager : MonoBehaviour
         }
     }
 
-    // Déverrouillage de compétences
-
-    /// <summary>
-    /// Tente de débloquer une compétence.
-    /// Retourne true si le déverrouillage a réussi, false sinon
-    /// (déjà débloqué, pas assez de points, prérequis manquant).
-    /// </summary>
     public bool TryUnlock(SkillType skill)
     {
-        // Vérifie si déjà débloqué
-        if (IsUnlocked(skill))
-        {
-            Debug.Log($"[PlayerProgressManager] {skill} déjà débloqué.");
-            return false;
-        }
+        if (IsUnlocked(skill)) return false;
+        if (!HasPrerequisite(skill)) return false;
 
-        // Vérifie les prérequis (l'élément doit être débloqué avant ses attaques)
-        if (!HasPrerequisite(skill))
-        {
-            Debug.Log($"[PlayerProgressManager] Prérequis manquant pour {skill}.");
-            return false;
-        }
-
-        // Vérifie les points disponibles
         int cost = GetCost(skill);
-        if (_data.skillPoints < cost)
-        {
-            Debug.Log($"[PlayerProgressManager] Pas assez de points pour {skill} (coût: {cost}, disponible: {_data.skillPoints}).");
-            return false;
-        }
+        if (_data.skillPoints < cost) return false;
 
-        // Tout est bon → on débloque
         _data.skillPoints -= cost;
         SetUnlocked(skill, true);
+
+        if (skill == SkillType.Fire)
+        {
+            SetUnlocked(SkillType.FireSpecial1, true);
+            SetUnlocked(SkillType.FireSpecial2, true);
+            Debug.Log("[PlayerProgressManager] Attaques spéciales Feu débloquées automatiquement !");
+        }
+        else if (skill == SkillType.Water)
+        {
+            SetUnlocked(SkillType.WaterSpecial1, true);
+            SetUnlocked(SkillType.WaterSpecial2, true);
+            Debug.Log("[PlayerProgressManager] Attaques spéciales Eau débloquées automatiquement !");
+        }
+        else if (skill == SkillType.Electricity)
+        {
+            SetUnlocked(SkillType.ElectricitySpecial1, true);
+            SetUnlocked(SkillType.ElectricitySpecial2, true);
+            Debug.Log("[PlayerProgressManager] Attaques spéciales Électricité débloquées automatiquement !");
+        }
 
         OnSkillPointsChanged?.Invoke(_data.skillPoints);
         OnSkillUnlocked?.Invoke(skill);
@@ -193,13 +186,13 @@ public class PlayerProgressManager : MonoBehaviour
     /// </summary>
     public bool IsUnlocked(SkillType skill) => skill switch
     {
-        SkillType.Fire               => _data.fireUnlocked,
-        SkillType.Water              => _data.waterUnlocked,
-        SkillType.Electricity        => _data.electricityUnlocked,
-        SkillType.FireSpecial1       => _data.fireSpecial1Unlocked,
-        SkillType.FireSpecial2       => _data.fireSpecial2Unlocked,
-        SkillType.WaterSpecial1      => _data.waterSpecial1Unlocked,
-        SkillType.WaterSpecial2      => _data.waterSpecial2Unlocked,
+        SkillType.Fire => _data.fireUnlocked,
+        SkillType.Water => _data.waterUnlocked,
+        SkillType.Electricity => _data.electricityUnlocked,
+        SkillType.FireSpecial1 => _data.fireSpecial1Unlocked,
+        SkillType.FireSpecial2 => _data.fireSpecial2Unlocked,
+        SkillType.WaterSpecial1 => _data.waterSpecial1Unlocked,
+        SkillType.WaterSpecial2 => _data.waterSpecial2Unlocked,
         SkillType.ElectricitySpecial1 => _data.electricitySpecial1Unlocked,
         SkillType.ElectricitySpecial2 => _data.electricitySpecial2Unlocked,
         _ => false
