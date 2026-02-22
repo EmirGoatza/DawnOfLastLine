@@ -81,7 +81,7 @@ public class ElementHandler : MonoBehaviour
         {
             state = ElementType.Physical;
         }
-        else state = ElementType.Electricity;
+        else state = ElementType.Physical;
         
         foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
         {
