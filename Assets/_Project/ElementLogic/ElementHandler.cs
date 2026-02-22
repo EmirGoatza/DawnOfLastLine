@@ -81,7 +81,7 @@ public class ElementHandler : MonoBehaviour
         {
             state = ElementType.Physical;
         }
-        else state = ElementType.Electricity;
+        else state = ElementType.Physical;
         
         foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
         {
@@ -217,12 +217,14 @@ private void HandleInput()
             {
                 case ElementType.Fire:
                     isBurning = true;
+                    burnDamage = amount * 0.5f;
                     break;
                 case ElementType.Water:
                     isWet = true;
                     break;
                 case ElementType.Electricity:
                     Health health = GetComponent<Health>();
+                    shockDamage = amount * 3f;
                     health.ApplyShock(shockDamage, radius,jumps);
                     buildupAmounts[type] = 0;
                     break;
