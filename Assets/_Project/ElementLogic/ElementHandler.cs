@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 public class ElementHandler : MonoBehaviour
 {
     
-    private ElementType state;
+    public ElementType state;
 
     public float burnDamage;
     public GameObject lightningVFXPrefab;
@@ -77,11 +77,6 @@ public class ElementHandler : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (gameObject.layer == LayerMask.NameToLayer("Player"))
-        {
-            state = ElementType.Physical;
-        }
-        else state = ElementType.Physical;
         
         foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
         {

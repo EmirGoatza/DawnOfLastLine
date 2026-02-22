@@ -2607,6 +2607,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
+  state: 0
   burnDamage: 0
   lightningVFXPrefab: {fileID: 0}
   buildupDecayRate: 5
