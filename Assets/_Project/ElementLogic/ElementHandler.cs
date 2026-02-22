@@ -81,7 +81,7 @@ public class ElementHandler : MonoBehaviour
         {
             state = ElementType.Physical;
         }
-        else state = ElementType.Physical;
+        else state = ElementType.Electricity;
         
         foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
         {
@@ -148,6 +148,8 @@ private void HandleInput()
             if (state != ElementType.Physical)
             {
                 state = targetType;
+                ToggleFbx();
+
                 Debug.Log("[ElementHandler] Élément sélectionné : Physique (Bas)");
             }
             return;
@@ -162,6 +164,8 @@ private void HandleInput()
             if (state != targetType)
             {
                 state = targetType;
+                ToggleFbx();
+
                 Debug.Log($"[ElementHandler] Élément sélectionné : {targetType}");
             }
         }
@@ -173,6 +177,8 @@ private void HandleInput()
             if (ppm.TryUnlock(skill))
             {
                 state = targetType;
+                ToggleFbx();
+
                 Debug.Log($"[ElementHandler] Succès ! Élément {targetType} débloqué et équipé !");
             }
             else
