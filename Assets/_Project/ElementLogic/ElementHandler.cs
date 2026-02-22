@@ -33,6 +33,18 @@ public class ElementHandler : MonoBehaviour
     public float wetMultiplier = 1.2f;
     public float slowMultiplier = 0.7f;
 
+	[Header("Entry data")]
+    public GameObject FireEntryfbx;
+    public GameObject WaterEntryfbx;
+    public GameObject ElectricityEntryfbx;
+    public Transform bottom;
+
+    [Header("State fbx")]
+    private GameObject fireVFXPrefab;
+    private GameObject waterVFXPrefab;
+    private GameObject electricityVFXPrefab;
+    private GameObject currentFbx;
+    
     static SkillType ToType(ElementType type)
     {
         switch (type)
@@ -51,8 +63,7 @@ public class ElementHandler : MonoBehaviour
     public ElementType GetElementType()
     {
         return state;
-    }
-    
+    }  
 
     public DamageHandler.DamageInfo GetDamageInfo(float damage)
     {
@@ -76,12 +87,30 @@ public class ElementHandler : MonoBehaviour
         {
             canDecay[type] = true;
         }
+        
+        FillFbx();
+        ToggleFbx();
+        
+        switch (state)
+        {
+            case ElementType.Electricity:
+                if(ElectricityEntryfbx != null) 
+                    Instantiate(ElectricityEntryfbx,  bottom.position, bottom.rotation);
+                break;
+            case ElementType.Water:
+                if (WaterEntryfbx != null)
+                    Instantiate(WaterEntryfbx, bottom.position, bottom.rotation);
+                break;
+            case ElementType.Fire:
+                if(FireEntryfbx != null)
+                    Instantiate(FireEntryfbx, bottom.position, bottom.rotation);
+                break;
+        }
     }
 
     void Update()
     {
         DecayBuildup();
-
 
         if (gameObject.layer == LayerMask.NameToLayer("Player"))
         {
@@ -172,6 +201,8 @@ private void HandleInput()
         }
 
         state = newState;
+                ToggleFbx();
+        
     }
 
     public void AddBuildup(ElementType type, float amount)
@@ -292,7 +323,7 @@ private void HandleInput()
         GameObject vfx = Instantiate(lightningVFXPrefab, destination, Quaternion.identity);
         Debug.Log("Spawning shock vfx...");
         
-        /*// Calculer la direction **vers la source**
+        // Calculer la direction **vers la source**
         Vector3 direction = source - destination; 
         float distance = direction.magnitude;
 
@@ -302,8 +333,51 @@ private void HandleInput()
         // Ajuster la scale Y pour que l’éclair couvre toute la distance
         Vector3 scale = vfx.transform.localScale;
         scale.y = distance;
-        vfx.transform.localScale = scale;*/
+        vfx.transform.localScale = 0.5f * scale;
     }
 
+        void FillFbx()
+    {
+        Transform fireVFX = null;
+        Transform waterVFX = null;
+        Transform electricityVFX = null;
+
+        foreach (Transform child in GetComponentsInChildren<Transform>(true)) // true pour inclure les désactivés
+        {
+            if (child.CompareTag("Fire")) fireVFX = child;
+            else if (child.CompareTag("Water")) waterVFX = child;
+            else if (child.CompareTag("Electricity")) electricityVFX = child;
+        }
+        
+        fireVFXPrefab = fireVFX != null ? fireVFX.gameObject : null;
+        electricityVFXPrefab = electricityVFX != null ? electricityVFX.gameObject : null;
+        waterVFXPrefab = waterVFX != null ? waterVFX.gameObject : null;
+    }
+
+    private void ToggleFbx()
+    {
+        if (currentFbx != null)
+            currentFbx.SetActive(false);
+        
+
+        switch (state)
+        {
+            case ElementType.Fire:
+                currentFbx = fireVFXPrefab;
+                break;
+            case  ElementType.Water:
+                currentFbx = waterVFXPrefab;
+                break;
+            case ElementType.Electricity:
+                currentFbx = electricityVFXPrefab;
+                break;
+            default: 
+                currentFbx = null;
+                break;
+        }
+        
+        if(currentFbx != null)
+            currentFbx.SetActive(true);
+    }
     
 }
