@@ -15,7 +15,6 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private float spacingZ = 3f;
 
     [Header("Ennemi References")]
-    [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private SplineContainer splineContainer;
 
@@ -25,7 +24,7 @@ public class WaveManager : MonoBehaviour
     {
         enemiesSpawnedThisWave = 0;
         this.currentWave = waveNumber;
-        
+
         // On récupère la liste générée dynamiquement
         List<WaveConfig.EnemyGroup> groups = waveConfig.GenerateWaveLayout(waveNumber);
         StartCoroutine(SpawnWaveRoutine(waveNumber, groups));
@@ -47,7 +46,10 @@ public class WaveManager : MonoBehaviour
 
     void SpawnEnemy(int indexInGroup, int groupSize, int waveNumber)
     {
-        if (enemyPrefab == null || spawnPoint == null) return;
+        if (spawnPoint == null) return;
+
+        GameObject selectedPrefab = waveConfig.GetRandomEnemyPrefab();
+        if (selectedPrefab == null) return;
 
         float xPos = 0;
         if (groupSize > 1)
@@ -59,9 +61,8 @@ public class WaveManager : MonoBehaviour
         float zPos = indexInGroup * -spacingZ;
         Vector3 spawnPos = spawnPoint.position + new Vector3(xPos, 0, zPos);
 
-        GameObject enemyInstance = Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
-        
-        // On remonte au parent pour le nom (si existant)
+        GameObject enemyInstance = Instantiate(selectedPrefab, spawnPos, Quaternion.identity);
+
         string laneName = transform.parent != null ? transform.parent.name : "Lane";
         enemyInstance.name = $"Enemy_{laneName}_Wave{waveNumber}_{enemiesSpawnedThisWave}";
 

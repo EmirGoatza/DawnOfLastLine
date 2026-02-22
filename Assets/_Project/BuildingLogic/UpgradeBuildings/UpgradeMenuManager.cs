@@ -103,7 +103,7 @@ public class UpgradeMenuManager : MonoBehaviour
         {
             GameObject go = Instantiate(buttonPrefab, contentParent);
             var ui = go.GetComponent<UpgradeButtonUI>();
-            ui.Setup(upgrades[i]);
+            ui.Setup(upgrades[i], currentBuilding);
 
             RectTransform rt = go.GetComponent<RectTransform>();
 
@@ -208,6 +208,10 @@ public class UpgradeMenuManager : MonoBehaviour
             if (playerMoney != null && playerMoney.Spend(selectedUpgrade.cost))
             {
                 currentBuilding.ApplyUpgrade(selectedUpgrade);
+                foreach (var btn in buttons)
+                {
+                    btn.UpdateTakenCount(currentBuilding);
+                }
             }
             else
             {

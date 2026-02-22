@@ -3,6 +3,7 @@ using static ElementStates;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 
 public class ElementHandler : MonoBehaviour
@@ -32,7 +33,7 @@ public class ElementHandler : MonoBehaviour
     public float wetMultiplier = 1.2f;
     public float slowMultiplier = 0.7f;
 
-    [Header("Entry data")]
+	[Header("Entry data")]
     public GameObject FireEntryfbx;
     public GameObject WaterEntryfbx;
     public GameObject ElectricityEntryfbx;
@@ -62,9 +63,7 @@ public class ElementHandler : MonoBehaviour
     public ElementType GetElementType()
     {
         return state;
-    }
-
-
+    }  
 
     public DamageHandler.DamageInfo GetDamageInfo(float damage)
     {
@@ -78,14 +77,17 @@ public class ElementHandler : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (gameObject.CompareTag("Enemy")) state = ElementType.Water; 
-        else state = ElementType.Electricity;
+        if (gameObject.layer == LayerMask.NameToLayer("Player"))
+        {
+            state = ElementType.Physical;
+        }
+        else state = ElementType.Physical;
         
         foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
         {
             canDecay[type] = true;
         }
-
+        
         FillFbx();
         ToggleFbx();
         
@@ -109,29 +111,75 @@ public class ElementHandler : MonoBehaviour
     void Update()
     {
         DecayBuildup();
-    }
-    
-
-    void ChangeState(ElementType newState)
-    {
-        if (newState == ElementType.Physical)
-        {
-            state = newState;
-            return;
-        }
 
         if (gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            var ppm = PlayerProgressManager.Instance;
-            var element = ToType(newState);
+            HandleInput();
+        }
+    }
 
-            if (!ppm.IsUnlocked(element) && !ppm.TryUnlock(element))
-                return;
+private void HandleInput()
+    {
+        bool pressUp    = Input.GetKeyDown(KeyCode.I);
+        bool pressLeft  = Input.GetKeyDown(KeyCode.J);
+        bool pressDown  = Input.GetKeyDown(KeyCode.K);
+        bool pressRight = Input.GetKeyDown(KeyCode.L);
+
+        // Détection Manette (D-Pad)
+        if (Gamepad.current != null)
+        {
+            pressUp    |= Gamepad.current.dpad.up.wasPressedThisFrame;
+            pressLeft  |= Gamepad.current.dpad.left.wasPressedThisFrame;
+            pressDown  |= Gamepad.current.dpad.down.wasPressedThisFrame;
+            pressRight |= Gamepad.current.dpad.right.wasPressedThisFrame;
         }
 
-        state = newState;
-        ToggleFbx();
-        
+        // Application de l'élément sélectionné
+        if (pressUp)    TrySelectElement(ElementType.Fire);
+        if (pressLeft)  TrySelectElement(ElementType.Water);
+        if (pressRight) TrySelectElement(ElementType.Electricity);
+        if (pressDown)  TrySelectElement(ElementType.Physical);
+    }
+
+    private void TrySelectElement(ElementType targetType)
+    {
+        if (targetType == ElementType.Physical)
+        {
+            if (state != ElementType.Physical)
+            {
+                state = targetType;
+                Debug.Log("[ElementHandler] Élément sélectionné : Physique (Bas)");
+            }
+            return;
+        }
+
+        SkillType skill = ToType(targetType);
+        var ppm = PlayerProgressManager.Instance;
+
+        // Si l'élément est déjà débloqué, on l'équipe
+        if (ppm.IsUnlocked(skill))
+        {
+            if (state != targetType)
+            {
+                state = targetType;
+                Debug.Log($"[ElementHandler] Élément sélectionné : {targetType}");
+            }
+        }
+        // Sinon, on tente de le débloquer
+        else
+        {
+            Debug.Log($"[ElementHandler] Élément {targetType} non débloqué. Tentative d'achat avec les points de compétence...");
+
+            if (ppm.TryUnlock(skill))
+            {
+                state = targetType;
+                Debug.Log($"[ElementHandler] Succès ! Élément {targetType} débloqué et équipé !");
+            }
+            else
+            {
+                Debug.Log($"[ElementHandler] Échec : Pas assez de points pour débloquer {targetType}. Il faut {ppm.GetCost(skill)} points.");
+            }
+        }
     }
 
     public void AddBuildup(ElementType type, float amount)
@@ -261,11 +309,11 @@ public class ElementHandler : MonoBehaviour
 
         // Ajuster la scale Y pour que l’éclair couvre toute la distance
         Vector3 scale = vfx.transform.localScale;
-        scale.y = distance ;
+        scale.y = distance;
         vfx.transform.localScale = 0.5f * scale;
     }
 
-    void FillFbx()
+        void FillFbx()
     {
         Transform fireVFX = null;
         Transform waterVFX = null;
@@ -308,5 +356,5 @@ public class ElementHandler : MonoBehaviour
         if(currentFbx != null)
             currentFbx.SetActive(true);
     }
-
+    
 }
