@@ -5,6 +5,10 @@ MonoImporter:
   serializedVersion: 2
   defaultReferences:
   - lightningVFXPrefab: {fileID: 5627696518775099638, guid: b9006bf1a0b6b994bbe0d867a1c2f33a, type: 3}
+  - FireEntryfbx: {fileID: 1449179087614614751, guid: ac42b67810e1c1d4bb26db988aa90b35, type: 3}
+  - WaterEntryfbx: {fileID: 2586947100091486788, guid: bf97aaa7a02fd834782d32dcc497cbef, type: 3}
+  - ElectricityEntryfbx: {fileID: 5627696518775099638, guid: 390cc74915d4a054bbd897e1885047a4, type: 3}
+  - bottom: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
