@@ -41,8 +41,11 @@ public class EnemyProjectile : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        Debug.Log("// Collision détectée avec : " + other.name + " | Tag : " + other.tag);
         // On évite que la boule explose sur l'ennemi qui l'a lancée
         if (other.CompareTag("Enemy")) return;
+
+        Debug.Log($"Projectile hit: {other.name}");
 
         // Si on touche quelque chose qui a de la vie (Joueur, Allié, Bâtiment)
         Health targetHealth = other.GetComponent<Health>();

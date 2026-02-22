@@ -106,7 +106,9 @@ public class GameManager : MonoBehaviour
             Keyboard.current.eKey.wasPressedThisFrame ||
             (Gamepad.current != null && Gamepad.current.buttonNorth.wasPressedThisFrame);
 
-        if (timerFinished || (playerNear && inputPressed))
+        bool inputPpresed = Keyboard.current.pKey.wasPressedThisFrame;
+
+        if (timerFinished || (playerNear && inputPressed) || inputPpresed)
         {
             StartAttackPhase();
         }
