@@ -188,29 +188,6 @@ private void HandleInput()
         }
     }
 
-
-    void ChangeState(ElementType newState)
-    {
-        if (newState == ElementType.Physical)
-        {
-            state = newState;
-            return;
-        }
-
-        if (gameObject.layer == LayerMask.NameToLayer("Player"))
-        {
-            var ppm = PlayerProgressManager.Instance;
-            var element = ToType(newState);
-
-            if (!ppm.IsUnlocked(element) && !ppm.TryUnlock(element))
-                return;
-        }
-
-        state = newState;
-                ToggleFbx();
-        
-    }
-
     public void AddBuildup(ElementType type, float amount)
     {
         
