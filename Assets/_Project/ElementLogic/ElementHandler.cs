@@ -3,6 +3,7 @@ using static ElementStates;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 
 public class ElementHandler : MonoBehaviour
@@ -32,6 +33,18 @@ public class ElementHandler : MonoBehaviour
     public float wetMultiplier = 1.2f;
     public float slowMultiplier = 0.7f;
 
+	[Header("Entry data")]
+    public GameObject FireEntryfbx;
+    public GameObject WaterEntryfbx;
+    public GameObject ElectricityEntryfbx;
+    public Transform bottom;
+
+    [Header("State fbx")]
+    private GameObject fireVFXPrefab;
+    private GameObject waterVFXPrefab;
+    private GameObject electricityVFXPrefab;
+    private GameObject currentFbx;
+    
     static SkillType ToType(ElementType type)
     {
         switch (type)
@@ -50,8 +63,7 @@ public class ElementHandler : MonoBehaviour
     public ElementType GetElementType()
     {
         return state;
-    }
-    
+    }  
 
     public DamageHandler.DamageInfo GetDamageInfo(float damage)
     {
@@ -67,7 +79,7 @@ public class ElementHandler : MonoBehaviour
     {
         if (gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            state = ElementType.Electricity;
+            state = ElementType.Physical;
         }
         else state = ElementType.Physical;
         
@@ -75,32 +87,99 @@ public class ElementHandler : MonoBehaviour
         {
             canDecay[type] = true;
         }
+        
+        FillFbx();
+        ToggleFbx();
+        
+        switch (state)
+        {
+            case ElementType.Electricity:
+                if(ElectricityEntryfbx != null) 
+                    Instantiate(ElectricityEntryfbx,  bottom.position, bottom.rotation);
+                break;
+            case ElementType.Water:
+                if (WaterEntryfbx != null)
+                    Instantiate(WaterEntryfbx, bottom.position, bottom.rotation);
+                break;
+            case ElementType.Fire:
+                if(FireEntryfbx != null)
+                    Instantiate(FireEntryfbx, bottom.position, bottom.rotation);
+                break;
+        }
     }
 
     void Update()
     {
         DecayBuildup();
-    }
-    
-
-    void ChangeState(ElementType newState)
-    {
-        if (newState == ElementType.Physical)
-        {
-            state = newState;
-            return;
-        }
 
         if (gameObject.layer == LayerMask.NameToLayer("Player"))
         {
-            var ppm = PlayerProgressManager.Instance;
-            var element = ToType(newState);
+            HandleInput();
+        }
+    }
 
-            if (!ppm.IsUnlocked(element) && !ppm.TryUnlock(element))
-                return;
+private void HandleInput()
+    {
+        bool pressUp    = Input.GetKeyDown(KeyCode.I);
+        bool pressLeft  = Input.GetKeyDown(KeyCode.J);
+        bool pressDown  = Input.GetKeyDown(KeyCode.K);
+        bool pressRight = Input.GetKeyDown(KeyCode.L);
+
+        // Détection Manette (D-Pad)
+        if (Gamepad.current != null)
+        {
+            pressUp    |= Gamepad.current.dpad.up.wasPressedThisFrame;
+            pressLeft  |= Gamepad.current.dpad.left.wasPressedThisFrame;
+            pressDown  |= Gamepad.current.dpad.down.wasPressedThisFrame;
+            pressRight |= Gamepad.current.dpad.right.wasPressedThisFrame;
         }
 
-        state = newState;
+        // Application de l'élément sélectionné
+        if (pressUp)    TrySelectElement(ElementType.Fire);
+        if (pressLeft)  TrySelectElement(ElementType.Water);
+        if (pressRight) TrySelectElement(ElementType.Electricity);
+        if (pressDown)  TrySelectElement(ElementType.Physical);
+    }
+
+    private void TrySelectElement(ElementType targetType)
+    {
+        if (targetType == ElementType.Physical)
+        {
+            if (state != ElementType.Physical)
+            {
+                state = targetType;
+                Debug.Log("[ElementHandler] Élément sélectionné : Physique (Bas)");
+            }
+            return;
+        }
+
+        SkillType skill = ToType(targetType);
+        var ppm = PlayerProgressManager.Instance;
+
+        // Si l'élément est déjà débloqué, on l'équipe
+        if (ppm.IsUnlocked(skill))
+        {
+            if (state != targetType)
+            {
+                state = targetType;
+                Debug.Log($"[ElementHandler] Élément sélectionné : {targetType}");
+            }
+        }
+        // Sinon, on tente de le débloquer
+        else
+        {
+            Debug.Log($"[ElementHandler] Élément {targetType} non débloqué. Tentative d'achat avec les points de compétence...");
+
+            if (ppm.TryUnlock(skill))
+            {
+                state = targetType;
+                Debug.Log($"[ElementHandler] Succès ! Élément {targetType} débloqué et équipé !");
+            }
+            else
+            {
+                Debug.Log($"[ElementHandler] Échec : Pas assez de points pour débloquer {targetType}. Il faut {ppm.GetCost(skill)} points.");
+            }
+        }
     }
 
     public void AddBuildup(ElementType type, float amount)
@@ -221,7 +300,7 @@ public class ElementHandler : MonoBehaviour
         GameObject vfx = Instantiate(lightningVFXPrefab, destination, Quaternion.identity);
         Debug.Log("Spawning shock vfx...");
         
-        /*// Calculer la direction **vers la source**
+        // Calculer la direction **vers la source**
         Vector3 direction = source - destination; 
         float distance = direction.magnitude;
 
@@ -231,8 +310,51 @@ public class ElementHandler : MonoBehaviour
         // Ajuster la scale Y pour que l’éclair couvre toute la distance
         Vector3 scale = vfx.transform.localScale;
         scale.y = distance;
-        vfx.transform.localScale = scale;*/
+        vfx.transform.localScale = 0.5f * scale;
     }
 
+        void FillFbx()
+    {
+        Transform fireVFX = null;
+        Transform waterVFX = null;
+        Transform electricityVFX = null;
+
+        foreach (Transform child in GetComponentsInChildren<Transform>(true)) // true pour inclure les désactivés
+        {
+            if (child.CompareTag("Fire")) fireVFX = child;
+            else if (child.CompareTag("Water")) waterVFX = child;
+            else if (child.CompareTag("Electricity")) electricityVFX = child;
+        }
+        
+        fireVFXPrefab = fireVFX != null ? fireVFX.gameObject : null;
+        electricityVFXPrefab = electricityVFX != null ? electricityVFX.gameObject : null;
+        waterVFXPrefab = waterVFX != null ? waterVFX.gameObject : null;
+    }
+
+    private void ToggleFbx()
+    {
+        if (currentFbx != null)
+            currentFbx.SetActive(false);
+        
+
+        switch (state)
+        {
+            case ElementType.Fire:
+                currentFbx = fireVFXPrefab;
+                break;
+            case  ElementType.Water:
+                currentFbx = waterVFXPrefab;
+                break;
+            case ElementType.Electricity:
+                currentFbx = electricityVFXPrefab;
+                break;
+            default: 
+                currentFbx = null;
+                break;
+        }
+        
+        if(currentFbx != null)
+            currentFbx.SetActive(true);
+    }
     
 }
