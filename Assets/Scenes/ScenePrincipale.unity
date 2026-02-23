@@ -5302,6 +5302,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 120550288}
     - target: {fileID: 7940399534303534565, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
+      propertyPath: maxStamina
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7940399534303534565, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
       propertyPath: barContainer
       value: 
       objectReference: {fileID: 366846550}

@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public class CharStam : MonoBehaviour
 {
     [Header("Stamina Settings")]
-    public float maxStamina = 3f;      
+    public float maxStamina = 1f;      
     public float staminaRegen = 0.5f;  
     
     [Header("UI Dynamic Generation")]
