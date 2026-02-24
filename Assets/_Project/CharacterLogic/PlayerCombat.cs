@@ -20,7 +20,7 @@ public class PlayerCombat : MonoBehaviour
     private const string light = "Light";
     private const string heavy = "Heavy";
     private const string special = "Special";
-    public float specialMultiplier = 2.0f;
+    public float specialMultiplier = 6.0f;
 
     private float regenerationTimer = 0f;
     

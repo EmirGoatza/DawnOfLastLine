@@ -341,4 +341,19 @@ public class ElementHandler : MonoBehaviour
 
         Debug.Log("[ElementHandler] Tous les effets élémentaires ont été réinitialisés.");
     }
+
+    public void CleanseEffects()
+    {
+        isBurning = false;
+        isWet = false;
+
+        buildupAmounts.Clear();
+
+        foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
+        {
+            canDecay[type] = true;
+        }
+
+        Debug.Log("[ElementHandler] Les statuts (Brûlure, Mouillé, etc.) ont été purgés.");
+    }
 }
