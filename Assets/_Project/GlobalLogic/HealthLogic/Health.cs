@@ -85,6 +85,7 @@ public class Health : MonoBehaviour
         
         CurrentHealth -= amount;
         // Debug.Log($"{gameObject.name} a maintenant {currentHealth} HP.");
+        Debug.Log($"{damageInfo.damageAmount} damage dealt to {gameObject.name}");
         elementHandler.AddBuildup(damageInfo.elementType, 3.0f * damageInfo.damageAmount);
         if (currentHealth <= 0)
         {
