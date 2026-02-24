@@ -15,6 +15,7 @@ public class PlayerCombat : MonoBehaviour
     private CharMove charMove;
     private EnemyTarget targeting;
     private Animator anim;
+    private ManaSystem manaSystem;
 
     private const string light = "Light";
     private const string heavy = "Heavy";
@@ -29,6 +30,8 @@ public class PlayerCombat : MonoBehaviour
         charMove = GetComponent<CharMove>();
         targeting = GetComponent<EnemyTarget>();
         combatSystem = GetComponentInChildren<CombatSystem>();
+
+        manaSystem = GetComponent<ManaSystem>();
     }
 
     void Update()
@@ -66,7 +69,21 @@ public class PlayerCombat : MonoBehaviour
             }
             else if (inputSpecial && !isInSpecialLockedCombo)
             {
-                PerformCombo(special);
+                if (manaSystem != null)
+                {
+                    if (manaSystem.TryConsumeManaForSpecial())
+                    {
+                        PerformCombo(special);
+                    }
+                    else
+                    {
+                        Debug.Log("Pas assez de mana pour lancer l'attaque spéciale !");
+                    }
+                }
+                else
+                {
+                    PerformCombo(special);
+                }
             }
         }
     }
