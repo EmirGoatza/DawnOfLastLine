@@ -21,9 +21,9 @@ public abstract class Building : MonoBehaviour
 
     [Header("Values")]
     public float countdown;
-    private float currentCountdown;
-    private float upgradeCooldown;
-    private bool trigger = false;
+    protected float currentCountdown;
+    protected float upgradeCooldown;
+    protected bool trigger = false;
 
     private float lastCountdown = 0f;
 
@@ -35,7 +35,7 @@ public abstract class Building : MonoBehaviour
     private static List<Building> buildings = new List<Building>();
 
 
-    private Health health;
+    protected Health health;
 
     public void Trigger()
     {
@@ -80,11 +80,11 @@ public abstract class Building : MonoBehaviour
                 );
 
                 Vector3 worldNearest = s.transform.TransformPoint(nearestPoint);
-                float distance = Vector3.Distance(transform.position, worldNearest);
+                float dist = Vector3.Distance(transform.position, worldNearest);
 
-                if (distance < closestDistance)
+                if (dist < closestDistance)
                 {
-                    closestDistance = distance;
+                    closestDistance = dist;
                     closestSpline = s;
                 }
             }
@@ -113,7 +113,7 @@ public abstract class Building : MonoBehaviour
         upgradeVisual();
     }
 
-    void Update()
+    protected virtual void Update()
     {
         if (currentCountdown > 0f)
             currentCountdown = Mathf.Max(0f, currentCountdown - Time.deltaTime);
@@ -170,7 +170,7 @@ public abstract class Building : MonoBehaviour
 
     }
 
-    void Execute()
+    protected virtual void Execute()
     {
         AttackorSpawn();
         currentCountdown = countdown;

@@ -11,6 +11,8 @@ TagManager:
   - Fire
   - Electricity
   - Water
+  - Ground
+  - Ammo
   layers:
   - Default
   - TransparentFX
@@ -24,7 +26,7 @@ TagManager:
   - MainBuilding
   - BuildZone
   - Obstacle
-  - 
+  - Ammo
   - 
   - 
   - 
