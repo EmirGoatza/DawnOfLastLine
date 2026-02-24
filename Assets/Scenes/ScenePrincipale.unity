@@ -4887,7 +4887,6 @@ RectTransform:
   - {fileID: 1069323437}
   - {fileID: 366846550}
   - {fileID: 1103381328}
-  - {fileID: 194411}
   - {fileID: 1519708029}
   - {fileID: 1400227166}
   - {fileID: 1176406578}
@@ -4897,6 +4896,7 @@ RectTransform:
   - {fileID: 8567678}
   - {fileID: 1071468924}
   - {fileID: 462500613}
+  - {fileID: 194411}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -6822,6 +6822,18 @@ PrefabInstance:
       propertyPath: lockOnIcon
       value: 
       objectReference: {fileID: 1384483218}
+    - target: {fileID: 602570573324731748, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
+      propertyPath: looping
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5820020154814154280, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
+      propertyPath: prewarm
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5820020154814154280, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 6516972798860214607, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
       propertyPath: m_Name
       value: Knight
@@ -6896,7 +6908,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8746076437145903189, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
       propertyPath: canSwitchElements
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

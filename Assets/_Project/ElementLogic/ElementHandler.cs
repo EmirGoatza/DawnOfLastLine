@@ -78,7 +78,11 @@ public class ElementHandler : MonoBehaviour
 
         foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
         {
+            if (type == ElementType.Physical)
+                continue;
+
             canDecay[type] = true;
+            buildupAmounts[type] = 0f;
         }
 
         FillFbx();
@@ -194,6 +198,7 @@ public class ElementHandler : MonoBehaviour
 
     public void AddBuildup(ElementType type, float amount)
     {
+        amount *= 2;
         if (type == ElementType.Physical || type == state) return;
         if (type == ElementType.Water) buildupAmounts[ElementType.Fire] = Mathf.Max(0f, buildupAmounts[ElementType.Fire] - amount);
         if (!buildupAmounts.ContainsKey(type)) buildupAmounts[type] = 0f;
