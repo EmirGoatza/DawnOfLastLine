@@ -315,4 +315,25 @@ public class ElementHandler : MonoBehaviour
     {
         canSwitchElements = enable;
     }
+
+    public void ResetAllEffects()
+    {
+        // Reset états
+        isBurning = false;
+        isWet = false;
+
+        // Reset buildup
+        buildupAmounts.Clear();
+
+        foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
+        {
+            canDecay[type] = true;
+        }
+
+        // Remet en physique par sécurité
+        state = ElementType.Physical;
+        ToggleFbx();
+
+        Debug.Log("[ElementHandler] Tous les effets élémentaires ont été réinitialisés.");
+    }
 }
