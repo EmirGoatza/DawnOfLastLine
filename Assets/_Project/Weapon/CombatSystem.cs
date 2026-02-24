@@ -120,9 +120,10 @@ public class CombatSystem : MonoBehaviour
         {
             // Instancie l'attaque spéciale
             Vector3 offsetY = new(0, SpecialoffsetY, 0);
-            GameObject specialVfx = Instantiate(prefabToSpawn, slashSpawnPoint.position - offsetY, transform.rotation);
+            Quaternion correctedRotation = transform.rotation * Quaternion.Euler(0, -90, 0);
+            GameObject specialVfx = Instantiate(prefabToSpawn, slashSpawnPoint.position - offsetY, correctedRotation);
 
-            // Initialise l'attaque via notre interface commune
+            // Initialise l'attaque via l'interface commune
             SpecialBase specialLogic = specialVfx.GetComponent<SpecialBase>();
 
             if (specialLogic != null)
