@@ -7,7 +7,12 @@ public class StaminaBoostEffect : AugmentEffect
 
     public override void Apply(GameObject player)
     {
-        Debug.Log("Stamina Boost appliqué");
+        CharStam charStam = player.GetComponent<CharStam>();
+        if (charStam != null)
+        {
+            charStam.maxStamina += bonusStamina;
+            charStam.RefreshUIBars();
+        }
     }
     protected override object[] GetDescriptionValues()
     {

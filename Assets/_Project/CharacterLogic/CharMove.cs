@@ -171,7 +171,7 @@ public class CharMove : MonoBehaviour
     void Jump()
     {
         verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
-        //if (animator != null) animator.SetTrigger("Jump");
+        if (animator != null) animator.SetTrigger("Jump"); 
     }
 
     void PerformDash()
@@ -272,6 +272,8 @@ public class CharMove : MonoBehaviour
 
         animator.SetFloat("PosX", x, 0.1f, Time.deltaTime);
         animator.SetFloat("PosY", z, 0.1f, Time.deltaTime);
+        animator.SetBool("IsGrounded", controller.isGrounded);
+        animator.SetFloat("VerticalVelocity", verticalVelocity); 
     }
 
     public void ForceIdle()

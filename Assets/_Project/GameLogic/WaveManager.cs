@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Splines;
+using static ElementStates;
 
 public class WaveManager : MonoBehaviour
 {
@@ -20,10 +21,16 @@ public class WaveManager : MonoBehaviour
 
     private int enemiesSpawnedThisWave = 0;
 
+    [SerializeField] private bool randomizeElementPerWave = true;
+
+    private ElementType currentLaneElement;
+
     public void StartWave(int waveNumber)
     {
         enemiesSpawnedThisWave = 0;
         this.currentWave = waveNumber;
+
+        SelectLaneElement();
 
         // On récupère la liste générée dynamiquement
         List<WaveConfig.EnemyGroup> groups = waveConfig.GenerateWaveLayout(waveNumber);
@@ -63,6 +70,15 @@ public class WaveManager : MonoBehaviour
 
         GameObject enemyInstance = Instantiate(selectedPrefab, spawnPos, Quaternion.identity);
 
+        if (enemyInstance.name.Contains("Skeleton"))
+        {
+            ElementHandler element = enemyInstance.GetComponent<ElementHandler>();
+            if (element != null)
+            {
+                element.state = currentLaneElement;
+            }
+        }
+
         string laneName = transform.parent != null ? transform.parent.name : "Lane";
         enemyInstance.name = $"Enemy_{laneName}_Wave{waveNumber}_{enemiesSpawnedThisWave}";
 
@@ -73,5 +89,23 @@ public class WaveManager : MonoBehaviour
             enemyScript.sideOffset = xPos;
             enemyScript.SetInitialDistanceOffset(indexInGroup * spacingZ);
         }
+    }
+
+    void SelectLaneElement()
+    {
+        if (!randomizeElementPerWave)
+            return;
+
+        // On exclut Physical
+        ElementType[] possible =
+        {
+        ElementType.Fire,
+        ElementType.Water,
+        ElementType.Electricity
+    };
+
+        currentLaneElement = possible[Random.Range(0, possible.Length)];
+
+        Debug.Log($"[WaveManager] Lane {name} élément sélectionné : {currentLaneElement}");
     }
 }
