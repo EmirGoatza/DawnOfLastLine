@@ -1641,8 +1641,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 80.961914, y: 102.56995}
-  m_SizeDelta: {x: 384.8315, y: 42.2275}
+  m_AnchoredPosition: {x: 92.152, y: 97.319}
+  m_SizeDelta: {x: 400, y: 35}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &366846551
 MonoBehaviour:
@@ -3207,6 +3207,7 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   regenerationRate: 0
+  isInvulnerable: 0
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
@@ -4885,7 +4886,6 @@ RectTransform:
   - {fileID: 199782687}
   - {fileID: 1893961664}
   - {fileID: 1069323437}
-  - {fileID: 366846550}
   - {fileID: 1103381328}
   - {fileID: 1519708029}
   - {fileID: 1400227166}
@@ -4895,6 +4895,7 @@ RectTransform:
   - {fileID: 635542769}
   - {fileID: 8567678}
   - {fileID: 1071468924}
+  - {fileID: 366846550}
   - {fileID: 462500613}
   - {fileID: 194411}
   m_Father: {fileID: 0}
@@ -6906,6 +6907,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8551104171441820379, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
+      propertyPath: fireSpecialPrefab
+      value: 
+      objectReference: {fileID: 7957833072274404953, guid: 0653992e63782d04790d2f316edc7fb6, type: 3}
+    - target: {fileID: 8551104171441820379, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
+      propertyPath: waterSpecialPrefab
+      value: 
+      objectReference: {fileID: 3156866507962234106, guid: 35b0b4e0b68cfd948a3c1d6a8cbf030c, type: 3}
+    - target: {fileID: 8551104171441820379, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
+      propertyPath: electricitySpecialPrefab
+      value: 
+      objectReference: {fileID: 6424583148328831481, guid: 62b7dec6f9751ce40af1e5d5e52dc10f, type: 3}
     - target: {fileID: 8746076437145903189, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
       propertyPath: canSwitchElements
       value: 1
