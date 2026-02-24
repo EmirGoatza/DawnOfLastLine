@@ -7,44 +7,44 @@ public class Cannon : AttackBuilding
     [SerializeField] private Transform pitchPivot;
     [SerializeField] private Transform muzzle;
     [SerializeField] private GameObject projectilePrefab;
+    [SerializeField] public GameObject explosionVFX;
 
     [Header("Ballistics")]
     [SerializeField] private float projectileSpeed = 20f;
     [SerializeField] private bool preferHighArc = false;
-
+    [SerializeField] private float explosionRadius = 5f;
+    
     [Header("Rotation")]
     [SerializeField] private float yawSpeed = 120f;
     [SerializeField] private float pitchSpeed = 120f;
-    [SerializeField] private float alignmentThreshold = 50f; // degrees, looser since we have explosions
+    [SerializeField] private float alignmentThreshold = 5f;
+    private Vector3 offset = new Vector3(0f, 1f, 0f);
+
     protected override void Update()
     {
         base.Update();
 
         if (currentTarget != null)
-            AimTowards(currentTarget.position);
+            AimTowards(currentTarget.position + offset);
     }
 
     private void AimTowards(Vector3 targetPos)
     {
-        Vector3 origin = muzzle.position;
+        if (!SolveBallisticArc(muzzle.position, targetPos, out Vector3 desiredVelocity))
+            return;
 
-        // Simple lead: estimate flight time from current distance
-        Rigidbody targetRb = currentTarget.GetComponent<Rigidbody>();
+        // Lead prediction
+        Rigidbody targetRb = currentTarget?.GetComponent<Rigidbody>();
         if (targetRb != null)
         {
-            float timeEstimate = Vector3.Distance(origin, targetPos) / projectileSpeed;
+            float timeEstimate = Vector3.Distance(muzzle.position, targetPos) / projectileSpeed;
             targetPos += targetRb.linearVelocity * timeEstimate;
+            if (!SolveBallisticArc(muzzle.position, targetPos, out desiredVelocity))
+                return;
         }
 
-        // Solve arc, fall back to the other arc if preferred one fails
-        if (!SolveBallisticArc(origin, targetPos, out Vector3 velocity))
-        {
-            if (!SolveBallisticArc(origin, targetPos, out velocity, forcedArc: !preferHighArc))
-                return; // Out of range entirely, don't rotate
-        }
-
-        // Yaw: rotate horizontally toward target
-        Vector3 flatVel = new Vector3(velocity.x, 0f, velocity.z);
+        // Yaw
+        Vector3 flatVel = new Vector3(desiredVelocity.x, 0f, desiredVelocity.z);
         if (flatVel.sqrMagnitude > 0.001f)
         {
             Quaternion yawTarget = Quaternion.LookRotation(flatVel);
@@ -52,32 +52,68 @@ public class Cannon : AttackBuilding
                 yawPivot.rotation, yawTarget, yawSpeed * Time.deltaTime);
         }
 
-        // Pitch: rotate barrel up/down
-        Vector3 localVel = yawPivot.InverseTransformDirection(velocity);
-        float pitchAngle = Mathf.Atan2(localVel.y, localVel.z) * Mathf.Rad2Deg;
+        // Pitch
+        Vector3 localVel = yawPivot.InverseTransformDirection(desiredVelocity);
+        float pitchAngle = -Mathf.Atan2(localVel.y, localVel.z) * Mathf.Rad2Deg;
         Quaternion pitchTarget = Quaternion.Euler(pitchAngle, 0f, 0f);
         pitchPivot.localRotation = Quaternion.RotateTowards(
             pitchPivot.localRotation, pitchTarget, pitchSpeed * Time.deltaTime);
     }
 
-    protected override void TryAttack()
+    protected override bool TryAttack()
     {
-        if (!IsAimed())
-            return;
+        if (!IsAimed()) return false;
+
+        if (!SolveBallisticArc(muzzle.position, currentTarget.position + offset, out Vector3 velocity))
+            return false;
 
         GameObject proj = Instantiate(projectilePrefab, muzzle.position, muzzle.rotation);
+        CannonBall cb = proj.GetComponent<CannonBall>();
+        cb.range = attackRange;
+        cb.damageAmount = damageAmount;
+        cb.explosionVFX = explosionVFX;
+        
         Rigidbody rb = proj.GetComponent<Rigidbody>();
         if (rb != null)
-            rb.linearVelocity = muzzle.forward * projectileSpeed;
+            rb.linearVelocity = velocity;
+
+        currentTarget = null;
+        return true;
     }
 
     private bool IsAimed()
     {
         if (currentTarget == null) return false;
 
-        Vector3 toTarget = (currentTarget.position - muzzle.position).normalized;
-        float angle = Vector3.Angle(muzzle.forward, toTarget);
-        return angle <= alignmentThreshold;
+        if (!SolveBallisticArc(muzzle.position, currentTarget.position, out Vector3 desiredVelocity))
+            return false;
+
+        float angle = Vector3.Angle(muzzle.forward, desiredVelocity.normalized);
+        if (angle > alignmentThreshold) return false;
+
+        return WillHitArea(desiredVelocity, explosionRadius);
+    }
+
+    private bool WillHitArea(Vector3 velocity, float radius)
+    {
+        Vector3 pos = muzzle.position;
+        Vector3 vel = velocity;
+        float step = 0.1f;
+        float maxTime = 10f;
+
+        for (float t = 0; t < maxTime; t += step)
+        {
+            pos += vel * step;
+            vel += Physics.gravity * step;
+
+            if (Vector3.Distance(pos, currentTarget.position) <= radius)
+                return true;
+
+            if (pos.y < 0f)
+                return false;
+        }
+
+        return false;
     }
 
     private bool SolveBallisticArc(Vector3 origin, Vector3 target, out Vector3 velocity, bool? forcedArc = null)
@@ -109,4 +145,5 @@ public class Cannon : AttackBuilding
     }
 
     protected override void OnUpgrade() { }
+    protected override void AttackorSpawn() { }
 }

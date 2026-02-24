@@ -80,11 +80,11 @@ public abstract class Building : MonoBehaviour
                 );
 
                 Vector3 worldNearest = s.transform.TransformPoint(nearestPoint);
-                float distance = Vector3.Distance(transform.position, worldNearest);
+                float dist = Vector3.Distance(transform.position, worldNearest);
 
-                if (distance < closestDistance)
+                if (dist < closestDistance)
                 {
-                    closestDistance = distance;
+                    closestDistance = dist;
                     closestSpline = s;
                 }
             }
