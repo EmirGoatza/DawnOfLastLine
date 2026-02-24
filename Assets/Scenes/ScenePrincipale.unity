@@ -2087,7 +2087,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.017132433, g: 0.3301887, b: 0.32553932, a: 1}
+  m_Color: {r: 0.015886439, g: 0.10238553, b: 0.16037738, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3227,6 +3227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
   state: 0
+  canSwitchElements: 1
   burnDamage: 0
   lightningVFXPrefab: {fileID: 0}
   buildupDecayRate: 5
@@ -5970,7 +5971,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 1, b: 0.9703219, a: 1}
+  m_Color: {r: 0.0045834924, g: 0.5458047, b: 0.9716981, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6891,6 +6892,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8162336354261956662, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8746076437145903189, guid: 122f458b5c3b255468d25f6d53dcc38a, type: 3}
+      propertyPath: canSwitchElements
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

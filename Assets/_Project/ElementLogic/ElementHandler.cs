@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 public class ElementHandler : MonoBehaviour
 {
     public ElementType state;
+    public bool canSwitchElements = true;
 
     public float burnDamage;
     public GameObject lightningVFXPrefab;
@@ -120,6 +121,8 @@ public class ElementHandler : MonoBehaviour
 
     private void HandleInput()
     {
+        if (!canSwitchElements) return;
+
         bool pressUp = Input.GetKeyDown(KeyCode.I);
         bool pressLeft = Input.GetKeyDown(KeyCode.J);
         bool pressDown = Input.GetKeyDown(KeyCode.K);
@@ -306,5 +309,10 @@ public class ElementHandler : MonoBehaviour
         }
 
         if (currentFbx != null) currentFbx.SetActive(true);
+    }
+
+    public void EnableElementSwitching(bool enable)
+    {
+        canSwitchElements = enable;
     }
 }
