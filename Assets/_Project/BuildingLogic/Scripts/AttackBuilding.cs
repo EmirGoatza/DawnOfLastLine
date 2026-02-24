@@ -3,32 +3,32 @@ using UnityEngine;
 public abstract class AttackBuilding : Building
 {
     [Header("Attack Settings")]
-    [SerializeField] protected float attackRange = 10f;
+    [SerializeField] protected float attackRange = 20f;
     [SerializeField] protected LayerMask targetLayer;
 
     protected Transform currentTarget;
 
-    protected virtual void Update()
+
+    protected override void Update()
     {
         base.Update();
         HandleTargeting();
     }
 
-    protected void HandleTargeting()
+    private void HandleTargeting()
     {
         if (currentTarget != null)
         {
-            float distSqr = (currentTarget.position - transform.position).sqrMagnitude;
-            if (distSqr > attackRange * attackRange)
+            // Drop target if it left range or was destroyed
+            if (currentTarget == null ||
+                (currentTarget.position - transform.position).sqrMagnitude > attackRange * attackRange)
             {
                 currentTarget = null;
             }
         }
 
         if (currentTarget == null)
-        {
             FindTarget();
-        }
     }
 
     protected virtual void FindTarget()
@@ -51,13 +51,17 @@ public abstract class AttackBuilding : Building
         currentTarget = closest;
     }
 
-    protected override void AttackorSpawn()
+    protected override void Execute()
     {
         if (currentTarget == null)
             return;
 
-        PerformAttack();
+        TryAttack();
+        currentCountdown = countdown;
+        trigger = false;
     }
 
-    protected abstract void PerformAttack();
+    protected abstract void TryAttack();
+
+    protected override void AttackorSpawn() { }
 }

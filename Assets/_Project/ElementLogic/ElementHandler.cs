@@ -78,9 +78,15 @@ public class ElementHandler : MonoBehaviour
     void Start()
     {
         
+
+        
         foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
         {
+            if (type == ElementType.Physical)
+                continue;
+
             canDecay[type] = true;
+            buildupAmounts[type] = 0f;
         }
         
         FillFbx();
