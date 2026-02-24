@@ -9,6 +9,7 @@ public class Health : MonoBehaviour
 
     public float regenerationRate = 0f; // En points de vie par seconde
     private float regenerationTimer = 0f;
+    public bool isInvulnerable = false;
 
     public UnityEvent OnDeath;
     public UnityEvent<float, float> OnHealthChanged;
@@ -78,13 +79,14 @@ public class Health : MonoBehaviour
     
     public void TakeDamage(DamageHandler.DamageInfo damageInfo)
     {
-        if (IsDead) return;
+        if (IsDead || isInvulnerable) return;
 
         float amount = DamageToTake(damageInfo);
         if(elementHandler.isWet) amount *= elementHandler.wetMultiplier;
         
         CurrentHealth -= amount;
         // Debug.Log($"{gameObject.name} a maintenant {currentHealth} HP.");
+        Debug.Log($"{damageInfo.damageAmount} damage dealt to {gameObject.name}");
         elementHandler.AddBuildup(damageInfo.elementType, 3.0f * damageInfo.damageAmount);
         if (currentHealth <= 0)
         {

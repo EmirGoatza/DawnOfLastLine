@@ -69,6 +69,11 @@ public class AugmentSelectionUI : MonoBehaviour
         currentIndex = 0;
         HighlightCurrent();
 
+        ElementHandler elementHandler = player.GetComponent<ElementHandler>();
+        if (elementHandler != null)
+            elementHandler.EnableElementSwitching(false);
+
+
         // On lance le fondu
         StartCoroutine(FadeIn());
     }
@@ -116,6 +121,11 @@ public class AugmentSelectionUI : MonoBehaviour
         canvasGroup.alpha = 0f;
         Time.timeScale = 1f;
 
+        ElementHandler elementHandler = player.GetComponent<ElementHandler>();
+        if (elementHandler != null)
+        {
+            elementHandler.EnableElementSwitching(true);
+        }
         gameObject.SetActive(false);
     }
 

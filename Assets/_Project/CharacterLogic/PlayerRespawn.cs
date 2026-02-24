@@ -74,6 +74,7 @@ public class PlayerRespawn : MonoBehaviour
 
     void HideDeathUI()
     {
+
         if (deathUI) deathUI.SetActive(false);
     }
 
@@ -114,6 +115,13 @@ public class PlayerRespawn : MonoBehaviour
 
         // Reset HP
         health.ResetHealth();
+
+        // Reset des éléments appliqués
+        ElementHandler elementHandler = GetComponent<ElementHandler>();
+        if (elementHandler != null)
+        {
+            elementHandler.ResetAllEffects();
+        }
 
         // Réactive visuel
         foreach (var r in renderers)

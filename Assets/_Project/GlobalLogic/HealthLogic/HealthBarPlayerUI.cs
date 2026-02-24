@@ -29,7 +29,7 @@ public class PlayerHealthBarUI : MonoBehaviour
         slider.maxValue = max;
         slider.value = current;
 
-        UpdateColor(current / max);
+        // UpdateColor(current / max);
         UpdateHealthText();
     }
 

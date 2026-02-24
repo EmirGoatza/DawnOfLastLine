@@ -178,6 +178,13 @@ public class CharMove : MonoBehaviour
     {
         isDashing = true;
 
+        PlayerCombat combat = GetComponent<PlayerCombat>();
+        if (combat != null)
+        {
+            combat.OnAttackAnimationEnd();
+            canMove = true;
+        }
+
         nextDashTime = Time.time + dashCooldown;
         dashDirection = transform.forward;
 
