@@ -19,6 +19,6 @@ MonoBehaviour:
   baseDelayBetweenGroups: 2
   enemyTypes:
   - prefab: {fileID: 8510646641744008101, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
-    percentage: 10
+    percentage: 30
   - prefab: {fileID: 1797574016506089070, guid: cea43f7ba41133e4cbf529b14e3f9810, type: 3}
-    percentage: 90
+    percentage: 70

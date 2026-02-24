@@ -113,7 +113,7 @@ public abstract class Building : MonoBehaviour
         upgradeVisual();
     }
 
-    void Update()
+    protected virtual void Update()
     {
         if (currentCountdown > 0f)
             currentCountdown = Mathf.Max(0f, currentCountdown - Time.deltaTime);
