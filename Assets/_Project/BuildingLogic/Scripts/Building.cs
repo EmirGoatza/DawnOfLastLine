@@ -115,6 +115,8 @@ public abstract class Building : MonoBehaviour
 
     protected virtual void Update()
     {
+        currentCountdown = Mathf.Clamp(currentCountdown, 1f, 60f);
+
         if (currentCountdown > 0f)
             currentCountdown = Mathf.Max(0f, currentCountdown - Time.deltaTime);
 

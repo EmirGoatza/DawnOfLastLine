@@ -12,7 +12,7 @@ public class Cannon : AttackBuilding
     [Header("Ballistics")]
     [SerializeField] private float projectileSpeed = 20f;
     [SerializeField] private bool preferHighArc = false;
-    [SerializeField] private float explosionRadius = 5f;
+    [SerializeField] public float explosionRadius = 5f;
     
     [Header("Rotation")]
     [SerializeField] private float yawSpeed = 120f;
