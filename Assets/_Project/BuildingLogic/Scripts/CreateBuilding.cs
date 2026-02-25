@@ -13,6 +13,8 @@ public class CreateBuilding : MonoBehaviour
     private bool playerIsHere = false;
     private bool isBuilt = false; // Pour empêcher de construire par-dessus
 
+    private GameObject currentBuilding;
+
     void Start()
     {
         gameManager = FindObjectOfType<GameManager>();
@@ -24,6 +26,11 @@ public class CreateBuilding : MonoBehaviour
 
     void Update()
     {
+        if (isBuilt && currentBuilding == null)
+        {
+            isBuilt = false; // La zone redevient libre !
+        }
+
         // Si le joueur n'est pas là, ou qu'on a déjà construit un bâtiment, on arrête
         if (playerTransform == null || gameManager == null || isBuilt) return;
 
@@ -73,6 +80,8 @@ public class CreateBuilding : MonoBehaviour
             rotation * rotationOffset
         );
 
+        currentBuilding = spawnedBuilding;
+
         UpgradeBuilding upgradeScript = spawnedBuilding.GetComponent<UpgradeBuilding>();
 
         if (upgradeScript != null)
@@ -81,8 +90,5 @@ public class CreateBuilding : MonoBehaviour
         }
 
         isBuilt = true;
-
-        if (visualZone != null)
-            visualZone.SetActive(false);
     }
 }
