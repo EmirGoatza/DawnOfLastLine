@@ -5055,6 +5055,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdb7242b999ff7641bcbce4ec2ca5581, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
+  collisionMask:
+    serializedVersion: 2
+    m_Bits: 2568
+  cameraCollisionOffset: 0.2
   target: {fileID: 1892950337375030299}
   distance: 6
   height: 2

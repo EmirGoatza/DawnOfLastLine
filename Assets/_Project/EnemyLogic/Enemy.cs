@@ -151,13 +151,24 @@ public abstract class Enemy : MonoBehaviour
         {
             timer += Time.deltaTime;
 
+            Vector3 movement = pushDirection * (knockbackSpeed * Time.deltaTime);
+
+            if (Physics.SphereCast(transform.position + Vector3.up * 0.5f, 0.4f, pushDirection, out RaycastHit sphereHit, movement.magnitude))
+            {
+                if (!sphereHit.collider.CompareTag("Player") && !sphereHit.collider.CompareTag("Enemy") && !sphereHit.collider.CompareTag(allyTag))
+                {
+                    movement = pushDirection * Mathf.Max(0, sphereHit.distance - 0.1f);
+                    timer = actualKnockbackDuration; 
+                }
+            }
+
             if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
             {
-                agent.Move(pushDirection * (knockbackSpeed * Time.deltaTime));
+                agent.Move(movement);
             }
             else
             {
-                transform.position += pushDirection * (knockbackSpeed * Time.deltaTime);
+                transform.position += movement;
             }
 
             yield return null;
