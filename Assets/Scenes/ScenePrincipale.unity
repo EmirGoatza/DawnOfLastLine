@@ -4657,6 +4657,14 @@ PrefabInstance:
       propertyPath: enemyPrefab
       value: 
       objectReference: {fileID: 1797574016506089070, guid: cea43f7ba41133e4cbf529b14e3f9810, type: 3}
+    - target: {fileID: 6626172580401909065, guid: 62ab7606db2fd754da5fd367a34e6bbf, type: 3}
+      propertyPath: availableBuildings.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6626172580401909065, guid: 62ab7606db2fd754da5fd367a34e6bbf, type: 3}
+      propertyPath: 'availableBuildings.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 824301e5e398d304f872b4eae4957c69, type: 2}
     - target: {fileID: 7492269240460555097, guid: 62ab7606db2fd754da5fd367a34e6bbf, type: 3}
       propertyPath: m_LocalRotation.w
       value: -0.07059823

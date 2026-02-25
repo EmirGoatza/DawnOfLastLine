@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bcb267a94b108449a49d78fbd87f587, type: 3}
+  m_Name: Canon
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingCreationData
+  buildingName: Artillerie
+  description: Construction d'un canon
+  cost: 10
+  icon: {fileID: 21300000, guid: dfa43ec6209b70347bb7f8b0b03bb74d, type: 3}
+  buildingPrefab: {fileID: 8806795651693459660, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
