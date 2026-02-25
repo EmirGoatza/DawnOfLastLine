@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: AugmentDataMana
   m_EditorClassIdentifier: Assembly-CSharp::AugmentData
   augmentName: "Larme de la d\xE9esse"
-  effect: {fileID: 11400000, guid: ca5ccf6cebe5ea24da5b72fb8f08557f, type: 2}
+  effect: {fileID: 11400000, guid: 7e3b3dea6ebe8f34ba6deded95a362b7, type: 2}
   rarity: 50
