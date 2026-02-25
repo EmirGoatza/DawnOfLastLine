@@ -495,7 +495,7 @@ MonoBehaviour:
   targetLayer:
     serializedVersion: 2
     m_Bits: 64
-  minRange: 10
+  minRange: 0
   yawPivot: {fileID: 5226032319942702760}
   pitchPivot: {fileID: 6442440386688017872}
   muzzle: {fileID: 3856834362410381214}

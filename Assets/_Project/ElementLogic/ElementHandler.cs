@@ -273,6 +273,7 @@ public class ElementHandler : MonoBehaviour
 
     public void SpawnShockVFX(Vector3 source, Vector3 destination)
     {
+        if (lightningVFXPrefab == null) return;
         GameObject vfx = Instantiate(lightningVFXPrefab, destination, Quaternion.identity);
         Vector3 direction = source - destination;
         float distance = direction.magnitude;
