@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d5a4bd737377cb4393ee1004e1e49ae, type: 3}
   m_Name: AugmentDataMana
   m_EditorClassIdentifier: Assembly-CSharp::AugmentData
-  augmentName: Augment de mana
-  description: Boost de mana de 20
-  effect: {fileID: 11400000, guid: 734fbd7200a8e9b4ab3ceca16cdb5e7e, type: 2}
+  augmentName: "Larme de la d\xE9esse"
+  effect: {fileID: 11400000, guid: ca5ccf6cebe5ea24da5b72fb8f08557f, type: 2}
   rarity: 50
