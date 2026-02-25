@@ -485,7 +485,7 @@ MonoBehaviour:
   level1model: {fileID: 3543237650730924837}
   level2model: {fileID: 0}
   level3model: {fileID: 0}
-  countdown: 2
+  countdown: 12
   playerTransform: {fileID: 0}
   actOnTimer: 1
   distance: 0
@@ -495,7 +495,7 @@ MonoBehaviour:
   targetLayer:
     serializedVersion: 2
     m_Bits: 64
-  minRange: 10
+  minRange: 0
   yawPivot: {fileID: 5226032319942702760}
   pitchPivot: {fileID: 6442440386688017872}
   muzzle: {fileID: 3856834362410381214}
@@ -503,7 +503,7 @@ MonoBehaviour:
   explosionVFX: {fileID: 5034656251238326012, guid: 9de2fa19f0390d44491264d9cab8cec5, type: 3}
   projectileSpeed: 40
   preferHighArc: 0
-  explosionRadius: 5
+  explosionRadius: 4
   yawSpeed: 120
   pitchSpeed: 120
   alignmentThreshold: 10
