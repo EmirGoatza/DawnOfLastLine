@@ -30,7 +30,6 @@ public class CreateBuilding : MonoBehaviour
         // On calcule la distance
         bool inRange = ToolsSceneRange.IsWithinRange(transform, playerTransform, detectionRange);
 
-        bool isPreparation = gameManager.currentPhase == GameManager.GamePhase.Preparation;
 
         bool holdInput =
             (Gamepad.current != null && Gamepad.current.buttonNorth.isPressed) ||
@@ -43,7 +42,7 @@ public class CreateBuilding : MonoBehaviour
         }
 
         // ouverture : maintien
-        if (isPreparation && inRange && holdInput)
+        if (inRange && holdInput)
         {
             if (!playerIsHere)
             {
@@ -53,7 +52,7 @@ public class CreateBuilding : MonoBehaviour
         }
 
         // fermeture automatique si on sort de zone
-        if (playerIsHere && (!inRange || !isPreparation))
+        if (playerIsHere && !inRange)
         {
             playerIsHere = false;
             CreateMenuManager.Instance.HideMenu();
