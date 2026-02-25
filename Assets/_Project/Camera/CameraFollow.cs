@@ -3,6 +3,10 @@ using UnityEngine.InputSystem;
 
 public class CameraFollow : MonoBehaviour
 {
+    [Header("Collisions Caméra")]
+    public LayerMask collisionMask;
+    public float cameraCollisionOffset = 0.2f;
+
     [Header("Cibles")]
     public Transform target;
     
@@ -114,11 +118,19 @@ public class CameraFollow : MonoBehaviour
     void ApplyCameraPosition()
     {
         Quaternion rotation = Quaternion.Euler(mouseY, mouseX, 0);
-
         Vector3 relativePosition = new Vector3(sideOffset, height, -distance);
-        transform.position = target.position + (rotation * relativePosition);
-        
+        Vector3 desiredPosition = target.position + (rotation * relativePosition);
         Vector3 lookTarget = target.position + (rotation * new Vector3(sideOffset, 1.5f, 0));
+
+        if (Physics.Linecast(lookTarget, desiredPosition, out RaycastHit hit, collisionMask))
+        {
+            Vector3 directionToTarget = (lookTarget - desiredPosition).normalized;
+            transform.position = hit.point + directionToTarget * cameraCollisionOffset;
+        }
+        else
+        {
+            transform.position = desiredPosition;
+        }
         
         transform.LookAt(lookTarget);
     }
