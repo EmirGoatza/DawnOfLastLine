@@ -1,13 +1,19 @@
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Augment/Effects/Mana Boost")]
-public class ManaBoostEffect : AugmentEffect
+public class ManaRegenEffect : AugmentEffect
 {
-    public float ManaBoost = 20f;
+    public float ManaBoost = 1f;
 
     public override void Apply(GameObject player)
     {
-        Debug.Log("Mana Boost appliqué");
+        ManaSystem manaSystem = player.GetComponent<ManaSystem>();
+        if (manaSystem != null)
+        {
+            manaSystem.passiveRegenRate *= ManaBoost;
+            Debug.Log($"Mana boost appliqué ! Nouveau regen : {manaSystem.passiveRegenRate}, Nouveau drain : {manaSystem.elementDrainRate}");
+        }
+
     }
     protected override object[] GetDescriptionValues()
     {

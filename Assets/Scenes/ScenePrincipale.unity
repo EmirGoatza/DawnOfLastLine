@@ -219,7 +219,7 @@ MonoBehaviour:
   fadeInDuration: 3
   fadeOutDuration: 0.75
   forceFirstCard: 1
-  forcedCardName: CardFontaineJouvence
+  forcedCardName: CardManaRegen
 --- !u!114 &194415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5131,7 +5131,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   collisionMask:
     serializedVersion: 2
-    m_Bits: 2568
+    m_Bits: 0
   cameraCollisionOffset: 0.2
   target: {fileID: 1892950337375030299}
   distance: 6
@@ -7056,7 +7056,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ManaSystem
   maxMana: 50
   currentMana: 0
-  passiveRegenRate: 5
+  passiveRegenRate: 3
   elementDrainRate: 10
   specialAttackCost: 25
 --- !u!114 &5916677221414554757 stripped
