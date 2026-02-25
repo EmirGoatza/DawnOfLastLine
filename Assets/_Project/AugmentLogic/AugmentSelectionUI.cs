@@ -238,7 +238,7 @@ public class AugmentSelectionUI : MonoBehaviour
     void HandleSelection()
     {
         bool validate = (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame) ||
-                        (Gamepad.current != null && (Gamepad.current.buttonNorth.wasPressedThisFrame || Gamepad.current.buttonSouth.wasPressedThisFrame));
+                        (Gamepad.current != null && Gamepad.current.buttonSouth.wasPressedThisFrame);
 
         if (validate && cards.Count > 0)
         {
