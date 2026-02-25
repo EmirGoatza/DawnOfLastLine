@@ -62,7 +62,7 @@ public abstract class AttackBuilding : Building
 
     protected override void Execute()
     {
-        Debug.Log($"Execute called. Target: {currentTarget?.name ?? "NULL"}");
+        // Debug.Log($"Execute called. Target: {currentTarget?.name ?? "NULL"}");
     
         if (currentTarget == null)
             return;

@@ -190,14 +190,18 @@ public abstract class Building : MonoBehaviour
 
     private void upgradeVisual()
     {
-        if (level1model == null) Debug.LogError("level1model is NULL!");
-        if (level2model == null) Debug.LogError("level2model is NULL!");
-        if (level3model == null) Debug.LogError("level3model is NULL!");
-
-        level1model.SetActive(currentLevel == 1);
-        level2model.SetActive(currentLevel == 2);
-        level3model.SetActive(currentLevel == 3);
-
+        if (level1model != null)
+        {
+            level1model.SetActive(currentLevel == 1);
+        }
+        if (level2model != null)
+        {
+            level2model.SetActive(currentLevel == 2);
+        }
+        if (level3model != null)
+        {
+            level3model.SetActive(currentLevel == 3);
+        }
         // Debug.Log($"Level {currentLevel} - L1:{level1model.activeSelf}, L2:{level2model.activeSelf}, L3:{level3model.activeSelf}");
     }
 
