@@ -53,12 +53,16 @@ public class CharMove : MonoBehaviour
     private Vector3 dashDirection;
     private const float SPRINT_THRESHOLD = 0.25f;
 
+    private float baseSpeed;
+
     void Start()
     {
         controller = GetComponent<CharacterController>();
         health = GetComponent<Health>();
         charStam = GetComponent<CharStam>();
         enemyTarget = GetComponent<EnemyTarget>();
+        
+        baseSpeed = moveSpeed;
 
         if (animator == null) animator = GetComponent<Animator>();
         if (Camera.main != null) cam = Camera.main.transform;
@@ -69,6 +73,7 @@ public class CharMove : MonoBehaviour
 
     void Update()
     {
+        moveSpeed = canMove ? baseSpeed : 0.25f * baseSpeed;
         if (health != null && health.IsDead) return;
         if (isDashing)
         {
@@ -78,12 +83,11 @@ public class CharMove : MonoBehaviour
 
         ApplyGravity();
 
-        if (!canMove)
-        {
-            controller.Move(new Vector3(0, verticalVelocity, 0) * Time.deltaTime);
-            UpdateAnimatorParameters();
-            return;
-        }
+
+        controller.Move(new Vector3(0, verticalVelocity, 0) * Time.deltaTime);
+        UpdateAnimatorParameters();
+
+        
 
         HandleInput();
         ApplyMovement();
