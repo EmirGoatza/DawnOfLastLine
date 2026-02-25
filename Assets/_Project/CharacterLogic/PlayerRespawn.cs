@@ -97,6 +97,14 @@ public class PlayerRespawn : MonoBehaviour
         foreach (var c in colliders)
             c.enabled = false;
 
+
+        // Reset des éléments appliqués
+        ElementHandler elementHandler = GetComponent<ElementHandler>();
+        if (elementHandler != null)
+        {
+            elementHandler.ResetAllEffects();
+        }
+
         yield return new WaitForSeconds(respawnDelay);
 
         HideDeathUI();
@@ -115,13 +123,6 @@ public class PlayerRespawn : MonoBehaviour
 
         // Reset HP
         health.ResetHealth();
-
-        // Reset des éléments appliqués
-        ElementHandler elementHandler = GetComponent<ElementHandler>();
-        if (elementHandler != null)
-        {
-            elementHandler.ResetAllEffects();
-        }
 
         // Réactive visuel
         foreach (var r in renderers)
