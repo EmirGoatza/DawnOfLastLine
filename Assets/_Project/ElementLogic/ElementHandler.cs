@@ -340,6 +340,7 @@ public class ElementHandler : MonoBehaviour
         state = ElementType.Physical;
         ToggleFbx();
 
+        OnElementChanged?.Invoke(state);
         Debug.Log("[ElementHandler] Tous les effets élémentaires ont été réinitialisés.");
     }
 
