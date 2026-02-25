@@ -447,6 +447,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5226032319942702760}
   - component: {fileID: 8379190568237099504}
+  - component: {fileID: 8965137764448517761}
   m_Layer: 0
   m_Name: Cannon
   m_TagString: Building
@@ -507,3 +508,21 @@ MonoBehaviour:
   yawSpeed: 120
   pitchSpeed: 120
   alignmentThreshold: 10
+--- !u!114 &8965137764448517761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8806795651693459660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8219432cb32530042aded0b92cfb26da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeBuilding
+  detectionRange: 5
+  availableUpgrades:
+  - {fileID: 11400000, guid: c201a1f537fe52e468a2ef29cd5391cc, type: 2}
+  - {fileID: 11400000, guid: f67c7661bbd179543bae13b1373bfe1d, type: 2}
+  - {fileID: 11400000, guid: 8ece6f510d481b84d9755b9f5c7f5914, type: 2}
+  originalCost: 0

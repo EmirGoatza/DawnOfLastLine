@@ -218,7 +218,7 @@ MonoBehaviour:
   inputCooldown: 0
   fadeInDuration: 3
   fadeOutDuration: 0.75
-  forceFirstCard: 1
+  forceFirstCard: 0
   forcedCardName: CardManaRegen
 --- !u!114 &194415
 MonoBehaviour:
