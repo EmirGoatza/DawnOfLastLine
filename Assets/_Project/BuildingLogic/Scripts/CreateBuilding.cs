@@ -66,10 +66,12 @@ public class CreateBuilding : MonoBehaviour
         Quaternion rotation = transform.rotation;
         Debug.Log($"Spawning building {buildingData.buildingPrefab.name} at {transform.position} with rotation {rotation}");
 
+        Quaternion rotationOffset = Quaternion.Euler(buildingData.spawnRotationOffset);
+
         GameObject spawnedBuilding = Instantiate(
             buildingData.buildingPrefab,
-            transform.position,
-            rotation
+            transform.position + buildingData.spawnOffset,
+            rotation * rotationOffset
         );
 
         UpgradeBuilding upgradeScript = spawnedBuilding.GetComponent<UpgradeBuilding>();
