@@ -11,6 +11,10 @@ public class SpawnBuilding : Building
 
     protected override void AttackorSpawn()
     {
+        
+        if(unitPrefab == null) Debug.LogError("No unit prefab assigned!");
+        if(spawnPoint == null) Debug.LogError("No spawn point assigned!");
+        
         if (unitPrefab != null && spawnPoint != null )
         {
             if (limit > 0)

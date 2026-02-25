@@ -73,7 +73,7 @@ public class CharMove : MonoBehaviour
 
     void Update()
     {
-        moveSpeed = canMove ? baseSpeed : 0.25f * baseSpeed;
+        moveSpeed = canMove ? baseSpeed : 0.40f * baseSpeed;
         if (health != null && health.IsDead) return;
         if (isDashing)
         {
