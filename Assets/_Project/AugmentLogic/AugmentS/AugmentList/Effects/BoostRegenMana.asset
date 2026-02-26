@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: BoostRegenMana
   m_EditorClassIdentifier: Assembly-CSharp::ManaBoostEffect
   descriptionTemplate: "Votre regen de mana est augment\xE9e de {0}"
-  ManaBoost: 1
+  ManaBoost: 1.5

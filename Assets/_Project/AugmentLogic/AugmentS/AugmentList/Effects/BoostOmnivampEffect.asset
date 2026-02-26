@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: BoostOmnivampEffect
   m_EditorClassIdentifier: Assembly-CSharp::OmnivampBoostEffect
   descriptionTemplate: Octroie +{0} en omnivampirisme
-  bonusOmnivamp: 3
+  bonusOmnivamp: 5

@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuildingUpgradeData
   upgradeName: Convocation
   description: "-1 seconde sur la dur\xE9e d'invocation"
-  cost: 10
+  cost: 30
   icon: {fileID: 21300000, guid: f528aa48e06f8794c9e5337c487e787c, type: 3}
   effect: {fileID: 11400000, guid: 4e00838e6724ac2409ead23ed6e189db, type: 2}

@@ -20,6 +20,8 @@ public class PhysicalSpe : SpecialBase
             if (targetHealth != null)
             {
                 Enemy enemyScript = hitCollider.GetComponentInParent<Enemy>();
+
+                damageInfo.damageAmount /= 2.0f;
                 
                 if (enemyScript != null)
                 {

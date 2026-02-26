@@ -804,7 +804,7 @@ MonoBehaviour:
   enemyName: 
   moveSpeed: 3
   rotationSpeed: 10
-  moneyDropped: 10
+  moneyDropped: 30
   elementHandler: {fileID: 0}
   knockbackDuration: 0.5
   currentState: 0
@@ -838,9 +838,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff8fd86b30e97f340b0290db83a14383, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 200
+  maxHealth: 250
   currentHealth: 0
   regenerationRate: 0
+  isInvulnerable: 0
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
@@ -889,6 +890,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
   state: 1
+  canSwitchElements: 1
   burnDamage: 1
   lightningVFXPrefab: {fileID: 5627696518775099638, guid: b9006bf1a0b6b994bbe0d867a1c2f33a, type: 3}
   buildupDecayRate: 5

@@ -52,6 +52,8 @@ public class ManaSystem : MonoBehaviour
         if (currentMana >= specialAttackCost)
         {
             currentMana -= specialAttackCost;
+            if(currentMana <= 0)
+                currentMana = 1;
             return true;
         }
         return false;
