@@ -191,7 +191,6 @@ public class ElementHandler : MonoBehaviour
 
     public void AddBuildup(ElementType type, float amount)
     {
-        amount *= 2;
         if (type == ElementType.Physical || type == state) return;
         if (type == ElementType.Water) buildupAmounts[ElementType.Fire] = Mathf.Max(0f, buildupAmounts[ElementType.Fire] - amount);
         if (!buildupAmounts.ContainsKey(type)) buildupAmounts[type] = 0f;
@@ -354,5 +353,14 @@ public class ElementHandler : MonoBehaviour
             canDecay[type] = true;
             buildupAmounts[type] = 0f;
         }
+    }
+
+    public float GetBuildupPercentage(ElementType type)
+    {
+        if (buildupAmounts != null && buildupAmounts.ContainsKey(type))
+        {
+            return buildupAmounts[type] / buildupThreshold;
+        }
+        return 0f;
     }
 }

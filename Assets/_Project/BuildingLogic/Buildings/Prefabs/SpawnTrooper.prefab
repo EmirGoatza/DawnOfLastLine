@@ -1109,6 +1109,7 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   regenerationRate: 0
+  isInvulnerable: 0
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
@@ -1184,6 +1185,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
+  state: 0
+  canSwitchElements: 1
   burnDamage: 0
   lightningVFXPrefab: {fileID: 0}
   buildupDecayRate: 5
@@ -1196,6 +1199,10 @@ MonoBehaviour:
   jumps: 3
   wetMultiplier: 1.2
   slowMultiplier: 0.7
+  FireEntryfbx: {fileID: 0}
+  WaterEntryfbx: {fileID: 0}
+  ElectricityEntryfbx: {fileID: 0}
+  bottom: {fileID: 0}
 --- !u!1 &8912490017854022604
 GameObject:
   m_ObjectHideFlags: 0
@@ -1383,14 +1390,44 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: wetIcon
+      value: 
+      objectReference: {fileID: 2410253875335880740}
+    - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: offset.y
       value: 2.2
       objectReference: {fileID: 0}
+    - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: burningIcon
+      value: 
+      objectReference: {fileID: 7970451455980381160}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+--- !u!114 &2410253875335880740 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4098089544381264348, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+  m_PrefabInstance: {fileID: 1850319308084810232}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &7970451455980381160 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8588677600065729040, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+  m_PrefabInstance: {fileID: 1850319308084810232}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!224 &8330294743257494990 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7653446958712595510, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
