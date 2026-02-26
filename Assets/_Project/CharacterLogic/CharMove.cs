@@ -96,86 +96,60 @@ public class CharMove : MonoBehaviour
     }
 
     void HandleInput()
+{
+    Vector2 targetInput = Vector2.zero;
+    bool jumpPressed = false;
+
+    bool sprintBtnDown = false;
+    bool sprintBtnUp = false;
+    bool sprintBtnIsPressed = false;
+
+    if (Keyboard.current != null)
     {
-        Vector2 targetInput = Vector2.zero;
-        bool jumpPressed = false;
+        if (Keyboard.current.wKey.isPressed) targetInput.y = 1;
+        if (Keyboard.current.sKey.isPressed) targetInput.y = -1;
+        if (Keyboard.current.dKey.isPressed) targetInput.x = 1;
+        if (Keyboard.current.aKey.isPressed) targetInput.x = -1;
 
-        bool sprintBtnDown = false;
-        bool sprintBtnUp = false;
-        bool sprintBtnIsPressed = false;
+        if (Keyboard.current.spaceKey.wasPressedThisFrame) jumpPressed = true;
 
-        if (Keyboard.current != null)
+        if (Keyboard.current.leftShiftKey.wasPressedThisFrame) sprintBtnDown = true;
+        if (Keyboard.current.leftShiftKey.wasReleasedThisFrame) sprintBtnUp = true;
+        if (Keyboard.current.leftShiftKey.isPressed) sprintBtnIsPressed = true;
+    }
+
+    if (Gamepad.current != null)
+    {
+        Vector2 stickInput = Gamepad.current.leftStick.ReadValue();
+        if (stickInput.magnitude > 0.1f) targetInput = stickInput;
+
+        if (Gamepad.current.buttonSouth.wasPressedThisFrame) jumpPressed = true;
+
+        if (Gamepad.current.buttonEast.wasPressedThisFrame) dashbuttonDown = true;
+    }
+
+    if (jumpPressed)
+    {
+        if (charStam.HasStamina(jumpCost))
         {
-            if (Keyboard.current.wKey.isPressed) targetInput.y = 1;
-            if (Keyboard.current.sKey.isPressed) targetInput.y = -1;
-            if (Keyboard.current.dKey.isPressed) targetInput.x = 1;
-            if (Keyboard.current.aKey.isPressed) targetInput.x = -1;
-
-            if (Keyboard.current.spaceKey.wasPressedThisFrame) jumpPressed = true;
-
-            if (Keyboard.current.leftShiftKey.wasPressedThisFrame) sprintBtnDown = true;
-            if (Keyboard.current.leftShiftKey.wasReleasedThisFrame) sprintBtnUp = true;
-            if (Keyboard.current.leftShiftKey.isPressed) sprintBtnIsPressed = true;
+            charStam.UseStamina(jumpCost);
+            Jump();
         }
+    }
 
-        if (Gamepad.current != null)
-        {
-            Vector2 stickInput = Gamepad.current.leftStick.ReadValue();
-            if (stickInput.magnitude > 0.1f) targetInput = stickInput;
-            
-            if (stickInput.magnitude > 0.5) IsRunning = true;
+    if (sprintBtnDown)
+    {
+        sprintButtonDownTime = Time.time;
+        sprintButtonHeld = true;
+    }
 
+    if (sprintBtnUp)
+    {
+        float holdDuration = Time.time - sprintButtonDownTime;
+        sprintButtonHeld = false;
+        IsRunning = false;
 
-            if (Gamepad.current.buttonSouth.wasPressedThisFrame) jumpPressed = true;
-
-            if (Gamepad.current.buttonEast.wasPressedThisFrame) dashbuttonDown = true;
-        }
-
-        if (jumpPressed)
-        {
-            if (charStam.HasStamina(jumpCost))
-            {
-                charStam.UseStamina(jumpCost);
-                Jump();
-            }
-        }
-
-        if (sprintBtnDown)
-        {
-            sprintButtonDownTime = Time.time;
-            sprintButtonHeld = true;
-        }
-
-        if (sprintBtnUp)
-        {
-            float holdDuration = Time.time - sprintButtonDownTime;
-            sprintButtonHeld = false;
-            IsRunning = false;
-
-            if (holdDuration < SPRINT_THRESHOLD && !isDashing && Time.time >= nextDashTime)
-            {
-                if (charStam.HasStamina(dashCost))
-                {
-                    charStam.UseStamina(dashCost);
-                    PerformDash();
-                }
-            }
-        }
-        
-
-
-        if (sprintBtnIsPressed && (Time.time - sprintButtonDownTime > SPRINT_THRESHOLD))
-        {
-            IsRunning = true;
-        }
-        else if (!sprintBtnIsPressed)
-        {
-            IsRunning = false;
-        }
-        
-        //gestion du mouvement à la manette
-        
-        if(dashbuttonDown && !isDashing && Time.time >= nextDashTime)
+        if (holdDuration < SPRINT_THRESHOLD && !isDashing && Time.time >= nextDashTime)
         {
             if (charStam.HasStamina(dashCost))
             {
@@ -183,9 +157,28 @@ public class CharMove : MonoBehaviour
                 PerformDash();
             }
         }
-
-        currentInputVector = Vector2.SmoothDamp(currentInputVector, targetInput, ref smoothInputVelocity, smoothInputSpeed);
     }
+
+    if (sprintBtnIsPressed && (Time.time - sprintButtonDownTime > SPRINT_THRESHOLD))
+    {
+        IsRunning = true;
+    }
+    else if (!sprintBtnIsPressed)
+    {
+        IsRunning = false;
+    }
+
+    if (dashbuttonDown && !isDashing && Time.time >= nextDashTime)
+    {
+        if (charStam.HasStamina(dashCost))
+        {
+            charStam.UseStamina(dashCost);
+            PerformDash();
+        }
+    }
+
+    currentInputVector = Vector2.SmoothDamp(currentInputVector, targetInput, ref smoothInputVelocity, smoothInputSpeed);
+}
 
     void Jump()
     {
@@ -232,6 +225,7 @@ public class CharMove : MonoBehaviour
     public void OnDashEnd()
     {
         isDashing = false;
+        dashbuttonDown = false;
         smoothInputVelocity = Vector2.zero;
     }
     
@@ -276,12 +270,18 @@ public class CharMove : MonoBehaviour
             }
         }
 
-        float targetSpeed = IsRunning ? runSpeed : moveSpeed;
         float inputMagnitude = Mathf.Clamp01(currentInputVector.magnitude);
+        float targetSpeed;
 
-        Vector3 finalVelocity = moveDirection * (targetSpeed * inputMagnitude);
+        if (Gamepad.current != null && Gamepad.current.leftStick.ReadValue().magnitude > 0.1f)
+            targetSpeed = Mathf.Lerp(0, runSpeed, inputMagnitude);
+        else
+            targetSpeed = IsRunning ? runSpeed : moveSpeed;
+        
+        if (!canMove) targetSpeed = baseSpeed * 0.4f;
+
+        Vector3 finalVelocity = moveDirection * targetSpeed;
         finalVelocity.y = verticalVelocity;
-
         controller.Move(finalVelocity * Time.deltaTime);
     }
 
@@ -291,15 +291,28 @@ public class CharMove : MonoBehaviour
         float x = 0f; float z = 0f;
         bool isLockedOn = (enemyTarget != null && enemyTarget.currentTarget != null);
 
-        if (isLockedOn) { x = currentInputVector.x; z = currentInputVector.y; }
-        else { x = 0f; z = currentInputVector.magnitude; }
+        float speedRatio;
+        if (Gamepad.current != null && Gamepad.current.leftStick.ReadValue().magnitude > 0.1f)
+            speedRatio = Mathf.Clamp01(currentInputVector.magnitude);
+        else
+            speedRatio = IsRunning ? 1f : 0.5f;
 
-        if (IsRunning && z > 0.1f) z = 2f;
+        if (isLockedOn)
+        {
+            x = currentInputVector.x * speedRatio * 2f;
+            z = currentInputVector.y * speedRatio * 2f;
+        }
+        else
+        {
+            x = 0f;
+            z = currentInputVector.magnitude;
+            if (z > 0.05) z = speedRatio * 2f;
+        }
 
         animator.SetFloat("PosX", x, 0.1f, Time.deltaTime);
         animator.SetFloat("PosY", z, 0.1f, Time.deltaTime);
         animator.SetBool("IsGrounded", controller.isGrounded);
-        animator.SetFloat("VerticalVelocity", verticalVelocity); 
+        animator.SetFloat("VerticalVelocity", verticalVelocity);
     }
 
     public void ForceIdle()
