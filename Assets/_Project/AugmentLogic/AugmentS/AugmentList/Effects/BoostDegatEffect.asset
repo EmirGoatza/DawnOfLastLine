@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: BoostDegatEffect
   m_EditorClassIdentifier: Assembly-CSharp::DamageBoostEffect
   descriptionTemplate: "Vos d\xE9g\xE2ts de base sont augment\xE9s de {0}"
-  bonusDamage: 5
+  bonusDamage: 10

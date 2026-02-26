@@ -46,8 +46,6 @@ public class FireSpe : SpecialBase
     {
         float timer = 0f;
 
-        // OPTIONNEL : Si vous voulez que chaque "tick" de feu fasse moins mal que les dégâts de base,
-        // vous pouvez diviser la valeur de damageInfo.damageAmount ici.
         DamageHandler.DamageInfo tickDamageInfo = damageInfo;
         tickDamageInfo.damageAmount /= 4.0f;
         

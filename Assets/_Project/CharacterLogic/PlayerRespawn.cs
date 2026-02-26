@@ -12,6 +12,7 @@ public class PlayerRespawn : MonoBehaviour
     private Health health;
     private CharMove charMove;
     private PlayerCombat combat;
+    private EnemyTarget ennemyTarget;
 
     private Renderer[] renderers;
     private Collider[] colliders;
@@ -30,6 +31,7 @@ public class PlayerRespawn : MonoBehaviour
         health = GetComponent<Health>();
         charMove = GetComponent<CharMove>();
         combat = GetComponent<PlayerCombat>();
+        ennemyTarget = GetComponent<EnemyTarget>();
 
         renderers = GetComponentsInChildren<Renderer>();
 
@@ -84,6 +86,8 @@ public class PlayerRespawn : MonoBehaviour
         if (CameraManager.Instance != null) CameraManager.Instance.ShowDeathCamera();
 
         ShowDeathUI();
+
+        ennemyTarget.currentTarget = null;
 
         // Désactive contrôles
         if (charMove != null) charMove.canMove = false;
