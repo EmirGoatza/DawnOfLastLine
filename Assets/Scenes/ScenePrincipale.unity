@@ -7409,7 +7409,7 @@ Transform:
   m_GameObject: {fileID: 1960935401}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 4.9256897, y: 156.57317, z: -20.55857}
+  m_LocalPosition: {x: 4.9256897, y: 100, z: -20.55857}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7805,6 +7805,10 @@ PrefabInstance:
       propertyPath: waveText
       value: 
       objectReference: {fileID: 120550288}
+    - target: {fileID: 5078707230066468048, guid: b04f01efd15046f4198cb59e9e4d41a9, type: 3}
+      propertyPath: specialMultiplier
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 5094769048744555562, guid: b04f01efd15046f4198cb59e9e4d41a9, type: 3}
       propertyPath: barContainer
       value: 
@@ -7829,6 +7833,10 @@ PrefabInstance:
       propertyPath: respawnPoint
       value: 
       objectReference: {fileID: 1375316287}
+    - target: {fileID: 9005437570427216049, guid: b04f01efd15046f4198cb59e9e4d41a9, type: 3}
+      propertyPath: maxMana
+      value: 75
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
