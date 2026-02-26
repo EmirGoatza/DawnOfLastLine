@@ -495,11 +495,11 @@ MonoBehaviour:
   distance: 0
   spline: {fileID: 0}
   attackRange: 50
-  damageAmount: 20
+  damageAmount: 30
   targetLayer:
     serializedVersion: 2
     m_Bits: 64
-  minRange: 5
+  minRange: 0
   yawPivot: {fileID: 5226032319942702760}
   pitchPivot: {fileID: 6442440386688017872}
   muzzle: {fileID: 3856834362410381214}
@@ -543,7 +543,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff8fd86b30e97f340b0290db83a14383, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
+  maxHealth: 80
   currentHealth: 0
   regenerationRate: 0
   isInvulnerable: 0
@@ -592,9 +592,41 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5226032319942702760}
     m_Modifications:
+    - target: {fileID: 3309721236293328754, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309721236293328754, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309721236293328754, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309721236293328754, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3841019198571536834, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3841019198571536834, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3841019198571536834, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4335021651979696357, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: m_Name
       value: AllyHealthBarCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 4828867160333218651, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5848946880888564222, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: m_AnchorMax.y
@@ -680,13 +712,43 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: wetIcon
+      value: 
+      objectReference: {fileID: 3628187113279924227}
+    - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: burningIcon
+      value: 
+      objectReference: {fileID: 9058887895466699727}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+--- !u!114 &3628187113279924227 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4098089544381264348, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+  m_PrefabInstance: {fileID: 758502832682129887}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!224 &6967138146957852137 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7653446958712595510, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
   m_PrefabInstance: {fileID: 758502832682129887}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &9058887895466699727 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8588677600065729040, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+  m_PrefabInstance: {fileID: 758502832682129887}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
