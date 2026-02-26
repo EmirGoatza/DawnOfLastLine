@@ -27,7 +27,9 @@ public class CombatSystem : MonoBehaviour
     private int currentDamage;
     private bool heavy = false;
 
-
+    private Quaternion slashRotation = Quaternion.identity;
+    private float slashSpeed = 1f;
+    
     public void setcurrentDamage(int damage)
     {
         currentDamage = damage;
@@ -52,7 +54,7 @@ public class CombatSystem : MonoBehaviour
     {
         if (slashPrefab != null && slashSpawnPoint != null)
         {
-            Quaternion finalRotation = transform.rotation * Quaternion.Euler(90, 0, 0);
+            Quaternion finalRotation = transform.rotation * Quaternion.Euler(90, 0, 0) * slashRotation;
 
             GameObject vfx;
             switch(elementHandler.GetElementType())
@@ -81,15 +83,14 @@ public class CombatSystem : MonoBehaviour
             }
             else Light(currentDamage);
             
-            /*SlashHitbox hitbox = vfx.GetComponent<SlashHitbox>();
-            if (hitbox != null)
+            ParticleSystem ps = vfx.GetComponent<ParticleSystem>();
+            if (ps != null)
             {
-                hitbox.Setup(damage, playerCombat.combatStats, playerCombat.GetComponent<Health>());
+                ps.playbackSpeed = slashSpeed;
             }
-            else
-            {
-                Debug.LogWarning("Le prefab de Slash n'a pas le script 'SlashHitbox' !");
-            }*/
+
+            slashSpeed = 1f;
+            slashRotation = Quaternion.identity;
             
             Destroy(vfx, 2f); 
         }
@@ -155,4 +156,13 @@ public class CombatSystem : MonoBehaviour
         damageHandler.ActivateHitbox(info);
     }
 
+    public void SetupSlashSpeed(float speed)
+    {
+        slashSpeed = speed;
+    }
+
+    public void SetupSlashRotation()
+    {
+        slashRotation = Quaternion.Euler(0f, 180f, 0f);
+    }
 }
