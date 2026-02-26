@@ -48,6 +48,7 @@ public class CharMove : MonoBehaviour
 
     private float sprintButtonDownTime;
     private bool sprintButtonHeld;
+    private bool dashbuttonDown;
 
     private bool isDashing = false;
     private Vector3 dashDirection;
@@ -121,12 +122,13 @@ public class CharMove : MonoBehaviour
         {
             Vector2 stickInput = Gamepad.current.leftStick.ReadValue();
             if (stickInput.magnitude > 0.1f) targetInput = stickInput;
+            
+            if (stickInput.magnitude > 0.5) IsRunning = true;
+
 
             if (Gamepad.current.buttonSouth.wasPressedThisFrame) jumpPressed = true;
 
-            if (Gamepad.current.buttonEast.wasPressedThisFrame) sprintBtnDown = true;
-            if (Gamepad.current.buttonEast.wasReleasedThisFrame) sprintBtnUp = true;
-            if (Gamepad.current.buttonEast.isPressed) sprintBtnIsPressed = true;
+            if (Gamepad.current.buttonEast.wasPressedThisFrame) dashbuttonDown = true;
         }
 
         if (jumpPressed)
@@ -159,6 +161,8 @@ public class CharMove : MonoBehaviour
                 }
             }
         }
+        
+
 
         if (sprintBtnIsPressed && (Time.time - sprintButtonDownTime > SPRINT_THRESHOLD))
         {
@@ -167,6 +171,17 @@ public class CharMove : MonoBehaviour
         else if (!sprintBtnIsPressed)
         {
             IsRunning = false;
+        }
+        
+        //gestion du mouvement à la manette
+        
+        if(dashbuttonDown && !isDashing && Time.time >= nextDashTime)
+        {
+            if (charStam.HasStamina(dashCost))
+            {
+                charStam.UseStamina(dashCost);
+                PerformDash();
+            }
         }
 
         currentInputVector = Vector2.SmoothDamp(currentInputVector, targetInput, ref smoothInputVelocity, smoothInputSpeed);
