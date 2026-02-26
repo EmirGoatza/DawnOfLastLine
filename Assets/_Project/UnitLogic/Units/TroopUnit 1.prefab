@@ -172,6 +172,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AllyHealthBarCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 4828867160333218651, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5848946880888564222, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -257,14 +261,44 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: wetIcon
+      value: 
+      objectReference: {fileID: 2734634266645751449}
+    - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
       propertyPath: offset.y
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 7888834283215505962, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+      propertyPath: burningIcon
+      value: 
+      objectReference: {fileID: 7646290969172911445}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+--- !u!114 &2734634266645751449 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4098089544381264348, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+  m_PrefabInstance: {fileID: 2102065958663329605}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &7646290969172911445 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8588677600065729040, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
+  m_PrefabInstance: {fileID: 2102065958663329605}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!224 &8582322328225592179 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7653446958712595510, guid: 3490919d3c9ffce44916e4724d31aad9, type: 3}
@@ -556,6 +590,7 @@ MonoBehaviour:
   maxHealth: 100
   currentHealth: 0
   regenerationRate: 0
+  isInvulnerable: 0
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
@@ -575,6 +610,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ee4bcfa0512a7b4bb07f0033f37d68f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElementHandler
+  state: 0
+  canSwitchElements: 1
   burnDamage: 5
   lightningVFXPrefab: {fileID: 0}
   buildupDecayRate: 5
@@ -587,6 +624,10 @@ MonoBehaviour:
   jumps: 3
   wetMultiplier: 1.2
   slowMultiplier: 0.7
+  FireEntryfbx: {fileID: 0}
+  WaterEntryfbx: {fileID: 0}
+  ElectricityEntryfbx: {fileID: 0}
+  bottom: {fileID: 0}
 --- !u!136 &6333024833680155524
 CapsuleCollider:
   m_ObjectHideFlags: 0
