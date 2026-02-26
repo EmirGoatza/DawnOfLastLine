@@ -76,14 +76,7 @@ public class ElementHandler : MonoBehaviour
     {
         manaSystem = GetComponent<ManaSystem>();
 
-        foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
-        {
-            if (type == ElementType.Physical)
-                continue;
-
-            canDecay[type] = true;
-            buildupAmounts[type] = 0f;
-        }
+        InitializeDictionaries();
 
         FillFbx();
         ToggleFbx();
@@ -328,13 +321,7 @@ public class ElementHandler : MonoBehaviour
         isBurning = false;
         isWet = false;
 
-        // Reset buildup
-        buildupAmounts.Clear();
-
-        foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
-        {
-            canDecay[type] = true;
-        }
+        InitializeDictionaries();
 
         // Remet en physique par sécurité
         state = ElementType.Physical;
@@ -349,13 +336,23 @@ public class ElementHandler : MonoBehaviour
         isBurning = false;
         isWet = false;
 
+        InitializeDictionaries();
+
+        Debug.Log("[ElementHandler] Les statuts (Brûlure, Mouillé, etc.) ont été purgés.");
+    }
+    
+    void InitializeDictionaries()
+    {
         buildupAmounts.Clear();
+        canDecay.Clear();
 
         foreach (ElementType type in Enum.GetValues(typeof(ElementType)))
         {
-            canDecay[type] = true;
-        }
+            if (type == ElementType.Physical)
+                continue;
 
-        Debug.Log("[ElementHandler] Les statuts (Brûlure, Mouillé, etc.) ont été purgés.");
+            canDecay[type] = true;
+            buildupAmounts[type] = 0f;
+        }
     }
 }
