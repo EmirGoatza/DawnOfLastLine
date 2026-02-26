@@ -18,7 +18,7 @@ public class PlayerMoney : MonoBehaviour
         {
             currentAmount = Mathf.Max(0, value);
             OnMoneyChanged?.Invoke(currentAmount);
-            waveText.text = CurrentAmount.ToString();
+            waveText.text = $"<mark=#646900> {CurrentAmount.ToString()} </mark>";
         }
     }
 
