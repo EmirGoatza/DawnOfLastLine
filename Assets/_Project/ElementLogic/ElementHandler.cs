@@ -28,6 +28,7 @@ public class ElementHandler : MonoBehaviour
     public float radius = 5f;
     public float shockDamage = 10f;
     public int jumps = 3;
+    public int jumpLimit = 20;
 
     [Header("Wet Values")]
     public float wetMultiplier = 1.2f;
@@ -203,6 +204,7 @@ public class ElementHandler : MonoBehaviour
 
     public void AddBuildup(ElementType type, float amount)
     {
+        if (gameObject.CompareTag("MainBuilding")) return;
         if (type == ElementType.Physical || type == state) return;
         if (type == ElementType.Water) buildupAmounts[ElementType.Fire] = Mathf.Max(0f, buildupAmounts[ElementType.Fire] - amount);
         if (!buildupAmounts.ContainsKey(type)) buildupAmounts[type] = 0f;

@@ -40,6 +40,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6806766968760640263}
     m_Modifications:
+    - target: {fileID: 2839734672017180333, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2839734672017180333, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2839734672017180333, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2839734672017180333, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4596122237885134877, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4596122237885134877, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4596122237885134877, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5226032319942702760, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.7254162
@@ -79,6 +107,14 @@ PrefabInstance:
     - target: {fileID: 5226032319942702760, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6605967548504125473, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8379190568237099504, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
+      propertyPath: damageAmount
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 8806795651693459660, guid: dbd41872816f3994192db16f7d2c968b, type: 3}
       propertyPath: m_Name

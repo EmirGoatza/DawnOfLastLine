@@ -165,6 +165,10 @@ public class Health : MonoBehaviour
 
     public void ApplyShock(float amount, float radius, int maxJumps)
     {
+        DamageHandler.DamageInfo damageInfo = new DamageHandler.DamageInfo();
+        damageInfo.elementType = ElementStates.ElementType.Electricity;
+        damageInfo.damageAmount = amount;
+        TakeDamage(damageInfo, false);
         StartCoroutine(ChainShockCoroutine(transform.position, amount, radius, maxJumps, new HashSet<GameObject>()));
     }
 
@@ -173,12 +177,13 @@ public class Health : MonoBehaviour
         if (jumpsLeft <= 0 || damage <= 0f) yield break;
 
         Collider[] hits = Physics.OverlapSphere(position, radius);
-
+        int limit = elementHandler.jumpLimit;
         foreach (var hit in hits)
         {
+            
             if (!hit.CompareTag(gameObject.tag)) continue;
             if (alreadyHit.Contains(hit.gameObject)) continue;
-
+            if (limit == 0) break;
             alreadyHit.Add(hit.gameObject);
 
             Health health = hit.GetComponent<Health>();
@@ -194,7 +199,9 @@ public class Health : MonoBehaviour
                 yield return new WaitForSeconds(0.5f);
 
                 StartCoroutine(ChainShockCoroutine(hit.transform.position, damage * 0.7f, radius, jumpsLeft - 1, alreadyHit));
+                limit--;
             }
+
         }
     }
 
