@@ -84,13 +84,25 @@ public class ElementHandler : MonoBehaviour
         switch (state)
         {
             case ElementType.Electricity:
-                if (ElectricityEntryfbx != null) Instantiate(ElectricityEntryfbx, bottom.position, bottom.rotation);
+                if (ElectricityEntryfbx != null)
+                {
+                    GameObject vfx = Instantiate(ElectricityEntryfbx, bottom.position, bottom.rotation);
+                    Destroy(vfx,3f);
+                }
                 break;
             case ElementType.Water:
-                if (WaterEntryfbx != null) Instantiate(WaterEntryfbx, bottom.position, bottom.rotation);
+                if (WaterEntryfbx != null)
+                {
+                    GameObject vfx = Instantiate(WaterEntryfbx, bottom.position, bottom.rotation);
+                    Destroy(vfx, 3f);
+                }
                 break;
             case ElementType.Fire:
-                if (FireEntryfbx != null) Instantiate(FireEntryfbx, bottom.position, bottom.rotation);
+                if (FireEntryfbx != null)
+                {
+                    GameObject vfx = Instantiate(FireEntryfbx, bottom.position, bottom.rotation);
+                    Destroy(vfx, 3f);
+                }
                 break;
         }
     }
@@ -273,7 +285,8 @@ public class ElementHandler : MonoBehaviour
         vfx.transform.up = direction.normalized;
         Vector3 scale = vfx.transform.localScale;
         scale.y = distance;
-        vfx.transform.localScale = 0.5f * scale;
+        vfx.transform.localScale = 0.3f * scale;
+        Destroy(vfx, 2f);
     }
 
     void FillFbx()

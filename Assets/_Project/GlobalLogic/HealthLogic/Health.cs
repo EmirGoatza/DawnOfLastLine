@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using System.Collections;
 using System.Collections.Generic;
 
 public class Health : MonoBehaviour
@@ -164,38 +165,35 @@ public class Health : MonoBehaviour
 
     public void ApplyShock(float amount, float radius, int maxJumps)
     {
-        HashSet<GameObject> alreadyHit = new HashSet<GameObject>();
-        Debug.Log("Applying shock");
-        ChainShock(transform.position, amount, radius, maxJumps, alreadyHit);
+        StartCoroutine(ChainShockCoroutine(transform.position, amount, radius, maxJumps, new HashSet<GameObject>()));
     }
 
-    private void ChainShock(Vector3 position, float damage, float radius, int jumpsLeft, HashSet<GameObject> alreadyHit)
+    private IEnumerator ChainShockCoroutine(Vector3 position, float damage, float radius, int jumpsLeft, HashSet<GameObject> alreadyHit)
     {
-        if (jumpsLeft <= 0 || damage <= 0f)
-            return;
+        if (jumpsLeft <= 0 || damage <= 0f) yield break;
 
         Collider[] hits = Physics.OverlapSphere(position, radius);
 
         foreach (var hit in hits)
         {
-            if (hit.CompareTag(gameObject.tag))
+            if (!hit.CompareTag(gameObject.tag)) continue;
+            if (alreadyHit.Contains(hit.gameObject)) continue;
+
+            alreadyHit.Add(hit.gameObject);
+
+            Health health = hit.GetComponent<Health>();
+            if (health != null)
             {
-                if (alreadyHit.Contains(hit.gameObject))
-                    continue;
+                DamageHandler.DamageInfo damageInfo = new DamageHandler.DamageInfo();
+                damageInfo.elementType = ElementStates.ElementType.Electricity;
+                damageInfo.damageAmount = damage;
 
-                alreadyHit.Add(hit.gameObject);
+                health.TakeDamage(damageInfo, false);
+                elementHandler.SpawnShockVFX(position, hit.transform.position);
 
-                Health health = hit.GetComponent<Health>();
-                if (health != null)
-                {
-                    DamageHandler.DamageInfo damageInfo = new DamageHandler.DamageInfo();
-                    damageInfo.elementType = ElementStates.ElementType.Electricity;
-                    damageInfo.damageAmount = damage;
+                yield return new WaitForSeconds(0.5f);
 
-                    health.TakeDamage(damageInfo, false);
-                    elementHandler.SpawnShockVFX(position, hit.transform.position);
-                    ChainShock(hit.transform.position, damage * 0.7f, radius, jumpsLeft - 1, alreadyHit);
-                }
+                StartCoroutine(ChainShockCoroutine(hit.transform.position, damage * 0.7f, radius, jumpsLeft - 1, alreadyHit));
             }
         }
     }
