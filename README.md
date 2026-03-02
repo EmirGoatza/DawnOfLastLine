@@ -18,6 +18,10 @@ Pendant cette phase, le joueur peut :
 - Améliorer les bâtiments existants
 - Dépenser l’argent gagné à la fin des vagues précédentes
 
+
+https://github.com/user-attachments/assets/bbaa08ef-b71e-4314-8247-d6c74c265a9f
+
+
 Les bâtiments peuvent :
 - Défendre une voie
 - Faire apparaître des unités alliées
@@ -29,6 +33,10 @@ Lorsqu’une vague commence :
 - Les ennemis avancent vers le bâtiment principal
 - Le joueur contrôle un personnage en caméra TPS
 - Le joueur peut combattre directement les ennemis sur les différentes voies
+
+
+https://github.com/user-attachments/assets/f320e70b-a1e3-4a53-863d-14f10b2cecf1
+
 
 Chaque ennemi vaincu rapporte de l’expérience.
 
@@ -62,10 +70,11 @@ Survivre le plus longtemps possible en combinant :
 
 Le jeu cherche à créer un équilibre entre planification stratégique et action directe sur le terrain.
 
-## Video PROTO
 
-https://github.com/user-attachments/assets/95b2a928-7746-4b9d-95df-698f160374d4
 
+
+
+https://github.com/user-attachments/assets/a256c229-9958-4212-a834-bf619f9bfff0
 
 
 
